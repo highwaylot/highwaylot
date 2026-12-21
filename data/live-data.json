@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-15",
+ "updatedAt": "2026-12-21",
  "market": {
   "period": "November 2026",
   "yoyPct": -4.9
@@ -47,12 +47,12 @@
     },
     {
      "year": 2018,
-     "complaints": 796,
+     "complaints": 798,
      "recalls": 8,
      "top": [
       [
        "Power train",
-       211
+       213
       ],
       [
        "Service brakes",
@@ -66,7 +66,7 @@
     },
     {
      "year": 2019,
-     "complaints": 425,
+     "complaints": 426,
      "recalls": 7,
      "top": [
       [
@@ -75,7 +75,7 @@
       ],
       [
        "Engine",
-       82
+       83
       ],
       [
        "Fuel/propulsion system",
@@ -123,12 +123,12 @@
     },
     {
      "year": 2022,
-     "complaints": 72,
+     "complaints": 74,
      "recalls": 1,
      "top": [
       [
        "Air bags",
-       12
+       13
       ],
       [
        "Electrical system",
@@ -136,13 +136,13 @@
       ],
       [
        "Power train",
-       9
+       10
       ]
      ]
     },
     {
      "year": 2023,
-     "complaints": 73,
+     "complaints": 74,
      "recalls": 2,
      "top": [
       [
@@ -154,7 +154,7 @@
        9
       ],
       [
-       "Fuel/propulsion system",
+       "Vehicle speed control",
        8
       ]
      ]
@@ -180,12 +180,12 @@
     },
     {
      "year": 2025,
-     "complaints": 185,
+     "complaints": 186,
      "recalls": 6,
      "top": [
       [
        "Structure",
-       34
+       35
       ],
       [
        "Electrical system",
@@ -201,11 +201,11 @@
    "topAreas": [
     [
      "Power train",
-     435
+     438
     ],
     [
      "Engine",
-     341
+     344
     ],
     [
      "Service brakes",
@@ -213,11 +213,11 @@
     ],
     [
      "Air bags",
-     283
+     284
     ],
     [
      "Electrical system",
-     273
+     274
     ]
    ]
   },
@@ -282,16 +282,16 @@
     },
     {
      "year": 2019,
-     "complaints": 208,
+     "complaints": 209,
      "recalls": 5,
      "top": [
       [
        "Power train",
-       57
+       58
       ],
       [
        "Engine",
-       39
+       40
       ],
       [
        "Air bags",
@@ -301,7 +301,7 @@
     },
     {
      "year": 2020,
-     "complaints": 321,
+     "complaints": 322,
      "recalls": 4,
      "top": [
       [
@@ -377,12 +377,12 @@
     },
     {
      "year": 2024,
-     "complaints": 70,
+     "complaints": 71,
      "recalls": 3,
      "top": [
       [
        "Steering",
-       13
+       14
       ],
       [
        "Forward collision avoidance",
@@ -396,7 +396,7 @@
     },
     {
      "year": 2025,
-     "complaints": 39,
+     "complaints": 40,
      "recalls": 1,
      "top": [
       [
@@ -421,11 +421,11 @@
     ],
     [
      "Engine",
-     273
+     274
     ],
     [
      "Power train",
-     209
+     210
     ],
     [
      "Electrical system",
@@ -433,7 +433,7 @@
     ],
     [
      "Service brakes",
-     163
+     164
     ]
    ]
   },
@@ -479,16 +479,16 @@
     },
     {
      "year": 2018,
-     "complaints": 335,
+     "complaints": 337,
      "recalls": 3,
      "top": [
       [
        "Electrical system",
-       130
+       132
       ],
       [
        "Engine",
-       33
+       34
       ],
       [
        "Service brakes",
@@ -517,7 +517,7 @@
     },
     {
      "year": 2020,
-     "complaints": 648,
+     "complaints": 650,
      "recalls": 6,
      "top": [
       [
@@ -555,7 +555,7 @@
     },
     {
      "year": 2022,
-     "complaints": 153,
+     "complaints": 154,
      "recalls": 1,
      "top": [
       [
@@ -574,7 +574,7 @@
     },
     {
      "year": 2023,
-     "complaints": 177,
+     "complaints": 179,
      "recalls": 3,
      "top": [
       [
@@ -593,7 +593,7 @@
     },
     {
      "year": 2024,
-     "complaints": 183,
+     "complaints": 184,
      "recalls": 3,
      "top": [
       [
@@ -612,7 +612,7 @@
     },
     {
      "year": 2025,
-     "complaints": 100,
+     "complaints": 101,
      "recalls": 3,
      "top": [
       [
@@ -624,7 +624,7 @@
        14
       ],
       [
-       "Vehicle speed control",
+       "Structure",
        9
       ]
      ]
@@ -633,11 +633,11 @@
    "topAreas": [
     [
      "Electrical system",
-     713
+     715
     ],
     [
      "Engine",
-     631
+     632
     ],
     [
      "Fuel/propulsion system",
@@ -645,11 +645,11 @@
     ],
     [
      "Air bags",
-     315
+     316
     ],
     [
      "Structure",
-     280
+     282
     ]
    ]
   },
@@ -676,12 +676,12 @@
     },
     {
      "year": 2017,
-     "complaints": 278,
+     "complaints": 279,
      "recalls": 4,
      "top": [
       [
        "Power train",
-       80
+       81
       ],
       [
        "Engine",
@@ -695,12 +695,12 @@
     },
     {
      "year": 2018,
-     "complaints": 285,
+     "complaints": 287,
      "recalls": 5,
      "top": [
       [
        "Power train",
-       77
+       78
       ],
       [
        "Service brakes",
@@ -714,12 +714,12 @@
     },
     {
      "year": 2019,
-     "complaints": 530,
+     "complaints": 533,
      "recalls": 3,
      "top": [
       [
        "Power train",
-       227
+       229
       ],
       [
        "Fuel/propulsion system",
@@ -733,7 +733,7 @@
     },
     {
      "year": 2020,
-     "complaints": 340,
+     "complaints": 343,
      "recalls": 5,
      "top": [
       [
@@ -752,12 +752,12 @@
     },
     {
      "year": 2021,
-     "complaints": 574,
+     "complaints": 577,
      "recalls": 5,
      "top": [
       [
        "Power train",
-       248
+       249
       ],
       [
        "Service brakes",
@@ -765,18 +765,18 @@
       ],
       [
        "Structure",
-       57
+       58
       ]
      ]
     },
     {
      "year": 2022,
-     "complaints": 281,
+     "complaints": 282,
      "recalls": 6,
      "top": [
       [
        "Power train",
-       60
+       61
       ],
       [
        "Structure",
@@ -809,7 +809,7 @@
     },
     {
      "year": 2024,
-     "complaints": 43,
+     "complaints": 45,
      "recalls": 7,
      "top": [
       [
@@ -849,7 +849,7 @@
    "topAreas": [
     [
      "Power train",
-     848
+     854
     ],
     [
      "Service brakes",
@@ -861,11 +861,11 @@
     ],
     [
      "Electrical system",
-     238
+     240
     ],
     [
      "Fuel/propulsion system",
-     230
+     231
     ]
    ]
   },
@@ -911,7 +911,7 @@
     },
     {
      "year": 2018,
-     "complaints": 210,
+     "complaints": 211,
      "recalls": 3,
      "top": [
       [
@@ -949,7 +949,7 @@
     },
     {
      "year": 2020,
-     "complaints": 93,
+     "complaints": 94,
      "recalls": 1,
      "top": [
       [
@@ -1006,7 +1006,7 @@
     },
     {
      "year": 2023,
-     "complaints": 58,
+     "complaints": 59,
      "recalls": 4,
      "top": [
       [
@@ -1015,7 +1015,7 @@
       ],
       [
        "Engine",
-       10
+       11
       ],
       [
        "Steering",
@@ -1044,12 +1044,12 @@
     },
     {
      "year": 2025,
-     "complaints": 128,
+     "complaints": 129,
      "recalls": 5,
      "top": [
       [
        "Structure",
-       50
+       51
       ],
       [
        "Power train",
@@ -1073,7 +1073,7 @@
     ],
     [
      "Engine",
-     195
+     196
     ],
     [
      "Fuel/propulsion system",
@@ -1081,7 +1081,7 @@
     ],
     [
      "Structure",
-     158
+     160
     ]
    ]
   },
@@ -1203,12 +1203,12 @@
     },
     {
      "year": 2022,
-     "complaints": 437,
+     "complaints": 438,
      "recalls": 14,
      "top": [
       [
        "Engine",
-       167
+       168
       ],
       [
        "Power train",
@@ -1241,16 +1241,16 @@
     },
     {
      "year": 2024,
-     "complaints": 369,
+     "complaints": 373,
      "recalls": 10,
      "top": [
       [
        "Engine",
-       162
+       164
       ],
       [
        "Power train",
-       87
+       88
       ],
       [
        "Fuel/propulsion system",
@@ -1260,7 +1260,7 @@
     },
     {
      "year": 2025,
-     "complaints": 151,
+     "complaints": 155,
      "recalls": 6,
      "top": [
       [
@@ -1269,7 +1269,7 @@
       ],
       [
        "Power train",
-       40
+       42
       ],
       [
        "Fuel/propulsion system",
@@ -1281,11 +1281,11 @@
    "topAreas": [
     [
      "Engine",
-     591
+     594
     ],
     [
      "Power train",
-     339
+     342
     ],
     [
      "Fuel/propulsion system",
@@ -1570,7 +1570,7 @@
     },
     {
      "year": 2022,
-     "complaints": 39,
+     "complaints": 40,
      "recalls": 3,
      "top": [
       [
@@ -1608,19 +1608,19 @@
     },
     {
      "year": 2024,
-     "complaints": 10,
+     "complaints": 11,
      "recalls": 1,
      "top": [
+      [
+       "Electrical system",
+       3
+      ],
       [
        "Structure",
        3
       ],
       [
        "Air bags",
-       2
-      ],
-      [
-       "Service brakes",
        2
       ]
      ]
@@ -1656,7 +1656,7 @@
     ],
     [
      "Electrical system",
-     52
+     54
     ],
     [
      "Suspension",
@@ -1729,7 +1729,7 @@
     },
     {
      "year": 2019,
-     "complaints": 465,
+     "complaints": 466,
      "recalls": 4,
      "top": [
       [
@@ -1767,12 +1767,12 @@
     },
     {
      "year": 2021,
-     "complaints": 165,
+     "complaints": 166,
      "recalls": 4,
      "top": [
       [
        "Steering",
-       70
+       71
       ],
       [
        "Forward collision avoidance",
@@ -1805,12 +1805,12 @@
     },
     {
      "year": 2023,
-     "complaints": 344,
+     "complaints": 346,
      "recalls": 4,
      "top": [
       [
        "Steering",
-       263
+       264
       ],
       [
        "Lane departure",
@@ -1824,12 +1824,12 @@
     },
     {
      "year": 2024,
-     "complaints": 150,
+     "complaints": 153,
      "recalls": 3,
      "top": [
       [
        "Steering",
-       80
+       82
       ],
       [
        "Forward collision avoidance",
@@ -1843,12 +1843,12 @@
     },
     {
      "year": 2025,
-     "complaints": 111,
+     "complaints": 117,
      "recalls": 2,
      "top": [
       [
        "Steering",
-       46
+       49
       ],
       [
        "Forward collision avoidance",
@@ -1856,7 +1856,7 @@
       ],
       [
        "Service brakes",
-       12
+       13
       ]
      ]
     }
@@ -1864,19 +1864,19 @@
    "topAreas": [
     [
      "Steering",
-     2264
+     2271
     ],
     [
      "Electrical system",
-     456
+     458
     ],
     [
      "Engine",
-     309
+     310
     ],
     [
      "Service brakes",
-     281
+     282
     ],
     [
      "Fuel/propulsion system",
@@ -1888,7 +1888,7 @@
    "years": [
     {
      "year": 2016,
-     "complaints": 619,
+     "complaints": 621,
      "recalls": 4,
      "top": [
       [
@@ -1907,31 +1907,31 @@
     },
     {
      "year": 2017,
-     "complaints": 591,
+     "complaints": 594,
      "recalls": 3,
      "top": [
       [
        "Electrical system",
-       166
+       167
       ],
       [
        "Engine",
-       68
+       69
       ],
       [
        "Service brakes",
-       61
+       62
       ]
      ]
     },
     {
      "year": 2018,
-     "complaints": 2033,
+     "complaints": 2036,
      "recalls": 6,
      "top": [
       [
        "Engine",
-       591
+       593
       ],
       [
        "Forward collision avoidance",
@@ -1939,18 +1939,18 @@
       ],
       [
        "Fuel/propulsion system",
-       325
+       327
       ]
      ]
     },
     {
      "year": 2019,
-     "complaints": 802,
+     "complaints": 803,
      "recalls": 6,
      "top": [
       [
        "Engine",
-       214
+       215
       ],
       [
        "Forward collision avoidance",
@@ -1964,7 +1964,7 @@
     },
     {
      "year": 2020,
-     "complaints": 414,
+     "complaints": 415,
      "recalls": 6,
      "top": [
       [
@@ -1973,7 +1973,7 @@
       ],
       [
        "Engine",
-       80
+       81
       ],
       [
        "Electrical system",
@@ -1983,12 +1983,12 @@
     },
     {
      "year": 2021,
-     "complaints": 301,
+     "complaints": 303,
      "recalls": 4,
      "top": [
       [
        "Electrical system",
-       79
+       80
       ],
       [
        "Forward collision avoidance",
@@ -1996,13 +1996,13 @@
       ],
       [
        "Engine",
-       51
+       53
       ]
      ]
     },
     {
      "year": 2022,
-     "complaints": 331,
+     "complaints": 332,
      "recalls": 4,
      "top": [
       [
@@ -2021,7 +2021,7 @@
     },
     {
      "year": 2023,
-     "complaints": 242,
+     "complaints": 243,
      "recalls": 9,
      "top": [
       [
@@ -2040,12 +2040,12 @@
     },
     {
      "year": 2024,
-     "complaints": 249,
+     "complaints": 251,
      "recalls": 6,
      "top": [
       [
        "Steering",
-       84
+       85
       ],
       [
        "Electrical system",
@@ -2059,12 +2059,12 @@
     },
     {
      "year": 2025,
-     "complaints": 143,
+     "complaints": 146,
      "recalls": 3,
      "top": [
       [
        "Steering",
-       65
+       67
       ],
       [
        "Forward collision avoidance",
@@ -2080,11 +2080,11 @@
    "topAreas": [
     [
      "Electrical system",
-     1225
+     1228
     ],
     [
      "Engine",
-     1161
+     1168
     ],
     [
      "Forward collision avoidance",
@@ -2092,11 +2092,11 @@
     ],
     [
      "Service brakes",
-     706
+     707
     ],
     [
      "Fuel/propulsion system",
-     695
+     698
     ]
    ]
   },
@@ -2104,7 +2104,7 @@
    "years": [
     {
      "year": 2016,
-     "complaints": 398,
+     "complaints": 399,
      "recalls": 3,
      "top": [
       [
@@ -2113,7 +2113,7 @@
       ],
       [
        "Fuel/propulsion system",
-       66
+       67
       ],
       [
        "Electrical system",
@@ -2123,7 +2123,7 @@
     },
     {
      "year": 2017,
-     "complaints": 1790,
+     "complaints": 1793,
      "recalls": 7,
      "top": [
       [
@@ -2136,18 +2136,18 @@
       ],
       [
        "Fuel/propulsion system",
-       351
+       352
       ]
      ]
     },
     {
      "year": 2018,
-     "complaints": 2181,
+     "complaints": 2186,
      "recalls": 5,
      "top": [
       [
        "Engine",
-       532
+       534
       ],
       [
        "Forward collision avoidance",
@@ -2155,7 +2155,7 @@
       ],
       [
        "Fuel/propulsion system",
-       380
+       384
       ]
      ]
     },
@@ -2199,12 +2199,12 @@
     },
     {
      "year": 2021,
-     "complaints": 354,
+     "complaints": 356,
      "recalls": 4,
      "top": [
       [
        "Steering",
-       119
+       120
       ],
       [
        "Forward collision avoidance",
@@ -2218,7 +2218,7 @@
     },
     {
      "year": 2022,
-     "complaints": 362,
+     "complaints": 367,
      "recalls": 6,
      "top": [
       [
@@ -2237,12 +2237,12 @@
     },
     {
      "year": 2023,
-     "complaints": 644,
+     "complaints": 645,
      "recalls": 8,
      "top": [
       [
        "Steering",
-       399
+       400
       ],
       [
        "Forward collision avoidance",
@@ -2256,12 +2256,12 @@
     },
     {
      "year": 2024,
-     "complaints": 501,
+     "complaints": 503,
      "recalls": 5,
      "top": [
       [
        "Steering",
-       153
+       155
       ],
       [
        "Forward collision avoidance",
@@ -2275,12 +2275,12 @@
     },
     {
      "year": 2025,
-     "complaints": 291,
+     "complaints": 296,
      "recalls": 1,
      "top": [
       [
        "Steering",
-       65
+       67
       ],
       [
        "Forward collision avoidance",
@@ -2296,23 +2296,23 @@
    "topAreas": [
     [
      "Steering",
-     1556
+     1562
     ],
     [
      "Engine",
-     1500
+     1506
     ],
     [
      "Forward collision avoidance",
-     1359
+     1360
     ],
     [
      "Electrical system",
-     1149
+     1151
     ],
     [
      "Fuel/propulsion system",
-     1126
+     1135
     ]
    ]
   },
@@ -2320,31 +2320,31 @@
    "years": [
     {
      "year": 2016,
-     "complaints": 1748,
+     "complaints": 1754,
      "recalls": 8,
      "top": [
       [
        "Engine",
-       798
+       802
       ],
       [
        "Electrical system",
-       587
+       589
       ],
       [
        "Power train",
-       204
+       205
       ]
      ]
     },
     {
      "year": 2017,
-     "complaints": 950,
+     "complaints": 951,
      "recalls": 4,
      "top": [
       [
        "Engine",
-       483
+       484
       ],
       [
        "Electrical system",
@@ -2358,12 +2358,12 @@
     },
     {
      "year": 2018,
-     "complaints": 445,
+     "complaints": 446,
      "recalls": 7,
      "top": [
       [
        "Engine",
-       159
+       160
       ],
       [
        "Electrical system",
@@ -2377,26 +2377,26 @@
     },
     {
      "year": 2019,
-     "complaints": 943,
+     "complaints": 947,
      "recalls": 13,
      "top": [
       [
        "Electrical system",
-       271
+       272
       ],
       [
        "Engine",
-       249
+       250
       ],
       [
        "Forward collision avoidance",
-       132
+       133
       ]
      ]
     },
     {
      "year": 2020,
-     "complaints": 506,
+     "complaints": 507,
      "recalls": 11,
      "top": [
       [
@@ -2409,22 +2409,22 @@
       ],
       [
        "Forward collision avoidance",
-       92
+       93
       ]
      ]
     },
     {
      "year": 2021,
-     "complaints": 476,
+     "complaints": 479,
      "recalls": 10,
      "top": [
       [
        "Electrical system",
-       146
+       147
       ],
       [
        "Engine",
-       121
+       122
       ],
       [
        "Forward collision avoidance",
@@ -2434,7 +2434,7 @@
     },
     {
      "year": 2022,
-     "complaints": 196,
+     "complaints": 198,
      "recalls": 5,
      "top": [
       [
@@ -2443,7 +2443,7 @@
       ],
       [
        "Forward collision avoidance",
-       48
+       49
       ],
       [
        "Engine",
@@ -2472,12 +2472,12 @@
     },
     {
      "year": 2024,
-     "complaints": 125,
+     "complaints": 126,
      "recalls": 7,
      "top": [
       [
        "Seat belts",
-       29
+       30
       ],
       [
        "Steering",
@@ -2491,16 +2491,16 @@
     },
     {
      "year": 2025,
-     "complaints": 237,
+     "complaints": 240,
      "recalls": 5,
      "top": [
       [
        "Forward collision avoidance",
-       59
+       60
       ],
       [
        "Steering",
-       53
+       55
       ],
       [
        "Electrical system",
@@ -2512,15 +2512,15 @@
    "topAreas": [
     [
      "Engine",
-     2024
+     2032
     ],
     [
      "Electrical system",
-     1719
+     1723
     ],
     [
      "Power train",
-     630
+     634
     ],
     [
      "Fuel/propulsion system",
@@ -2528,7 +2528,7 @@
     ],
     [
      "Forward collision avoidance",
-     533
+     537
     ]
    ]
   },
@@ -2574,12 +2574,12 @@
     },
     {
      "year": 2018,
-     "complaints": 1040,
+     "complaints": 1045,
      "recalls": 16,
      "top": [
       [
        "Electrical system",
-       272
+       273
       ],
       [
        "Forward collision avoidance",
@@ -2587,41 +2587,41 @@
       ],
       [
        "Engine",
-       199
+       200
       ]
      ]
     },
     {
      "year": 2019,
-     "complaints": 1034,
+     "complaints": 1043,
      "recalls": 20,
      "top": [
       [
        "Forward collision avoidance",
-       252
+       254
       ],
       [
        "Electrical system",
-       232
+       236
       ],
       [
        "Lane departure",
-       177
+       179
       ]
      ]
     },
     {
      "year": 2020,
-     "complaints": 513,
+     "complaints": 518,
      "recalls": 14,
      "top": [
       [
        "Forward collision avoidance",
-       194
+       195
       ],
       [
        "Electrical system",
-       181
+       183
       ],
       [
        "Lane departure",
@@ -2669,7 +2669,7 @@
     },
     {
      "year": 2023,
-     "complaints": 111,
+     "complaints": 112,
      "recalls": 5,
      "top": [
       [
@@ -2682,22 +2682,22 @@
       ],
       [
        "Engine",
-       17
+       18
       ]
      ]
     },
     {
      "year": 2024,
-     "complaints": 149,
+     "complaints": 152,
      "recalls": 3,
      "top": [
       [
        "Electrical system",
-       71
+       73
       ],
       [
        "Engine",
-       62
+       65
       ],
       [
        "Power train",
@@ -2707,20 +2707,20 @@
     },
     {
      "year": 2025,
-     "complaints": 523,
+     "complaints": 532,
      "recalls": 2,
      "top": [
       [
        "Engine",
-       291
+       297
       ],
       [
        "Electrical system",
-       267
+       272
       ],
       [
        "Power train",
-       49
+       51
       ]
      ]
     }
@@ -2728,23 +2728,23 @@
    "topAreas": [
     [
      "Electrical system",
-     1203
+     1217
     ],
     [
      "Engine",
-     936
+     948
     ],
     [
      "Forward collision avoidance",
-     781
+     784
     ],
     [
      "Lane departure",
-     501
+     504
     ],
     [
      "Power train",
-     455
+     457
     ]
    ]
   },
@@ -2758,7 +2758,7 @@
     },
     {
      "year": 2017,
-     "complaints": 350,
+     "complaints": 351,
      "recalls": 9,
      "top": [
       [
@@ -2770,7 +2770,7 @@
        89
       ],
       [
-       "Fuel/propulsion system",
+       "Power train",
        43
       ]
      ]
@@ -2872,7 +2872,7 @@
     },
     {
      "year": 2023,
-     "complaints": 135,
+     "complaints": 136,
      "recalls": 5,
      "top": [
       [
@@ -2891,7 +2891,7 @@
     },
     {
      "year": 2024,
-     "complaints": 89,
+     "complaints": 90,
      "recalls": 1,
      "top": [
       [
@@ -2910,16 +2910,16 @@
     },
     {
      "year": 2025,
-     "complaints": 123,
+     "complaints": 124,
      "recalls": 2,
      "top": [
       [
-       "Engine",
-       39
+       "Electrical system",
+       40
       ],
       [
-       "Electrical system",
-       39
+       "Engine",
+       40
       ],
       [
        "Exterior lighting",
@@ -2931,15 +2931,15 @@
    "topAreas": [
     [
      "Electrical system",
-     361
+     362
     ],
     [
      "Engine",
-     340
+     341
     ],
     [
      "Power train",
-     147
+     148
     ],
     [
      "Exterior lighting",
@@ -2947,7 +2947,7 @@
     ],
     [
      "Fuel/propulsion system",
-     137
+     138
     ]
    ]
   },
@@ -2955,31 +2955,31 @@
    "years": [
     {
      "year": 2016,
-     "complaints": 163,
+     "complaints": 168,
      "recalls": 14,
      "top": [
       [
        "Power train",
-       128
+       133
       ],
       [
        "Electrical system",
-       17
+       18
       ],
       [
-       "Vehicle speed control",
+       "Engine",
        14
       ]
      ]
     },
     {
      "year": 2017,
-     "complaints": 108,
+     "complaints": 113,
      "recalls": 18,
      "top": [
       [
        "Power train",
-       73
+       78
       ],
       [
        "Electrical system",
@@ -2993,12 +2993,12 @@
     },
     {
      "year": 2018,
-     "complaints": 123,
+     "complaints": 128,
      "recalls": 19,
      "top": [
       [
        "Power train",
-       83
+       86
       ],
       [
        "Engine",
@@ -3006,18 +3006,18 @@
       ],
       [
        "Electrical system",
-       8
+       10
       ]
      ]
     },
     {
      "year": 2019,
-     "complaints": 87,
+     "complaints": 89,
      "recalls": 9,
      "top": [
       [
        "Power train",
-       63
+       65
       ],
       [
        "Engine",
@@ -3031,12 +3031,12 @@
     },
     {
      "year": 2020,
-     "complaints": 68,
+     "complaints": 74,
      "recalls": 11,
      "top": [
       [
        "Power train",
-       47
+       52
       ],
       [
        "Engine",
@@ -3044,7 +3044,7 @@
       ],
       [
        "Electrical system",
-       7
+       8
       ]
      ]
     },
@@ -3082,15 +3082,15 @@
    "topAreas": [
     [
      "Power train",
-     394
+     414
     ],
     [
      "Engine",
-     77
+     79
     ],
     [
      "Electrical system",
-     53
+     57
     ],
     [
      "Vehicle speed control",
@@ -3106,12 +3106,12 @@
    "years": [
     {
      "year": 2016,
-     "complaints": 2473,
+     "complaints": 2474,
      "recalls": 15,
      "top": [
       [
        "Structure",
-       594
+       595
       ],
       [
        "Steering",
@@ -3125,12 +3125,12 @@
     },
     {
      "year": 2017,
-     "complaints": 1723,
+     "complaints": 1729,
      "recalls": 14,
      "top": [
       [
        "Structure",
-       672
+       675
       ],
       [
        "Engine",
@@ -3138,7 +3138,7 @@
       ],
       [
        "Power train",
-       125
+       126
       ]
      ]
     },
@@ -3163,7 +3163,7 @@
     },
     {
      "year": 2019,
-     "complaints": 307,
+     "complaints": 309,
      "recalls": 6,
      "top": [
       [
@@ -3175,46 +3175,46 @@
        35
       ],
       [
-       "Electrical system",
+       "Engine",
        20
       ]
      ]
     },
     {
      "year": 2020,
-     "complaints": 1280,
+     "complaints": 1289,
      "recalls": 34,
      "top": [
       [
        "Power train",
-       514
+       519
       ],
       [
        "Electrical system",
-       189
+       190
       ],
       [
        "Engine",
-       120
+       121
       ]
      ]
     },
     {
      "year": 2021,
-     "complaints": 468,
+     "complaints": 472,
      "recalls": 27,
      "top": [
       [
        "Power train",
-       131
+       133
       ],
       [
        "Engine",
-       55
+       56
       ],
       [
        "Electrical system",
-       49
+       51
       ]
      ]
     },
@@ -3239,15 +3239,15 @@
     },
     {
      "year": 2023,
-     "complaints": 116,
+     "complaints": 118,
      "recalls": 16,
      "top": [
       [
-       "Electrical system",
-       14
+       "Suspension",
+       15
       ],
       [
-       "Suspension",
+       "Electrical system",
        14
       ],
       [
@@ -3277,16 +3277,16 @@
     },
     {
      "year": 2025,
-     "complaints": 115,
+     "complaints": 117,
      "recalls": 21,
      "top": [
       [
        "Electrical system",
-       26
+       28
       ],
       [
        "Service brakes",
-       20
+       22
       ],
       [
        "Power train",
@@ -3298,15 +3298,15 @@
    "topAreas": [
     [
      "Structure",
-     1809
+     1813
     ],
     [
      "Power train",
-     1167
+     1175
     ],
     [
      "Engine",
-     970
+     973
     ],
     [
      "Steering",
@@ -3314,7 +3314,7 @@
     ],
     [
      "Electrical system",
-     624
+     629
     ]
    ]
   },
@@ -3322,7 +3322,7 @@
    "years": [
     {
      "year": 2016,
-     "complaints": 1221,
+     "complaints": 1226,
      "recalls": 4,
      "top": [
       [
@@ -3331,7 +3331,7 @@
       ],
       [
        "Back over prevention",
-       292
+       294
       ],
       [
        "Engine",
@@ -3341,31 +3341,31 @@
     },
     {
      "year": 2017,
-     "complaints": 2732,
+     "complaints": 2736,
      "recalls": 4,
      "top": [
       [
        "Engine",
-       1601
+       1603
       ],
       [
        "Engine and engine cooling",
-       514
+       515
       ],
       [
        "Power train",
-       396
+       397
       ]
      ]
     },
     {
      "year": 2018,
-     "complaints": 1838,
+     "complaints": 1841,
      "recalls": 4,
      "top": [
       [
        "Engine",
-       1185
+       1186
       ],
       [
        "Engine and engine cooling",
@@ -3379,12 +3379,12 @@
     },
     {
      "year": 2019,
-     "complaints": 613,
+     "complaints": 615,
      "recalls": 3,
      "top": [
       [
        "Engine",
-       332
+       334
       ],
       [
        "Power train",
@@ -3398,7 +3398,7 @@
     },
     {
      "year": 2020,
-     "complaints": 1913,
+     "complaints": 1936,
      "recalls": 25,
      "top": [
       [
@@ -3407,17 +3407,17 @@
       ],
       [
        "Power train",
-       277
+       279
       ],
       [
        "Engine",
-       212
+       220
       ]
      ]
     },
     {
      "year": 2021,
-     "complaints": 418,
+     "complaints": 433,
      "recalls": 22,
      "top": [
       [
@@ -3426,22 +3426,22 @@
       ],
       [
        "Engine",
-       69
+       73
       ],
       [
        "Power train",
-       54
+       58
       ]
      ]
     },
     {
      "year": 2022,
-     "complaints": 416,
+     "complaints": 425,
      "recalls": 22,
      "top": [
       [
        "Engine",
-       111
+       115
       ],
       [
        "Fuel system",
@@ -3455,16 +3455,16 @@
     },
     {
      "year": 2023,
-     "complaints": 147,
+     "complaints": 150,
      "recalls": 13,
      "top": [
       [
        "Electrical system",
-       62
+       63
       ],
       [
        "Engine",
-       34
+       35
       ],
       [
        "Power train",
@@ -3474,20 +3474,20 @@
     },
     {
      "year": 2024,
-     "complaints": 101,
+     "complaints": 107,
      "recalls": 10,
      "top": [
       [
        "Electrical system",
-       41
+       42
+      ],
+      [
+       "Engine",
+       21
       ],
       [
        "Forward collision avoidance",
        21
-      ],
-      [
-       "Lane departure",
-       19
       ]
      ]
     },
@@ -3514,15 +3514,15 @@
    "topAreas": [
     [
      "Engine",
-     3771
+     3796
     ],
     [
      "Power train",
-     1541
+     1551
     ],
     [
      "Engine and engine cooling",
-     1066
+     1076
     ],
     [
      "Structure",
@@ -3530,7 +3530,7 @@
     ],
     [
      "Electrical system",
-     776
+     782
     ]
    ]
   },
@@ -3557,7 +3557,7 @@
     },
     {
      "year": 2017,
-     "complaints": 271,
+     "complaints": 272,
      "recalls": 6,
      "top": [
       [
@@ -3577,7 +3577,7 @@
     {
      "year": 2018,
      "complaints": 198,
-     "recalls": 4,
+     "recalls": 6,
      "top": [
       [
        "Engine",
@@ -3595,12 +3595,12 @@
     },
     {
      "year": 2019,
-     "complaints": 158,
-     "recalls": 7,
+     "complaints": 159,
+     "recalls": 8,
      "top": [
       [
        "Engine",
-       56
+       57
       ],
       [
        "Electrical system",
@@ -3614,9 +3614,13 @@
     },
     {
      "year": 2020,
-     "complaints": 122,
-     "recalls": 8,
+     "complaints": 123,
+     "recalls": 9,
      "top": [
+      [
+       "Engine",
+       26
+      ],
       [
        "Electrical system",
        26
@@ -3624,17 +3628,13 @@
       [
        "Power train",
        26
-      ],
-      [
-       "Engine",
-       25
       ]
      ]
     },
     {
      "year": 2021,
      "complaints": 57,
-     "recalls": 6,
+     "recalls": 7,
      "top": [
       [
        "Fuel system",
@@ -3653,7 +3653,7 @@
     {
      "year": 2022,
      "complaints": 51,
-     "recalls": 9,
+     "recalls": 10,
      "top": [
       [
        "Electrical system",
@@ -3672,17 +3672,17 @@
     {
      "year": 2023,
      "complaints": 0,
-     "recalls": 6,
+     "recalls": 7,
      "top": []
     },
     {
      "year": 2024,
-     "complaints": 87,
+     "complaints": 88,
      "recalls": 12,
      "top": [
       [
        "Electrical system",
-       43
+       44
       ],
       [
        "Engine",
@@ -3696,19 +3696,19 @@
     },
     {
      "year": 2025,
-     "complaints": 23,
+     "complaints": 25,
      "recalls": 6,
      "top": [
       [
        "Electrical system",
-       7
+       8
       ],
       [
        "Engine",
-       5
+       6
       ],
       [
-       "Exterior lighting",
+       "Visibility/wiper",
        5
       ]
      ]
@@ -3717,11 +3717,11 @@
    "topAreas": [
     [
      "Engine",
-     274
+     277
     ],
     [
      "Electrical system",
-     264
+     266
     ],
     [
      "Power train",
@@ -3771,73 +3771,73 @@
     },
     {
      "year": 2021,
-     "complaints": 843,
+     "complaints": 887,
      "recalls": 17,
      "top": [
       [
-       "Electrical system",
-       221
+       "Engine",
+       232
       ],
       [
-       "Engine",
-       208
+       "Electrical system",
+       222
       ],
       [
        "Power train",
-       203
+       206
       ]
      ]
     },
     {
      "year": 2022,
-     "complaints": 482,
+     "complaints": 541,
      "recalls": 16,
      "top": [
       [
        "Engine",
-       126
+       153
+      ],
+      [
+       "Fuel/propulsion system",
+       96
       ],
       [
        "Electrical system",
-       87
-      ],
-      [
-       "Power train",
-       82
+       93
       ]
      ]
     },
     {
      "year": 2023,
-     "complaints": 250,
+     "complaints": 291,
      "recalls": 15,
      "top": [
       [
        "Engine",
-       84
+       99
       ],
       [
        "Fuel/propulsion system",
-       54
+       65
       ],
       [
        "Electrical system",
-       40
+       42
       ]
      ]
     },
     {
      "year": 2024,
-     "complaints": 213,
+     "complaints": 254,
      "recalls": 9,
      "top": [
       [
        "Engine",
-       79
+       99
       ],
       [
        "Fuel/propulsion system",
-       46
+       50
       ],
       [
        "Electrical system",
@@ -3847,20 +3847,20 @@
     },
     {
      "year": 2025,
-     "complaints": 44,
+     "complaints": 47,
      "recalls": 8,
      "top": [
       [
        "Engine",
+       8
+      ],
+      [
+       "Air bags",
        7
       ],
       [
        "Power train",
        7
-      ],
-      [
-       "Air bags",
-       5
       ]
      ]
     }
@@ -3868,23 +3868,23 @@
    "topAreas": [
     [
      "Engine",
-     504
+     591
     ],
     [
      "Electrical system",
-     389
+     399
     ],
     [
      "Power train",
-     349
+     361
     ],
     [
      "Fuel/propulsion system",
-     271
+     321
     ],
     [
      "Service brakes",
-     210
+     214
     ]
    ]
   },
@@ -3892,7 +3892,7 @@
    "years": [
     {
      "year": 2016,
-     "complaints": 218,
+     "complaints": 219,
      "recalls": 3,
      "top": [
       [
@@ -3911,7 +3911,7 @@
     },
     {
      "year": 2017,
-     "complaints": 362,
+     "complaints": 363,
      "recalls": 4,
      "top": [
       [
@@ -3930,7 +3930,7 @@
     },
     {
      "year": 2018,
-     "complaints": 392,
+     "complaints": 393,
      "recalls": 14,
      "top": [
       [
@@ -3949,16 +3949,16 @@
     },
     {
      "year": 2019,
-     "complaints": 541,
+     "complaints": 543,
      "recalls": 11,
      "top": [
       [
        "Power train",
-       227
+       228
       ],
       [
        "Seat belts",
-       121
+       122
       ],
       [
        "Engine",
@@ -3968,16 +3968,16 @@
     },
     {
      "year": 2020,
-     "complaints": 448,
+     "complaints": 451,
      "recalls": 18,
      "top": [
       [
        "Power train",
-       278
+       281
       ],
       [
        "Engine",
-       53
+       55
       ],
       [
        "Seat belts",
@@ -3987,12 +3987,12 @@
     },
     {
      "year": 2021,
-     "complaints": 252,
+     "complaints": 253,
      "recalls": 12,
      "top": [
       [
        "Power train",
-       119
+       120
       ],
       [
        "Engine",
@@ -4025,7 +4025,7 @@
     },
     {
      "year": 2023,
-     "complaints": 66,
+     "complaints": 67,
      "recalls": 8,
      "top": [
       [
@@ -4063,7 +4063,7 @@
     },
     {
      "year": 2025,
-     "complaints": 47,
+     "complaints": 49,
      "recalls": 6,
      "top": [
       [
@@ -4071,12 +4071,12 @@
        10
       ],
       [
-       "Forward collision avoidance",
+       "Seats",
        8
       ],
       [
-       "Power train",
-       7
+       "Forward collision avoidance",
+       8
       ]
      ]
     }
@@ -4084,19 +4084,19 @@
    "topAreas": [
     [
      "Power train",
-     911
+     916
     ],
     [
      "Engine",
-     423
+     425
     ],
     [
      "Electrical system",
-     303
+     305
     ],
     [
      "Seat belts",
-     198
+     200
     ],
     [
      "Service brakes",
@@ -4108,12 +4108,12 @@
    "years": [
     {
      "year": 2016,
-     "complaints": 938,
+     "complaints": 940,
      "recalls": 7,
      "top": [
       [
        "Engine",
-       340
+       341
       ],
       [
        "Service brakes",
@@ -4121,13 +4121,13 @@
       ],
       [
        "Steering",
-       102
+       103
       ]
      ]
     },
     {
      "year": 2017,
-     "complaints": 1402,
+     "complaints": 1403,
      "recalls": 8,
      "top": [
       [
@@ -4146,12 +4146,12 @@
     },
     {
      "year": 2018,
-     "complaints": 869,
+     "complaints": 870,
      "recalls": 7,
      "top": [
       [
        "Engine",
-       486
+       487
       ],
       [
        "Engine and engine cooling",
@@ -4165,12 +4165,12 @@
     },
     {
      "year": 2019,
-     "complaints": 781,
+     "complaints": 782,
      "recalls": 3,
      "top": [
       [
        "Power train",
-       468
+       469
       ],
       [
        "Engine",
@@ -4203,12 +4203,12 @@
     },
     {
      "year": 2021,
-     "complaints": 117,
+     "complaints": 118,
      "recalls": 7,
      "top": [
       [
        "Power train",
-       40
+       41
       ],
       [
        "Back over prevention",
@@ -4222,7 +4222,7 @@
     },
     {
      "year": 2022,
-     "complaints": 143,
+     "complaints": 144,
      "recalls": 5,
      "top": [
       [
@@ -4287,11 +4287,11 @@
    "topAreas": [
     [
      "Engine",
-     1797
+     1799
     ],
     [
      "Power train",
-     1092
+     1095
     ],
     [
      "Engine and engine cooling",
@@ -4433,12 +4433,12 @@
     },
     {
      "year": 2019,
-     "complaints": 314,
+     "complaints": 316,
      "recalls": 4,
      "top": [
       [
        "Engine",
-       103
+       104
       ],
       [
        "Service brakes",
@@ -4446,18 +4446,18 @@
       ],
       [
        "Electrical system",
-       45
+       46
       ]
      ]
     },
     {
      "year": 2020,
-     "complaints": 322,
+     "complaints": 324,
      "recalls": 4,
      "top": [
       [
        "Service brakes",
-       117
+       118
       ],
       [
        "Engine",
@@ -4509,7 +4509,7 @@
     },
     {
      "year": 2023,
-     "complaints": 101,
+     "complaints": 103,
      "recalls": 3,
      "top": [
       [
@@ -4528,7 +4528,7 @@
     },
     {
      "year": 2024,
-     "complaints": 90,
+     "complaints": 91,
      "recalls": 1,
      "top": [
       [
@@ -4547,12 +4547,12 @@
     },
     {
      "year": 2025,
-     "complaints": 254,
+     "complaints": 256,
      "recalls": 0,
      "top": [
       [
        "Electrical system",
-       88
+       90
       ],
       [
        "Forward collision avoidance",
@@ -4568,11 +4568,11 @@
    "topAreas": [
     [
      "Engine",
-     774
+     775
     ],
     [
      "Service brakes",
-     430
+     432
     ],
     [
      "Fuel/propulsion system",
@@ -4580,7 +4580,7 @@
     ],
     [
      "Electrical system",
-     352
+     356
     ],
     [
      "Power train",
@@ -4706,16 +4706,16 @@
     },
     {
      "year": 2022,
-     "complaints": 103,
+     "complaints": 104,
      "recalls": 1,
      "top": [
       [
        "Electrical system",
-       36
+       37
       ],
       [
        "Engine",
-       32
+       33
       ],
       [
        "Power train",
@@ -4744,7 +4744,7 @@
     },
     {
      "year": 2024,
-     "complaints": 48,
+     "complaints": 49,
      "recalls": 2,
      "top": [
       [
@@ -4756,7 +4756,7 @@
        11
       ],
       [
-       "Power train",
+       "Engine",
        6
       ]
      ]
@@ -4784,11 +4784,11 @@
    "topAreas": [
     [
      "Engine",
-     1046
+     1048
     ],
     [
      "Electrical system",
-     822
+     823
     ],
     [
      "Power train",
@@ -4827,12 +4827,12 @@
     },
     {
      "year": 2017,
-     "complaints": 176,
+     "complaints": 177,
      "recalls": 4,
      "top": [
       [
        "Power train",
-       54
+       55
       ],
       [
        "Service brakes",
@@ -4840,7 +4840,7 @@
       ],
       [
        "Engine",
-       27
+       28
       ]
      ]
     },
@@ -4903,7 +4903,7 @@
     },
     {
      "year": 2021,
-     "complaints": 482,
+     "complaints": 485,
      "recalls": 16,
      "top": [
       [
@@ -4912,7 +4912,7 @@
       ],
       [
        "Power train",
-       99
+       101
       ],
       [
        "Fuel/propulsion system",
@@ -4922,20 +4922,20 @@
     },
     {
      "year": 2022,
-     "complaints": 204,
+     "complaints": 206,
      "recalls": 4,
      "top": [
       [
        "Engine",
-       79
+       80
       ],
       [
        "Power train",
-       42
+       43
       ],
       [
        "Electrical system",
-       39
+       40
       ]
      ]
     },
@@ -4960,7 +4960,7 @@
     },
     {
      "year": 2024,
-     "complaints": 72,
+     "complaints": 73,
      "recalls": 3,
      "top": [
       [
@@ -4969,17 +4969,17 @@
       ],
       [
        "Electrical system",
-       16
+       17
       ],
       [
        "Service brakes",
-       13
+       14
       ]
      ]
     },
     {
      "year": 2025,
-     "complaints": 58,
+     "complaints": 59,
      "recalls": 1,
      "top": [
       [
@@ -5000,19 +5000,19 @@
    "topAreas": [
     [
      "Engine",
-     567
+     569
     ],
     [
      "Power train",
-     380
+     385
     ],
     [
      "Electrical system",
-     260
+     262
     ],
     [
      "Service brakes",
-     258
+     259
     ],
     [
      "Fuel/propulsion system",
@@ -5081,12 +5081,12 @@
     },
     {
      "year": 2019,
-     "complaints": 412,
+     "complaints": 413,
      "recalls": 3,
      "top": [
       [
        "Power train",
-       170
+       171
       ],
       [
        "Electrical system",
@@ -5119,7 +5119,7 @@
     },
     {
      "year": 2021,
-     "complaints": 96,
+     "complaints": 97,
      "recalls": 3,
      "top": [
       [
@@ -5131,7 +5131,7 @@
        17
       ],
       [
-       "Engine",
+       "Service brakes",
        11
       ]
      ]
@@ -5195,7 +5195,7 @@
     },
     {
      "year": 2025,
-     "complaints": 191,
+     "complaints": 192,
      "recalls": 0,
      "top": [
       [
@@ -5204,7 +5204,7 @@
       ],
       [
        "Forward collision avoidance",
-       63
+       64
       ],
       [
        "Electrical system",
@@ -5216,7 +5216,7 @@
    "topAreas": [
     [
      "Power train",
-     598
+     599
     ],
     [
      "Air bags",
@@ -5232,7 +5232,7 @@
     ],
     [
      "Service brakes",
-     317
+     318
     ]
    ]
   },
@@ -5297,12 +5297,12 @@
     },
     {
      "year": 2019,
-     "complaints": 153,
+     "complaints": 154,
      "recalls": 0,
      "top": [
       [
        "Power train",
-       68
+       69
       ],
       [
        "Electrical system",
@@ -5335,16 +5335,16 @@
     },
     {
      "year": 2021,
-     "complaints": 83,
+     "complaints": 84,
      "recalls": 1,
      "top": [
       [
        "Service brakes",
-       22
+       23
       ],
       [
        "Engine",
-       21
+       22
       ],
       [
        "Power train",
@@ -5373,20 +5373,20 @@
     },
     {
      "year": 2023,
-     "complaints": 148,
+     "complaints": 151,
      "recalls": 3,
      "top": [
       [
        "Forward collision avoidance",
-       47
+       48
       ],
       [
        "Electrical system",
-       46
+       47
       ],
       [
        "Service brakes",
-       35
+       37
       ]
      ]
     },
@@ -5411,12 +5411,12 @@
     },
     {
      "year": 2025,
-     "complaints": 28,
+     "complaints": 29,
      "recalls": 1,
      "top": [
       [
        "Service brakes",
-       11
+       12
       ],
       [
        "Forward collision avoidance",
@@ -5436,19 +5436,19 @@
     ],
     [
      "Power train",
-     432
+     433
     ],
     [
      "Electrical system",
-     352
+     353
     ],
     [
      "Engine",
-     215
+     216
     ],
     [
      "Service brakes",
-     190
+     194
     ]
    ]
   },
@@ -5513,7 +5513,7 @@
     },
     {
      "year": 2019,
-     "complaints": 53,
+     "complaints": 54,
      "recalls": 1,
      "top": [
       [
@@ -5589,7 +5589,7 @@
     },
     {
      "year": 2023,
-     "complaints": 16,
+     "complaints": 17,
      "recalls": 0,
      "top": [
       [
@@ -5597,12 +5597,12 @@
        6
       ],
       [
-       "Electrical system",
+       "Fuel/propulsion system",
        5
       ],
       [
-       "Fuel/propulsion system",
-       4
+       "Electrical system",
+       5
       ]
      ]
     },
@@ -5688,7 +5688,7 @@
     },
     {
      "year": 2020,
-     "complaints": 230,
+     "complaints": 231,
      "recalls": 3,
      "top": [
       [
@@ -5783,12 +5783,12 @@
     },
     {
      "year": 2025,
-     "complaints": 35,
+     "complaints": 36,
      "recalls": 1,
      "top": [
       [
        "Electrical system",
-       12
+       13
       ],
       [
        "Forward collision avoidance",
@@ -5804,7 +5804,7 @@
    "topAreas": [
     [
      "Electrical system",
-     234
+     235
     ],
     [
      "Engine",
@@ -5828,16 +5828,16 @@
    "years": [
     {
      "year": 2016,
-     "complaints": 1585,
+     "complaints": 1589,
      "recalls": 17,
      "top": [
       [
        "Steering",
-       322
+       324
       ],
       [
        "Engine",
-       298
+       299
       ],
       [
        "Service brakes",
@@ -5847,16 +5847,16 @@
     },
     {
      "year": 2017,
-     "complaints": 893,
+     "complaints": 895,
      "recalls": 13,
      "top": [
       [
        "Steering",
-       231
+       232
       ],
       [
        "Engine",
-       156
+       157
       ],
       [
        "Electrical system",
@@ -5867,7 +5867,7 @@
     {
      "year": 2018,
      "complaints": 675,
-     "recalls": 15,
+     "recalls": 16,
      "top": [
       [
        "Electrical system",
@@ -5885,8 +5885,8 @@
     },
     {
      "year": 2019,
-     "complaints": 1514,
-     "recalls": 30,
+     "complaints": 1515,
+     "recalls": 31,
      "top": [
       [
        "Electrical system",
@@ -5904,12 +5904,12 @@
     },
     {
      "year": 2020,
-     "complaints": 660,
-     "recalls": 14,
+     "complaints": 665,
+     "recalls": 15,
      "top": [
       [
        "Electrical system",
-       169
+       171
       ],
       [
        "Engine",
@@ -5923,7 +5923,7 @@
     },
     {
      "year": 2021,
-     "complaints": 705,
+     "complaints": 706,
      "recalls": 15,
      "top": [
       [
@@ -5942,7 +5942,7 @@
     },
     {
      "year": 2022,
-     "complaints": 661,
+     "complaints": 663,
      "recalls": 17,
      "top": [
       [
@@ -5961,7 +5961,7 @@
     },
     {
      "year": 2023,
-     "complaints": 219,
+     "complaints": 220,
      "recalls": 12,
      "top": [
       [
@@ -5980,39 +5980,39 @@
     },
     {
      "year": 2024,
-     "complaints": 85,
+     "complaints": 89,
      "recalls": 7,
      "top": [
       [
        "Electrical system",
-       31
+       33
       ],
       [
        "Engine",
-       25
+       26
       ],
       [
        "Power train",
-       16
+       18
       ]
      ]
     },
     {
      "year": 2025,
-     "complaints": 393,
-     "recalls": 8,
+     "complaints": 398,
+     "recalls": 9,
      "top": [
       [
        "Electrical system",
-       207
+       209
       ],
       [
        "Engine",
-       81
+       83
       ],
       [
        "Exterior lighting",
-       61
+       62
       ]
      ]
     }
@@ -6020,23 +6020,23 @@
    "topAreas": [
     [
      "Electrical system",
-     1755
+     1762
     ],
     [
      "Engine",
-     1658
+     1663
     ],
     [
      "Steering",
-     1199
+     1202
     ],
     [
      "Power train",
-     960
+     963
     ],
     [
      "Service brakes",
-     870
+     872
     ]
    ]
   },
@@ -6082,16 +6082,16 @@
     },
     {
      "year": 2018,
-     "complaints": 2617,
-     "recalls": 10,
+     "complaints": 2619,
+     "recalls": 11,
      "top": [
       [
        "Service brakes",
-       2373
+       2374
       ],
       [
        "Electrical system",
-       476
+       477
       ],
       [
        "Hydraulic",
@@ -6102,7 +6102,7 @@
     {
      "year": 2019,
      "complaints": 197,
-     "recalls": 12,
+     "recalls": 13,
      "top": [
       [
        "Fuel/propulsion system",
@@ -6121,7 +6121,7 @@
     {
      "year": 2020,
      "complaints": 166,
-     "recalls": 10,
+     "recalls": 11,
      "top": [
       [
        "Fuel/propulsion system",
@@ -6139,7 +6139,7 @@
     },
     {
      "year": 2021,
-     "complaints": 109,
+     "complaints": 110,
      "recalls": 8,
      "top": [
       [
@@ -6147,27 +6147,27 @@
        35
       ],
       [
-       "Engine",
+       "Power train",
        26
       ],
       [
-       "Power train",
-       25
+       "Engine",
+       26
       ]
      ]
     },
     {
      "year": 2022,
-     "complaints": 184,
+     "complaints": 185,
      "recalls": 12,
      "top": [
       [
        "Electrical system",
-       61
+       62
       ],
       [
        "Power train",
-       50
+       51
       ],
       [
        "Engine",
@@ -6236,11 +6236,11 @@
    "topAreas": [
     [
      "Service brakes",
-     3024
+     3025
     ],
     [
      "Electrical system",
-     846
+     848
     ],
     [
      "Hydraulic",
@@ -6252,7 +6252,7 @@
     ],
     [
      "Power train",
-     330
+     332
     ]
    ]
   },
@@ -6317,12 +6317,12 @@
     },
     {
      "year": 2019,
-     "complaints": 373,
+     "complaints": 375,
      "recalls": 7,
      "top": [
       [
        "Service brakes",
-       118
+       119
       ],
       [
        "Electrical system",
@@ -6330,13 +6330,13 @@
       ],
       [
        "Hydraulic",
-       66
+       67
       ]
      ]
     },
     {
      "year": 2020,
-     "complaints": 242,
+     "complaints": 243,
      "recalls": 3,
      "top": [
       [
@@ -6345,7 +6345,7 @@
       ],
       [
        "Engine",
-       50
+       51
       ],
       [
        "Power train",
@@ -6355,7 +6355,7 @@
     },
     {
      "year": 2021,
-     "complaints": 523,
+     "complaints": 525,
      "recalls": 16,
      "top": [
       [
@@ -6374,12 +6374,12 @@
     },
     {
      "year": 2022,
-     "complaints": 469,
+     "complaints": 471,
      "recalls": 13,
      "top": [
       [
        "Electrical system",
-       204
+       206
       ],
       [
        "Forward collision avoidance",
@@ -6387,22 +6387,22 @@
       ],
       [
        "Engine",
-       77
+       78
       ]
      ]
     },
     {
      "year": 2023,
-     "complaints": 629,
+     "complaints": 633,
      "recalls": 21,
      "top": [
       [
        "Electrical system",
-       257
+       258
       ],
       [
        "Suspension",
-       125
+       128
       ],
       [
        "Engine",
@@ -6412,35 +6412,35 @@
     },
     {
      "year": 2024,
-     "complaints": 341,
+     "complaints": 348,
      "recalls": 18,
      "top": [
       [
        "Electrical system",
-       159
+       163
       ],
       [
        "Engine",
-       137
+       139
       ],
       [
        "Fuel/propulsion system",
-       53
+       55
       ]
      ]
     },
     {
      "year": 2025,
-     "complaints": 130,
+     "complaints": 136,
      "recalls": 5,
      "top": [
       [
        "Electrical system",
-       52
+       53
       ],
       [
        "Engine",
-       33
+       34
       ],
       [
        "Power train",
@@ -6452,23 +6452,23 @@
    "topAreas": [
     [
      "Electrical system",
-     1465
+     1473
     ],
     [
      "Engine",
-     860
+     866
     ],
     [
      "Power train",
-     608
+     611
     ],
     [
      "Service brakes",
-     404
+     407
     ],
     [
      "Fuel/propulsion system",
-     364
+     366
     ]
    ]
   },
@@ -6495,12 +6495,12 @@
     },
     {
      "year": 2017,
-     "complaints": 313,
+     "complaints": 315,
      "recalls": 5,
      "top": [
       [
        "Service brakes",
-       79
+       81
       ],
       [
        "Engine",
@@ -6514,12 +6514,12 @@
     },
     {
      "year": 2018,
-     "complaints": 1835,
+     "complaints": 1839,
      "recalls": 14,
      "top": [
       [
        "Steering",
-       1118
+       1120
       ],
       [
        "Suspension",
@@ -6527,13 +6527,13 @@
       ],
       [
        "Electrical system",
-       271
+       272
       ]
      ]
     },
     {
      "year": 2019,
-     "complaints": 754,
+     "complaints": 755,
      "recalls": 9,
      "top": [
       [
@@ -6542,7 +6542,7 @@
       ],
       [
        "Electrical system",
-       154
+       155
       ],
       [
        "Suspension",
@@ -6552,7 +6552,7 @@
     },
     {
      "year": 2020,
-     "complaints": 625,
+     "complaints": 626,
      "recalls": 12,
      "top": [
       [
@@ -6571,31 +6571,31 @@
     },
     {
      "year": 2021,
-     "complaints": 971,
+     "complaints": 976,
      "recalls": 15,
      "top": [
       [
        "Electrical system",
-       315
+       316
       ],
       [
        "Steering",
-       256
+       258
       ],
       [
        "Engine",
-       227
+       229
       ]
      ]
     },
     {
      "year": 2022,
-     "complaints": 426,
+     "complaints": 430,
      "recalls": 15,
      "top": [
       [
        "Electrical system",
-       181
+       182
       ],
       [
        "Engine",
@@ -6603,18 +6603,18 @@
       ],
       [
        "Steering",
-       93
+       95
       ]
      ]
     },
     {
      "year": 2023,
-     "complaints": 383,
+     "complaints": 384,
      "recalls": 14,
      "top": [
       [
        "Electrical system",
-       201
+       202
       ],
       [
        "Engine",
@@ -6622,7 +6622,7 @@
       ],
       [
        "Fuel/propulsion system",
-       67
+       68
       ]
      ]
     },
@@ -6634,12 +6634,12 @@
     },
     {
      "year": 2025,
-     "complaints": 82,
+     "complaints": 84,
      "recalls": 4,
      "top": [
       [
        "Electrical system",
-       41
+       42
       ],
       [
        "Engine",
@@ -6655,23 +6655,23 @@
    "topAreas": [
     [
      "Steering",
-     2269
+     2275
     ],
     [
      "Electrical system",
-     1449
+     1456
     ],
     [
      "Suspension",
-     838
+     841
     ],
     [
      "Engine",
-     817
+     820
     ],
     [
      "Power train",
-     721
+     724
     ]
    ]
   },
@@ -6698,7 +6698,7 @@
     },
     {
      "year": 2017,
-     "complaints": 1349,
+     "complaints": 1351,
      "recalls": 6,
      "top": [
       [
@@ -6717,12 +6717,12 @@
     },
     {
      "year": 2018,
-     "complaints": 695,
+     "complaints": 697,
      "recalls": 7,
      "top": [
       [
        "Power train",
-       300
+       302
       ],
       [
        "Electrical system",
@@ -6736,12 +6736,12 @@
     },
     {
      "year": 2019,
-     "complaints": 1707,
+     "complaints": 1712,
      "recalls": 11,
      "top": [
       [
        "Power train",
-       858
+       862
       ],
       [
        "Engine",
@@ -6749,41 +6749,41 @@
       ],
       [
        "Electrical system",
-       344
+       345
       ]
      ]
     },
     {
      "year": 2020,
-     "complaints": 351,
+     "complaints": 356,
      "recalls": 3,
      "top": [
       [
        "Power train",
-       214
+       217
       ],
       [
        "Engine",
-       47
+       49
       ],
       [
        "Electrical system",
-       36
+       38
       ]
      ]
     },
     {
      "year": 2021,
-     "complaints": 197,
+     "complaints": 201,
      "recalls": 4,
      "top": [
       [
        "Power train",
-       121
+       124
       ],
       [
        "Engine",
-       30
+       31
       ],
       [
        "Electrical system",
@@ -6793,7 +6793,7 @@
     },
     {
      "year": 2022,
-     "complaints": 58,
+     "complaints": 59,
      "recalls": 3,
      "top": [
       [
@@ -6845,15 +6845,15 @@
    "topAreas": [
     [
      "Power train",
-     2831
+     2843
     ],
     [
      "Engine",
-     1279
+     1282
     ],
     [
      "Electrical system",
-     1246
+     1249
     ],
     [
      "Service brakes",
@@ -6861,7 +6861,7 @@
     ],
     [
      "Steering",
-     278
+     279
     ]
    ]
   },
@@ -6907,16 +6907,16 @@
     },
     {
      "year": 2018,
-     "complaints": 954,
+     "complaints": 955,
      "recalls": 6,
      "top": [
       [
        "Engine",
-       479
+       480
       ],
       [
        "Electrical system",
-       384
+       385
       ],
       [
        "Power train",
@@ -6945,7 +6945,7 @@
     },
     {
      "year": 2020,
-     "complaints": 144,
+     "complaints": 145,
      "recalls": 1,
      "top": [
       [
@@ -6983,7 +6983,7 @@
     },
     {
      "year": 2022,
-     "complaints": 227,
+     "complaints": 228,
      "recalls": 4,
      "top": [
       [
@@ -7002,31 +7002,31 @@
     },
     {
      "year": 2023,
-     "complaints": 51,
+     "complaints": 52,
      "recalls": 3,
      "top": [
       [
        "Electrical system",
-       16
+       17
+      ],
+      [
+       "Engine",
+       9
       ],
       [
        "Steering",
        9
-      ],
-      [
-       "Forward collision avoidance",
-       8
       ]
      ]
     },
     {
      "year": 2024,
-     "complaints": 56,
+     "complaints": 57,
      "recalls": 1,
      "top": [
       [
        "Forward collision avoidance",
-       26
+       27
       ],
       [
        "Electrical system",
@@ -7040,19 +7040,19 @@
     },
     {
      "year": 2025,
-     "complaints": 31,
+     "complaints": 33,
      "recalls": 1,
      "top": [
       [
        "Electrical system",
-       13
+       14
       ],
       [
        "Forward collision avoidance",
-       11
+       12
       ],
       [
-       "Lane departure",
+       "Air bags",
        4
       ]
      ]
@@ -7061,11 +7061,11 @@
    "topAreas": [
     [
      "Engine",
-     1003
+     1005
     ],
     [
      "Electrical system",
-     934
+     937
     ],
     [
      "Power train",
@@ -7073,11 +7073,11 @@
     ],
     [
      "Service brakes",
-     176
+     178
     ],
     [
      "Forward collision avoidance",
-     149
+     151
     ]
    ]
   },
@@ -7109,7 +7109,7 @@
     },
     {
      "year": 2020,
-     "complaints": 491,
+     "complaints": 492,
      "recalls": 7,
      "top": [
       [
@@ -7128,12 +7128,12 @@
     },
     {
      "year": 2021,
-     "complaints": 296,
+     "complaints": 298,
      "recalls": 8,
      "top": [
       [
        "Steering",
-       95
+       96
       ],
       [
        "Power train",
@@ -7147,7 +7147,7 @@
     },
     {
      "year": 2022,
-     "complaints": 124,
+     "complaints": 127,
      "recalls": 8,
      "top": [
       [
@@ -7156,11 +7156,11 @@
       ],
       [
        "Electrical system",
-       33
+       34
       ],
       [
        "Power train",
-       22
+       24
       ]
      ]
     },
@@ -7225,15 +7225,15 @@
    "topAreas": [
     [
      "Steering",
-     339
+     340
     ],
     [
      "Electrical system",
-     293
+     294
     ],
     [
      "Power train",
-     161
+     163
     ],
     [
      "Engine",
@@ -7241,7 +7241,7 @@
     ],
     [
      "Suspension",
-     109
+     110
     ]
    ]
   },
@@ -7382,7 +7382,7 @@
     },
     {
      "year": 2023,
-     "complaints": 31,
+     "complaints": 32,
      "recalls": 0,
      "top": [
       [
@@ -7395,7 +7395,7 @@
       ],
       [
        "Service brakes",
-       4
+       5
       ]
      ]
     },
@@ -7420,7 +7420,7 @@
     },
     {
      "year": 2025,
-     "complaints": 8,
+     "complaints": 10,
      "recalls": 2,
      "top": [
       [
@@ -7432,7 +7432,7 @@
        2
       ],
       [
-       "Hydraulic",
+       "Lane departure",
        1
       ]
      ]
@@ -7457,7 +7457,7 @@
     ],
     [
      "Service brakes",
-     163
+     164
     ]
    ]
   },
@@ -7465,7 +7465,7 @@
    "years": [
     {
      "year": 2016,
-     "complaints": 543,
+     "complaints": 544,
      "recalls": 7,
      "top": [
       [
@@ -7474,7 +7474,7 @@
       ],
       [
        "Electrical system",
-       125
+       126
       ],
       [
        "Engine",
@@ -7484,7 +7484,7 @@
     },
     {
      "year": 2017,
-     "complaints": 605,
+     "complaints": 608,
      "recalls": 5,
      "top": [
       [
@@ -7560,7 +7560,7 @@
     },
     {
      "year": 2021,
-     "complaints": 307,
+     "complaints": 309,
      "recalls": 10,
      "top": [
       [
@@ -7569,7 +7569,7 @@
       ],
       [
        "Engine",
-       61
+       63
       ],
       [
        "Fuel/propulsion system",
@@ -7579,12 +7579,12 @@
     },
     {
      "year": 2022,
-     "complaints": 281,
+     "complaints": 283,
      "recalls": 6,
      "top": [
       [
        "Engine",
-       157
+       159
       ],
       [
        "Fuel/propulsion system",
@@ -7598,16 +7598,16 @@
     },
     {
      "year": 2023,
-     "complaints": 804,
+     "complaints": 814,
      "recalls": 6,
      "top": [
       [
        "Engine",
-       328
+       331
       ],
       [
        "Engine and engine cooling",
-       128
+       130
       ],
       [
        "Fuel/propulsion system",
@@ -7617,12 +7617,12 @@
     },
     {
      "year": 2024,
-     "complaints": 252,
+     "complaints": 259,
      "recalls": 4,
      "top": [
       [
        "Engine",
-       75
+       76
       ],
       [
        "Power train",
@@ -7630,7 +7630,7 @@
       ],
       [
        "Visibility",
-       35
+       41
       ]
      ]
     },
@@ -7657,23 +7657,23 @@
    "topAreas": [
     [
      "Engine",
-     854
+     862
+    ],
+    [
+     "Power train",
+     587
     ],
     [
      "Service brakes",
      587
     ],
     [
-     "Power train",
-     585
-    ],
-    [
      "Electrical system",
-     571
+     573
     ],
     [
      "Forward collision avoidance",
-     515
+     516
     ]
    ]
   },
@@ -7700,12 +7700,12 @@
     },
     {
      "year": 2017,
-     "complaints": 232,
+     "complaints": 233,
      "recalls": 3,
      "top": [
       [
        "Power train",
-       76
+       77
       ],
       [
        "Engine",
@@ -7713,7 +7713,7 @@
       ],
       [
        "Electrical system",
-       33
+       34
       ]
      ]
     },
@@ -7757,7 +7757,7 @@
     },
     {
      "year": 2020,
-     "complaints": 211,
+     "complaints": 212,
      "recalls": 4,
      "top": [
       [
@@ -7814,7 +7814,7 @@
     },
     {
      "year": 2023,
-     "complaints": 22,
+     "complaints": 23,
      "recalls": 1,
      "top": [
       [
@@ -7827,7 +7827,7 @@
       ],
       [
        "Engine",
-       4
+       5
       ]
      ]
     },
@@ -7873,11 +7873,11 @@
    "topAreas": [
     [
      "Power train",
-     344
+     345
     ],
     [
      "Electrical system",
-     310
+     311
     ],
     [
      "Forward collision avoidance",
@@ -7885,11 +7885,11 @@
     ],
     [
      "Service brakes",
-     185
+     186
     ],
     [
      "Engine",
-     176
+     177
     ]
    ]
   },
@@ -7916,12 +7916,12 @@
     },
     {
      "year": 2017,
-     "complaints": 188,
+     "complaints": 189,
      "recalls": 2,
      "top": [
       [
        "Engine",
-       83
+       84
       ],
       [
        "Power train",
@@ -7998,7 +7998,7 @@
     },
     {
      "year": 2022,
-     "complaints": 139,
+     "complaints": 140,
      "recalls": 5,
      "top": [
       [
@@ -8007,7 +8007,7 @@
       ],
       [
        "Electrical system",
-       20
+       21
       ],
       [
        "Engine",
@@ -8017,7 +8017,7 @@
     },
     {
      "year": 2023,
-     "complaints": 108,
+     "complaints": 110,
      "recalls": 1,
      "top": [
       [
@@ -8025,18 +8025,18 @@
        24
       ],
       [
-       "Service brakes",
+       "Fuel/propulsion system",
        22
       ],
       [
-       "Fuel/propulsion system",
-       21
+       "Service brakes",
+       22
       ]
      ]
     },
     {
      "year": 2024,
-     "complaints": 88,
+     "complaints": 89,
      "recalls": 2,
      "top": [
       [
@@ -8076,7 +8076,7 @@
    "topAreas": [
     [
      "Engine",
-     218
+     220
     ],
     [
      "Service brakes",
@@ -8084,7 +8084,7 @@
     ],
     [
      "Electrical system",
-     144
+     145
     ],
     [
      "Power train",
@@ -8233,7 +8233,7 @@
     },
     {
      "year": 2023,
-     "complaints": 68,
+     "complaints": 69,
      "recalls": 1,
      "top": [
       [
@@ -8316,16 +8316,16 @@
    "years": [
     {
      "year": 2016,
-     "complaints": 109,
+     "complaints": 110,
      "recalls": 6,
      "top": [
       [
-       "Service brakes",
+       "Power train",
        16
       ],
       [
-       "Power train",
-       15
+       "Service brakes",
+       16
       ],
       [
        "Engine",
@@ -8487,7 +8487,7 @@
     },
     {
      "year": 2025,
-     "complaints": 30,
+     "complaints": 31,
      "recalls": 2,
      "top": [
       [
@@ -8496,11 +8496,11 @@
       ],
       [
        "Power train",
-       8
+       9
       ],
       [
        "Engine",
-       7
+       8
       ]
      ]
     }
@@ -8520,7 +8520,7 @@
     ],
     [
      "Power train",
-     43
+     45
     ],
     [
      "Vehicle speed control",
@@ -8532,7 +8532,7 @@
    "years": [
     {
      "year": 2016,
-     "complaints": 303,
+     "complaints": 305,
      "recalls": 2,
      "top": [
       [
@@ -8541,17 +8541,17 @@
       ],
       [
        "Power train",
-       31
+       32
       ],
       [
        "Air bags",
-       26
+       27
       ]
      ]
     },
     {
      "year": 2017,
-     "complaints": 798,
+     "complaints": 799,
      "recalls": 4,
      "top": [
       [
@@ -8627,12 +8627,12 @@
     },
     {
      "year": 2021,
-     "complaints": 162,
+     "complaints": 164,
      "recalls": 6,
      "top": [
       [
        "Electrical system",
-       42
+       43
       ],
       [
        "Forward collision avoidance",
@@ -8640,18 +8640,18 @@
       ],
       [
        "Seat belts",
-       27
+       28
       ]
      ]
     },
     {
      "year": 2022,
-     "complaints": 159,
+     "complaints": 160,
      "recalls": 7,
      "top": [
       [
        "Electrical system",
-       38
+       39
       ],
       [
        "Seat belts",
@@ -8659,7 +8659,7 @@
       ],
       [
        "Forward collision avoidance",
-       24
+       25
       ]
      ]
     },
@@ -8684,7 +8684,7 @@
     },
     {
      "year": 2024,
-     "complaints": 64,
+     "complaints": 65,
      "recalls": 1,
      "top": [
       [
@@ -8693,7 +8693,7 @@
       ],
       [
        "Engine",
-       10
+       11
       ],
       [
        "Forward collision avoidance",
@@ -8724,22 +8724,22 @@
    "topAreas": [
     [
      "Engine",
-     951
+     952
     ],
     [
      "Electrical system",
-     400
+     402
     ],
     [
      "Power train",
-     245
+     246
     ],
     [
      "Structure",
      190
     ],
     [
-     "Steering",
+     "Exterior lighting",
      166
     ]
    ]
@@ -8767,12 +8767,12 @@
     },
     {
      "year": 2017,
-     "complaints": 1101,
+     "complaints": 1103,
      "recalls": 3,
      "top": [
       [
        "Engine",
-       606
+       607
       ],
       [
        "Power train",
@@ -8805,12 +8805,12 @@
     },
     {
      "year": 2019,
-     "complaints": 390,
+     "complaints": 392,
      "recalls": 1,
      "top": [
       [
        "Engine",
-       205
+       206
       ],
       [
        "Service brakes",
@@ -8824,12 +8824,12 @@
     },
     {
      "year": 2020,
-     "complaints": 180,
+     "complaints": 181,
      "recalls": 1,
      "top": [
       [
        "Engine",
-       74
+       75
       ],
       [
        "Service brakes",
@@ -8862,7 +8862,7 @@
     },
     {
      "year": 2022,
-     "complaints": 392,
+     "complaints": 393,
      "recalls": 3,
      "top": [
       [
@@ -8881,7 +8881,7 @@
     },
     {
      "year": 2023,
-     "complaints": 141,
+     "complaints": 142,
      "recalls": 2,
      "top": [
       [
@@ -8900,7 +8900,7 @@
     },
     {
      "year": 2024,
-     "complaints": 107,
+     "complaints": 108,
      "recalls": 4,
      "top": [
       [
@@ -8919,12 +8919,12 @@
     },
     {
      "year": 2025,
-     "complaints": 304,
+     "complaints": 305,
      "recalls": 6,
      "top": [
       [
        "Forward collision avoidance",
-       153
+       154
       ],
       [
        "Electrical system",
@@ -8940,7 +8940,7 @@
    "topAreas": [
     [
      "Engine",
-     1766
+     1769
     ],
     [
      "Power train",
@@ -8948,7 +8948,7 @@
     ],
     [
      "Electrical system",
-     593
+     594
     ],
     [
      "Service brakes",
@@ -8964,12 +8964,12 @@
    "years": [
     {
      "year": 2016,
-     "complaints": 316,
+     "complaints": 317,
      "recalls": 3,
      "top": [
       [
        "Engine",
-       202
+       203
       ],
       [
        "Power train",
@@ -8983,16 +8983,16 @@
     },
     {
      "year": 2017,
-     "complaints": 1342,
+     "complaints": 1345,
      "recalls": 7,
      "top": [
       [
        "Engine",
-       865
+       867
       ],
       [
        "Power train",
-       211
+       213
       ],
       [
        "Service brakes",
@@ -9002,12 +9002,12 @@
     },
     {
      "year": 2018,
-     "complaints": 440,
+     "complaints": 443,
      "recalls": 5,
      "top": [
       [
        "Engine",
-       253
+       255
       ],
       [
        "Service brakes",
@@ -9021,12 +9021,12 @@
     },
     {
      "year": 2019,
-     "complaints": 235,
+     "complaints": 236,
      "recalls": 3,
      "top": [
       [
        "Engine",
-       88
+       89
       ],
       [
        "Power train",
@@ -9034,18 +9034,18 @@
       ],
       [
        "Electrical system",
-       31
+       32
       ]
      ]
     },
     {
      "year": 2020,
-     "complaints": 225,
+     "complaints": 228,
      "recalls": 2,
      "top": [
       [
        "Engine",
-       86
+       89
       ],
       [
        "Power train",
@@ -9059,16 +9059,16 @@
     },
     {
      "year": 2021,
-     "complaints": 194,
+     "complaints": 198,
      "recalls": 8,
      "top": [
       [
        "Power train",
-       59
+       62
       ],
       [
        "Engine",
-       46
+       47
       ],
       [
        "Electrical system",
@@ -9097,7 +9097,7 @@
     },
     {
      "year": 2023,
-     "complaints": 220,
+     "complaints": 221,
      "recalls": 1,
      "top": [
       [
@@ -9106,7 +9106,7 @@
       ],
       [
        "Forward collision avoidance",
-       38
+       39
       ],
       [
        "Electrical system",
@@ -9116,12 +9116,12 @@
     },
     {
      "year": 2024,
-     "complaints": 170,
+     "complaints": 171,
      "recalls": 7,
      "top": [
       [
        "Power train",
-       47
+       48
       ],
       [
        "Electrical system",
@@ -9135,16 +9135,16 @@
     },
     {
      "year": 2025,
-     "complaints": 142,
+     "complaints": 146,
      "recalls": 5,
      "top": [
       [
        "Electrical system",
-       30
+       31
       ],
       [
        "Power train",
-       23
+       25
       ],
       [
        "Forward collision avoidance",
@@ -9156,23 +9156,23 @@
    "topAreas": [
     [
      "Engine",
-     1658
+     1669
     ],
     [
      "Power train",
-     566
+     574
     ],
     [
      "Electrical system",
-     362
+     364
     ],
     [
      "Service brakes",
-     301
+     303
     ],
     [
      "Fuel/propulsion system",
-     234
+     236
     ]
    ]
   },
@@ -9180,7 +9180,7 @@
    "years": [
     {
      "year": 2016,
-     "complaints": 892,
+     "complaints": 893,
      "recalls": 8,
      "top": [
       [
@@ -9199,12 +9199,12 @@
     },
     {
      "year": 2017,
-     "complaints": 884,
+     "complaints": 886,
      "recalls": 4,
      "top": [
       [
        "Engine",
-       450
+       452
       ],
       [
        "Steering",
@@ -9218,12 +9218,12 @@
     },
     {
      "year": 2018,
-     "complaints": 386,
+     "complaints": 387,
      "recalls": 1,
      "top": [
       [
        "Engine",
-       218
+       219
       ],
       [
        "Electrical system",
@@ -9231,18 +9231,18 @@
       ],
       [
        "Power train",
-       43
+       44
       ]
      ]
     },
     {
      "year": 2019,
-     "complaints": 174,
+     "complaints": 175,
      "recalls": 0,
      "top": [
       [
        "Engine",
-       92
+       93
       ],
       [
        "Fuel/propulsion system",
@@ -9275,7 +9275,7 @@
     },
     {
      "year": 2021,
-     "complaints": 136,
+     "complaints": 137,
      "recalls": 4,
      "top": [
       [
@@ -9284,7 +9284,7 @@
       ],
       [
        "Power train",
-       26
+       27
       ],
       [
        "Fuel/propulsion system",
@@ -9372,7 +9372,7 @@
    "topAreas": [
     [
      "Engine",
-     1430
+     1434
     ],
     [
      "Electrical system",
@@ -9380,7 +9380,7 @@
     ],
     [
      "Power train",
-     303
+     307
     ],
     [
      "Fuel/propulsion system",
@@ -9420,7 +9420,7 @@
     },
     {
      "year": 2020,
-     "complaints": 550,
+     "complaints": 554,
      "recalls": 5,
      "top": [
       [
@@ -9429,7 +9429,7 @@
       ],
       [
        "Visibility/wiper",
-       116
+       117
       ],
       [
        "Suspension",
@@ -9477,7 +9477,7 @@
     },
     {
      "year": 2023,
-     "complaints": 416,
+     "complaints": 417,
      "recalls": 5,
      "top": [
       [
@@ -9496,7 +9496,7 @@
     },
     {
      "year": 2024,
-     "complaints": 404,
+     "complaints": 408,
      "recalls": 5,
      "top": [
       [
@@ -9504,23 +9504,23 @@
        223
       ],
       [
-       "Forward collision avoidance",
-       55
+       "Seat belts",
+       56
       ],
       [
-       "Seat belts",
+       "Forward collision avoidance",
        55
       ]
      ]
     },
     {
      "year": 2025,
-     "complaints": 262,
+     "complaints": 265,
      "recalls": 3,
      "top": [
       [
        "Service brakes",
-       97
+       98
       ],
       [
        "Seat belts",
@@ -9536,23 +9536,23 @@
    "topAreas": [
     [
      "Service brakes",
-     442
+     444
     ],
     [
      "Seat belts",
-     434
+     435
     ],
     [
      "Engine",
-     327
+     330
     ],
     [
      "Visibility/wiper",
-     272
+     273
     ],
     [
      "Electrical system",
-     207
+     210
     ]
    ]
   },
@@ -9610,7 +9610,7 @@
     },
     {
      "year": 2020,
-     "complaints": 192,
+     "complaints": 193,
      "recalls": 6,
      "top": [
       [
@@ -9623,7 +9623,7 @@
       ],
       [
        "Power train",
-       24
+       25
       ]
      ]
     },
@@ -9648,12 +9648,12 @@
     },
     {
      "year": 2022,
-     "complaints": 132,
+     "complaints": 134,
      "recalls": 3,
      "top": [
       [
        "Electrical system",
-       41
+       42
       ],
       [
        "Engine",
@@ -9730,11 +9730,11 @@
     ],
     [
      "Electrical system",
-     243
+     244
     ],
     [
      "Power train",
-     118
+     119
     ],
     [
      "Forward collision avoidance",
@@ -9864,7 +9864,7 @@
     },
     {
      "year": 2022,
-     "complaints": 28,
+     "complaints": 29,
      "recalls": 1,
      "top": [
       [
@@ -9883,7 +9883,7 @@
     },
     {
      "year": 2023,
-     "complaints": 66,
+     "complaints": 67,
      "recalls": 3,
      "top": [
       [
@@ -9902,7 +9902,7 @@
     },
     {
      "year": 2024,
-     "complaints": 28,
+     "complaints": 29,
      "recalls": 0,
      "top": [
       [
@@ -9910,12 +9910,12 @@
        8
       ],
       [
-       "Air bags",
+       "Electrical system",
        7
       ],
       [
-       "Electrical system",
-       6
+       "Air bags",
+       7
       ]
      ]
     },
@@ -9933,7 +9933,7 @@
     ],
     [
      "Electrical system",
-     149
+     150
     ],
     [
      "Power train",
@@ -9945,7 +9945,7 @@
     ],
     [
      "Air bags",
-     80
+     81
     ]
    ]
   },
@@ -10029,12 +10029,12 @@
     },
     {
      "year": 2020,
-     "complaints": 174,
+     "complaints": 175,
      "recalls": 2,
      "top": [
       [
        "Engine",
-       82
+       83
       ],
       [
        "Electrical system",
@@ -10067,16 +10067,16 @@
     },
     {
      "year": 2022,
-     "complaints": 47,
+     "complaints": 48,
      "recalls": 1,
      "top": [
       [
        "Engine",
-       22
+       23
       ],
       [
        "Electrical system",
-       8
+       9
       ],
       [
        "Forward collision avoidance",
@@ -10145,11 +10145,11 @@
    "topAreas": [
     [
      "Engine",
-     606
+     608
     ],
     [
      "Electrical system",
-     234
+     235
     ],
     [
      "Service brakes",
@@ -10157,7 +10157,7 @@
     ],
     [
      "Power train",
-     114
+     115
     ],
     [
      "Fuel/propulsion system",
@@ -10193,7 +10193,7 @@
     },
     {
      "year": 2020,
-     "complaints": 797,
+     "complaints": 799,
      "recalls": 7,
      "top": [
       [
@@ -10202,7 +10202,7 @@
       ],
       [
        "Engine",
-       161
+       163
       ],
       [
        "Visibility/wiper",
@@ -10212,12 +10212,12 @@
     },
     {
      "year": 2021,
-     "complaints": 385,
+     "complaints": 386,
      "recalls": 5,
      "top": [
       [
        "Engine",
-       70
+       71
       ],
       [
        "Visibility/wiper",
@@ -10231,20 +10231,20 @@
     },
     {
      "year": 2022,
-     "complaints": 341,
+     "complaints": 346,
      "recalls": 7,
      "top": [
       [
        "Electrical system",
-       76
+       79
       ],
       [
        "Visibility/wiper",
-       75
+       76
       ],
       [
        "Engine",
-       35
+       37
       ]
      ]
     },
@@ -10288,12 +10288,12 @@
     },
     {
      "year": 2025,
-     "complaints": 135,
+     "complaints": 137,
      "recalls": 3,
      "top": [
       [
        "Engine",
-       56
+       57
       ],
       [
        "Electrical system",
@@ -10309,15 +10309,15 @@
    "topAreas": [
     [
      "Engine",
-     362
+     368
     ],
     [
      "Visibility/wiper",
-     357
+     358
     ],
     [
      "Electrical system",
-     316
+     320
     ],
     [
      "Exterior lighting",
@@ -10325,7 +10325,7 @@
     ],
     [
      "Power train",
-     179
+     180
     ]
    ]
   },
@@ -10439,7 +10439,7 @@
     },
     {
      "year": 2025,
-     "complaints": 54,
+     "complaints": 55,
      "recalls": 2,
      "top": [
       [
@@ -10448,11 +10448,11 @@
       ],
       [
        "Electrical system",
-       12
+       13
       ],
       [
        "Exterior lighting",
-       6
+       7
       ]
      ]
     }
@@ -10464,7 +10464,7 @@
     ],
     [
      "Electrical system",
-     97
+     98
     ],
     [
      "Engine",
@@ -10541,7 +10541,7 @@
     },
     {
      "year": 2019,
-     "complaints": 220,
+     "complaints": 221,
      "recalls": 1,
      "top": [
       [
@@ -10560,12 +10560,12 @@
     },
     {
      "year": 2020,
-     "complaints": 157,
+     "complaints": 158,
      "recalls": 0,
      "top": [
       [
        "Engine",
-       105
+       106
       ],
       [
        "Power train",
@@ -10611,7 +10611,7 @@
    "topAreas": [
     [
      "Engine",
-     965
+     966
     ],
     [
      "Electrical system",
@@ -10635,31 +10635,31 @@
    "years": [
     {
      "year": 2016,
-     "complaints": 840,
+     "complaints": 842,
      "recalls": 5,
      "top": [
       [
        "Engine",
-       572
+       573
       ],
       [
        "Engine and engine cooling",
-       108
+       109
       ],
       [
        "Fuel/propulsion system",
-       86
+       87
       ]
      ]
     },
     {
      "year": 2017,
-     "complaints": 293,
+     "complaints": 295,
      "recalls": 3,
      "top": [
       [
        "Engine",
-       195
+       196
       ],
       [
        "Electrical system",
@@ -10673,20 +10673,20 @@
     },
     {
      "year": 2018,
-     "complaints": 228,
+     "complaints": 230,
      "recalls": 3,
      "top": [
       [
        "Engine",
-       147
+       148
       ],
       [
        "Power train",
-       32
+       33
       ],
       [
        "Electrical system",
-       22
+       23
       ]
      ]
     },
@@ -10711,12 +10711,12 @@
     },
     {
      "year": 2020,
-     "complaints": 398,
+     "complaints": 399,
      "recalls": 1,
      "top": [
       [
        "Engine",
-       252
+       253
       ],
       [
        "Power train",
@@ -10730,12 +10730,12 @@
     },
     {
      "year": 2021,
-     "complaints": 251,
+     "complaints": 253,
      "recalls": 2,
      "top": [
       [
        "Engine",
-       147
+       149
       ],
       [
        "Engine and engine cooling",
@@ -10749,16 +10749,16 @@
     },
     {
      "year": 2022,
-     "complaints": 99,
+     "complaints": 102,
      "recalls": 1,
      "top": [
       [
        "Engine",
-       56
+       57
       ],
       [
        "Engine and engine cooling",
-       22
+       24
       ],
       [
        "Power train",
@@ -10827,23 +10827,23 @@
    "topAreas": [
     [
      "Engine",
-     1483
+     1490
     ],
     [
      "Power train",
-     266
+     267
     ],
     [
      "Engine and engine cooling",
-     218
+     222
     ],
     [
      "Electrical system",
-     207
+     208
     ],
     [
      "Fuel/propulsion system",
-     163
+     164
     ]
    ]
   },
@@ -10881,20 +10881,20 @@
     },
     {
      "year": 2021,
-     "complaints": 404,
+     "complaints": 407,
      "recalls": 2,
      "top": [
       [
        "Engine",
-       251
+       253
       ],
       [
        "Power train",
-       68
+       69
       ],
       [
        "Electrical system",
-       51
+       52
       ]
      ]
     },
@@ -10978,15 +10978,15 @@
    "topAreas": [
     [
      "Engine",
-     320
+     322
     ],
     [
      "Electrical system",
-     97
+     98
     ],
     [
      "Power train",
-     88
+     89
     ],
     [
      "Engine and engine cooling",
@@ -11059,12 +11059,12 @@
     },
     {
      "year": 2019,
-     "complaints": 1038,
+     "complaints": 1040,
      "recalls": 3,
      "top": [
       [
        "Electrical system",
-       364
+       365
       ],
       [
        "Visibility/wiper",
@@ -11097,7 +11097,7 @@
     },
     {
      "year": 2021,
-     "complaints": 301,
+     "complaints": 302,
      "recalls": 4,
      "top": [
       [
@@ -11106,7 +11106,7 @@
       ],
       [
        "Electrical system",
-       77
+       78
       ],
       [
        "Forward collision avoidance",
@@ -11135,12 +11135,12 @@
     },
     {
      "year": 2023,
-     "complaints": 90,
+     "complaints": 91,
      "recalls": 2,
      "top": [
       [
        "Forward collision avoidance",
-       23
+       24
       ],
       [
        "Electrical system",
@@ -11194,7 +11194,7 @@
    "topAreas": [
     [
      "Electrical system",
-     1777
+     1779
     ],
     [
      "Visibility/wiper",
@@ -11206,7 +11206,7 @@
     ],
     [
      "Forward collision avoidance",
-     256
+     257
     ],
     [
      "Visibility",
@@ -11275,7 +11275,7 @@
     },
     {
      "year": 2019,
-     "complaints": 839,
+     "complaints": 840,
      "recalls": 3,
      "top": [
       [
@@ -11284,17 +11284,17 @@
       ],
       [
        "Electrical system",
-       135
+       136
       ],
       [
        "Engine",
-       108
+       109
       ]
      ]
     },
     {
      "year": 2020,
-     "complaints": 606,
+     "complaints": 607,
      "recalls": 0,
      "top": [
       [
@@ -11303,7 +11303,7 @@
       ],
       [
        "Electrical system",
-       104
+       105
       ],
       [
        "Engine",
@@ -11332,7 +11332,7 @@
     },
     {
      "year": 2022,
-     "complaints": 105,
+     "complaints": 106,
      "recalls": 1,
      "top": [
       [
@@ -11341,7 +11341,7 @@
       ],
       [
        "Forward collision avoidance",
-       17
+       18
       ],
       [
        "Electrical system",
@@ -11351,7 +11351,7 @@
     },
     {
      "year": 2023,
-     "complaints": 77,
+     "complaints": 78,
      "recalls": 1,
      "top": [
       [
@@ -11389,7 +11389,7 @@
     },
     {
      "year": 2025,
-     "complaints": 109,
+     "complaints": 110,
      "recalls": 3,
      "top": [
       [
@@ -11414,7 +11414,7 @@
     ],
     [
      "Electrical system",
-     580
+     582
     ],
     [
      "Air bags",
@@ -11422,7 +11422,7 @@
     ],
     [
      "Engine",
-     388
+     389
     ],
     [
      "Power train",
@@ -11434,7 +11434,7 @@
    "years": [
     {
      "year": 2016,
-     "complaints": 133,
+     "complaints": 134,
      "recalls": 1,
      "top": [
       [
@@ -11567,7 +11567,7 @@
     },
     {
      "year": 2023,
-     "complaints": 37,
+     "complaints": 38,
      "recalls": 0,
      "top": [
       [
@@ -11626,7 +11626,7 @@
    "topAreas": [
     [
      "Visibility/wiper",
-     293
+     294
     ],
     [
      "Electrical system",
@@ -11688,7 +11688,7 @@
     },
     {
      "year": 2018,
-     "complaints": 154,
+     "complaints": 155,
      "recalls": 5,
      "top": [
       [
@@ -11700,14 +11700,14 @@
        34
       ],
       [
-       "Electrical system",
+       "Engine",
        13
       ]
      ]
     },
     {
      "year": 2019,
-     "complaints": 194,
+     "complaints": 195,
      "recalls": 5,
      "top": [
       [
@@ -11854,7 +11854,7 @@
     ],
     [
      "Engine",
-     46
+     47
     ],
     [
      "Service brakes",
@@ -11884,7 +11884,7 @@
     },
     {
      "year": 2019,
-     "complaints": 450,
+     "complaints": 451,
      "recalls": 9,
      "top": [
       [
@@ -11903,7 +11903,7 @@
     },
     {
      "year": 2020,
-     "complaints": 328,
+     "complaints": 329,
      "recalls": 5,
      "top": [
       [
@@ -11922,7 +11922,7 @@
     },
     {
      "year": 2021,
-     "complaints": 106,
+     "complaints": 107,
      "recalls": 2,
      "top": [
       [
@@ -11941,12 +11941,12 @@
     },
     {
      "year": 2022,
-     "complaints": 57,
+     "complaints": 59,
      "recalls": 2,
      "top": [
       [
        "Power train",
-       15
+       17
       ],
       [
        "Service brakes",
@@ -12023,7 +12023,7 @@
     ],
     [
      "Power train",
-     196
+     198
     ],
     [
      "Visibility/wiper",
@@ -12068,12 +12068,12 @@
     },
     {
      "year": 2018,
-     "complaints": 1050,
+     "complaints": 1052,
      "recalls": 19,
      "top": [
       [
        "Forward collision avoidance",
-       205
+       206
       ],
       [
        "Suspension",
@@ -12106,16 +12106,16 @@
     },
     {
      "year": 2020,
-     "complaints": 458,
+     "complaints": 459,
      "recalls": 21,
      "top": [
       [
        "Forward collision avoidance",
-       157
+       158
       ],
       [
        "Vehicle speed control",
-       70
+       71
       ],
       [
        "Service brakes",
@@ -12125,16 +12125,16 @@
     },
     {
      "year": 2021,
-     "complaints": 684,
+     "complaints": 687,
      "recalls": 22,
      "top": [
       [
        "Forward collision avoidance",
-       413
+       414
       ],
       [
        "Service brakes",
-       127
+       128
       ],
       [
        "Vehicle speed control",
@@ -12163,7 +12163,7 @@
     },
     {
      "year": 2023,
-     "complaints": 443,
+     "complaints": 445,
      "recalls": 12,
      "top": [
       [
@@ -12172,7 +12172,7 @@
       ],
       [
        "Steering",
-       94
+       95
       ],
       [
        "Vehicle speed control",
@@ -12182,7 +12182,7 @@
     },
     {
      "year": 2024,
-     "complaints": 229,
+     "complaints": 231,
      "recalls": 5,
      "top": [
       [
@@ -12201,7 +12201,7 @@
     },
     {
      "year": 2025,
-     "complaints": 130,
+     "complaints": 131,
      "recalls": 3,
      "top": [
       [
@@ -12210,7 +12210,7 @@
       ],
       [
        "Steering",
-       28
+       29
       ],
       [
        "Electrical system",
@@ -12222,23 +12222,23 @@
    "topAreas": [
     [
      "Forward collision avoidance",
-     1763
+     1766
     ],
     [
      "Vehicle speed control",
-     640
+     642
     ],
     [
      "Service brakes",
-     584
+     586
     ],
     [
      "Electrical system",
-     581
+     583
     ],
     [
      "Steering",
-     421
+     424
     ]
    ]
   },
@@ -12270,7 +12270,7 @@
     },
     {
      "year": 2020,
-     "complaints": 289,
+     "complaints": 290,
      "recalls": 24,
      "top": [
       [
@@ -12289,12 +12289,12 @@
     },
     {
      "year": 2021,
-     "complaints": 1113,
+     "complaints": 1119,
      "recalls": 23,
      "top": [
       [
        "Forward collision avoidance",
-       586
+       587
       ],
       [
        "Service brakes",
@@ -12302,13 +12302,13 @@
       ],
       [
        "Vehicle speed control",
-       164
+       165
       ]
      ]
     },
     {
      "year": 2022,
-     "complaints": 901,
+     "complaints": 905,
      "recalls": 20,
      "top": [
       [
@@ -12327,35 +12327,35 @@
     },
     {
      "year": 2023,
-     "complaints": 1225,
+     "complaints": 1231,
      "recalls": 17,
      "top": [
       [
        "Forward collision avoidance",
-       487
+       488
       ],
       [
        "Steering",
-       227
+       229
       ],
       [
        "Vehicle speed control",
-       170
+       171
       ]
      ]
     },
     {
      "year": 2024,
-     "complaints": 351,
+     "complaints": 359,
      "recalls": 5,
      "top": [
       [
        "Forward collision avoidance",
-       129
+       131
       ],
       [
        "Electrical system",
-       65
+       67
       ],
       [
        "Back over prevention",
@@ -12365,7 +12365,7 @@
     },
     {
      "year": 2025,
-     "complaints": 128,
+     "complaints": 129,
      "recalls": 3,
      "top": [
       [
@@ -12386,11 +12386,11 @@
    "topAreas": [
     [
      "Forward collision avoidance",
-     1864
+     1868
     ],
     [
      "Vehicle speed control",
-     561
+     566
     ],
     [
      "Service brakes",
@@ -12398,11 +12398,11 @@
     ],
     [
      "Electrical system",
-     527
+     533
     ],
     [
      "Steering",
-     463
+     472
     ]
    ]
   },
@@ -12410,7 +12410,7 @@
    "years": [
     {
      "year": 2016,
-     "complaints": 604,
+     "complaints": 602,
      "recalls": 10,
      "top": [
       [
@@ -12467,7 +12467,7 @@
     },
     {
      "year": 2019,
-     "complaints": 32,
+     "complaints": 31,
      "recalls": 10,
      "top": [
       [
@@ -12475,12 +12475,12 @@
        8
       ],
       [
-       "Service brakes",
+       "Forward collision avoidance",
        5
       ],
       [
-       "Forward collision avoidance",
-       5
+       "Service brakes",
+       4
       ]
      ]
     },
@@ -12562,7 +12562,7 @@
     },
     {
      "year": 2024,
-     "complaints": 38,
+     "complaints": 39,
      "recalls": 6,
      "top": [
       [
@@ -12602,7 +12602,7 @@
    "topAreas": [
     [
      "Suspension",
-     385
+     386
     ],
     [
      "Electrical system",
@@ -12614,11 +12614,11 @@
     ],
     [
      "Forward collision avoidance",
-     223
+     222
     ],
     [
      "Vehicle speed control",
-     168
+     167
     ]
    ]
   },
@@ -12670,16 +12670,16 @@
     },
     {
      "year": 2019,
-     "complaints": 704,
+     "complaints": 707,
      "recalls": 17,
      "top": [
       [
        "Engine",
-       329
+       331
       ],
       [
        "Power train",
-       145
+       146
       ],
       [
        "Service brakes",
@@ -12689,12 +12689,12 @@
     },
     {
      "year": 2020,
-     "complaints": 577,
+     "complaints": 578,
      "recalls": 16,
      "top": [
       [
        "Engine",
-       260
+       261
       ],
       [
        "Power train",
@@ -12708,16 +12708,16 @@
     },
     {
      "year": 2021,
-     "complaints": 682,
+     "complaints": 686,
      "recalls": 10,
      "top": [
       [
        "Engine",
-       345
+       347
       ],
       [
        "Power train",
-       164
+       167
       ],
       [
        "Electrical system",
@@ -12727,7 +12727,7 @@
     },
     {
      "year": 2022,
-     "complaints": 638,
+     "complaints": 641,
      "recalls": 6,
      "top": [
       [
@@ -12740,37 +12740,37 @@
       ],
       [
        "Structure",
-       117
+       118
       ]
      ]
     },
     {
      "year": 2023,
-     "complaints": 574,
+     "complaints": 581,
      "recalls": 4,
      "top": [
       [
        "Engine",
-       225
+       228
       ],
       [
        "Power train",
-       122
+       125
       ],
       [
        "Structure",
-       108
+       109
       ]
      ]
     },
     {
      "year": 2024,
-     "complaints": 397,
+     "complaints": 402,
      "recalls": 1,
      "top": [
       [
        "Engine",
-       196
+       197
       ],
       [
        "Power train",
@@ -12778,26 +12778,26 @@
       ],
       [
        "Electrical system",
-       46
+       47
       ]
      ]
     },
     {
      "year": 2025,
-     "complaints": 137,
+     "complaints": 141,
      "recalls": 1,
      "top": [
       [
        "Engine",
-       68
+       70
       ],
       [
        "Power train",
-       30
+       31
       ],
       [
        "Electrical system",
-       28
+       29
       ]
      ]
     }
@@ -12805,23 +12805,23 @@
    "topAreas": [
     [
      "Engine",
-     1754
+     1765
     ],
     [
      "Power train",
-     932
+     940
     ],
     [
      "Electrical system",
-     566
+     569
     ],
     [
      "Service brakes",
-     350
+     351
     ],
     [
      "Structure",
-     328
+     332
     ]
    ]
   },
@@ -12924,16 +12924,16 @@
     },
     {
      "year": 2021,
-     "complaints": 361,
+     "complaints": 363,
      "recalls": 13,
      "top": [
       [
        "Engine",
-       200
+       202
       ],
       [
        "Power train",
-       59
+       61
       ],
       [
        "Fuel/propulsion system",
@@ -12943,12 +12943,12 @@
     },
     {
      "year": 2022,
-     "complaints": 189,
+     "complaints": 191,
      "recalls": 5,
      "top": [
       [
        "Engine",
-       115
+       117
       ],
       [
        "Electrical system",
@@ -12962,12 +12962,12 @@
     },
     {
      "year": 2023,
-     "complaints": 251,
+     "complaints": 252,
      "recalls": 4,
      "top": [
       [
        "Engine",
-       163
+       164
       ],
       [
        "Power train",
@@ -12981,12 +12981,12 @@
     },
     {
      "year": 2024,
-     "complaints": 188,
+     "complaints": 190,
      "recalls": 3,
      "top": [
       [
        "Engine",
-       136
+       138
       ],
       [
        "Electrical system",
@@ -13000,12 +13000,12 @@
     },
     {
      "year": 2025,
-     "complaints": 65,
+     "complaints": 66,
      "recalls": 2,
      "top": [
       [
        "Engine",
-       43
+       44
       ],
       [
        "Electrical system",
@@ -13021,15 +13021,15 @@
    "topAreas": [
     [
      "Engine",
-     797
+     805
     ],
     [
      "Power train",
-     303
+     305
     ],
     [
      "Electrical system",
-     224
+     226
     ],
     [
      "Exterior lighting",
@@ -13083,7 +13083,7 @@
     },
     {
      "year": 2018,
-     "complaints": 230,
+     "complaints": 231,
      "recalls": 5,
      "top": [
       [
@@ -13096,7 +13096,7 @@
       ],
       [
        "Power train",
-       43
+       44
       ]
      ]
     },
@@ -13121,7 +13121,7 @@
     },
     {
      "year": 2020,
-     "complaints": 202,
+     "complaints": 204,
      "recalls": 2,
      "top": [
       [
@@ -13216,12 +13216,12 @@
     },
     {
      "year": 2025,
-     "complaints": 15,
+     "complaints": 16,
      "recalls": 0,
      "top": [
       [
        "Electrical system",
-       6
+       7
       ],
       [
        "Forward collision avoidance",
@@ -13245,15 +13245,15 @@
     ],
     [
      "Power train",
-     216
+     217
     ],
     [
      "Electrical system",
-     159
+     161
     ],
     [
      "Fuel/propulsion system",
-     109
+     111
     ]
    ]
   },
@@ -13394,7 +13394,7 @@
     },
     {
      "year": 2023,
-     "complaints": 15,
+     "complaints": 16,
      "recalls": 1,
      "top": [
       [
@@ -13406,7 +13406,7 @@
        4
       ],
       [
-       "Engine",
+       "Service brakes",
        3
       ]
      ]
@@ -13460,12 +13460,12 @@
      112
     ],
     [
-     "Power train",
+     "Service brakes",
      35
     ],
     [
-     "Service brakes",
-     34
+     "Power train",
+     35
     ],
     [
      "Air bags",
@@ -13534,7 +13534,7 @@
     },
     {
      "year": 2019,
-     "complaints": 197,
+     "complaints": 198,
      "recalls": 13,
      "top": [
       [
@@ -13543,7 +13543,7 @@
       ],
       [
        "Engine",
-       53
+       54
       ],
       [
        "Power train",
@@ -13591,20 +13591,20 @@
     },
     {
      "year": 2022,
-     "complaints": 76,
+     "complaints": 77,
      "recalls": 1,
      "top": [
       [
        "Power train",
-       25
+       26
       ],
       [
        "Electrical system",
-       16
+       17
       ],
       [
        "Engine",
-       14
+       15
       ]
      ]
     },
@@ -13648,7 +13648,7 @@
     },
     {
      "year": 2025,
-     "complaints": 64,
+     "complaints": 65,
      "recalls": 5,
      "top": [
       [
@@ -13669,11 +13669,11 @@
    "topAreas": [
     [
      "Electrical system",
-     272
+     273
     ],
     [
      "Engine",
-     186
+     188
     ],
     [
      "Service brakes",
@@ -13681,7 +13681,7 @@
     ],
     [
      "Power train",
-     167
+     168
     ],
     [
      "Electronic stability control (esc)",
@@ -13693,7 +13693,7 @@
    "years": [
     {
      "year": 2016,
-     "complaints": 327,
+     "complaints": 328,
      "recalls": 0,
      "top": [
       [
@@ -13750,7 +13750,7 @@
     },
     {
      "year": 2019,
-     "complaints": 82,
+     "complaints": 83,
      "recalls": 0,
      "top": [
       [
@@ -13762,7 +13762,7 @@
        16
       ],
       [
-       "Fuel/propulsion system",
+       "Structure",
        9
       ]
      ]
@@ -13884,7 +13884,7 @@
     ],
     [
      "Structure",
-     96
+     97
     ],
     [
      "Power train",
@@ -13966,19 +13966,19 @@
     },
     {
      "year": 2024,
-     "complaints": 34,
+     "complaints": 35,
      "recalls": 0,
      "top": [
+      [
+       "Electrical system",
+       8
+      ],
       [
        "Engine",
        8
       ],
       [
        "Forward collision avoidance",
-       7
-      ],
-      [
-       "Power train",
        7
       ]
      ]
@@ -14001,7 +14001,7 @@
     ],
     [
      "Electrical system",
-     15
+     16
     ],
     [
      "Power train",
@@ -14112,19 +14112,19 @@
     },
     {
      "year": 2021,
-     "complaints": 13,
+     "complaints": 14,
      "recalls": 4,
      "top": [
+      [
+       "Forward collision avoidance",
+       4
+      ],
       [
        "Electrical system",
        3
       ],
       [
        "Power train",
-       3
-      ],
-      [
-       "Forward collision avoidance",
        3
       ]
      ]
@@ -14213,7 +14213,7 @@
     ],
     [
      "Engine",
-     46
+     47
     ],
     [
      "Air bags",
@@ -14221,7 +14221,7 @@
     ],
     [
      "Forward collision avoidance",
-     23
+     24
     ]
    ]
   },
@@ -14324,12 +14324,12 @@
     },
     {
      "year": 2021,
-     "complaints": 107,
+     "complaints": 109,
      "recalls": 8,
      "top": [
       [
        "Electrical system",
-       35
+       36
       ],
       [
        "Engine",
@@ -14337,7 +14337,7 @@
       ],
       [
        "Power train",
-       21
+       22
       ]
      ]
     },
@@ -14368,7 +14368,7 @@
     },
     {
      "year": 2024,
-     "complaints": 36,
+     "complaints": 37,
      "recalls": 4,
      "top": [
       [
@@ -14387,16 +14387,16 @@
     },
     {
      "year": 2025,
-     "complaints": 53,
+     "complaints": 55,
      "recalls": 1,
      "top": [
       [
        "Forward collision avoidance",
-       27
+       29
       ],
       [
        "Electrical system",
-       25
+       26
       ],
       [
        "Service brakes",
@@ -14408,7 +14408,7 @@
    "topAreas": [
     [
      "Electrical system",
-     192
+     194
     ],
     [
      "Engine",
@@ -14416,7 +14416,7 @@
     ],
     [
      "Forward collision avoidance",
-     97
+     99
     ],
     [
      "Service brakes",
@@ -14424,7 +14424,7 @@
     ],
     [
      "Power train",
-     54
+     55
     ]
    ]
   },
@@ -14554,7 +14554,7 @@
     },
     {
      "year": 2019,
-     "complaints": 36,
+     "complaints": 37,
      "recalls": 1,
      "top": [
       [
@@ -14566,7 +14566,7 @@
        8
       ],
       [
-       "Electrical system",
+       "Power train",
        4
       ]
      ]
@@ -14713,7 +14713,7 @@
    "years": [
     {
      "year": 2016,
-     "complaints": 513,
+     "complaints": 514,
      "recalls": 5,
      "top": [
       [
@@ -14751,31 +14751,31 @@
     },
     {
      "year": 2018,
-     "complaints": 129,
+     "complaints": 131,
      "recalls": 3,
      "top": [
       [
        "Engine",
-       104
+       105
       ],
       [
        "Power train",
        18
       ],
       [
-       "Electrical system",
-       3
+       "Forward collision avoidance",
+       4
       ]
      ]
     },
     {
      "year": 2019,
-     "complaints": 282,
+     "complaints": 283,
      "recalls": 2,
      "top": [
       [
        "Engine",
-       137
+       138
       ],
       [
        "Electrical system",
@@ -14808,7 +14808,7 @@
     },
     {
      "year": 2021,
-     "complaints": 153,
+     "complaints": 155,
      "recalls": 0,
      "top": [
       [
@@ -14817,7 +14817,7 @@
       ],
       [
        "Power train",
-       19
+       20
       ],
       [
        "Electrical system",
@@ -14884,7 +14884,7 @@
     },
     {
      "year": 2025,
-     "complaints": 30,
+     "complaints": 31,
      "recalls": 0,
      "top": [
       [
@@ -14905,7 +14905,7 @@
    "topAreas": [
     [
      "Engine",
-     435
+     438
     ],
     [
      "Electrical system",
@@ -14913,15 +14913,15 @@
     ],
     [
      "Exterior lighting",
-     214
+     215
     ],
     [
      "Power train",
-     158
+     159
     ],
     [
      "Service brakes",
-     154
+     155
     ]
    ]
   },
@@ -14986,12 +14986,12 @@
     },
     {
      "year": 2019,
-     "complaints": 54,
+     "complaints": 56,
      "recalls": 2,
      "top": [
       [
        "Engine",
-       24
+       26
       ],
       [
        "Electrical system",
@@ -15095,7 +15095,7 @@
    "topAreas": [
     [
      "Engine",
-     231
+     233
     ],
     [
      "Electrical system",
@@ -15290,7 +15290,7 @@
     },
     {
      "year": 2025,
-     "complaints": 10,
+     "complaints": 11,
      "recalls": 1,
      "top": [
       [
@@ -15302,7 +15302,7 @@
        2
       ],
       [
-       "Vehicle speed control",
+       "Electrical system",
        1
       ]
      ]
@@ -15311,11 +15311,11 @@
    "topAreas": [
     [
      "Electrical system",
-     106
+     107
     ],
     [
      "Engine",
-     60
+     61
     ],
     [
      "Service brakes",
@@ -15373,7 +15373,7 @@
     },
     {
      "year": 2018,
-     "complaints": 123,
+     "complaints": 124,
      "recalls": 6,
      "top": [
       [
@@ -15386,7 +15386,7 @@
       ],
       [
        "Engine",
-       11
+       12
       ]
      ]
     },
@@ -15539,7 +15539,7 @@
     ],
     [
      "Engine",
-     88
+     89
     ],
     [
      "Power train",
@@ -15570,7 +15570,7 @@
     },
     {
      "year": 2017,
-     "complaints": 215,
+     "complaints": 216,
      "recalls": 2,
      "top": [
       [
@@ -15589,7 +15589,7 @@
     },
     {
      "year": 2018,
-     "complaints": 236,
+     "complaints": 238,
      "recalls": 5,
      "top": [
       [
@@ -15598,7 +15598,7 @@
       ],
       [
        "Exterior lighting",
-       57
+       59
       ],
       [
        "Engine",
@@ -15646,12 +15646,12 @@
     },
     {
      "year": 2021,
-     "complaints": 215,
+     "complaints": 217,
      "recalls": 8,
      "top": [
       [
        "Exterior lighting",
-       98
+       99
       ],
       [
        "Electrical system",
@@ -15684,12 +15684,12 @@
     },
     {
      "year": 2023,
-     "complaints": 40,
+     "complaints": 42,
      "recalls": 2,
      "top": [
       [
        "Exterior lighting",
-       15
+       16
       ],
       [
        "Power train",
@@ -15743,7 +15743,7 @@
    "topAreas": [
     [
      "Exterior lighting",
-     404
+     408
     ],
     [
      "Electrical system",
@@ -15786,7 +15786,7 @@
     },
     {
      "year": 2017,
-     "complaints": 1635,
+     "complaints": 1638,
      "recalls": 11,
      "top": [
       [
@@ -15799,13 +15799,13 @@
       ],
       [
        "Electrical system",
-       433
+       435
       ]
      ]
     },
     {
      "year": 2018,
-     "complaints": 1137,
+     "complaints": 1139,
      "recalls": 12,
      "top": [
       [
@@ -15814,11 +15814,11 @@
       ],
       [
        "Electrical system",
-       378
+       379
       ],
       [
        "Steering",
-       204
+       205
       ]
      ]
     },
@@ -15843,16 +15843,16 @@
     },
     {
      "year": 2020,
-     "complaints": 240,
+     "complaints": 241,
      "recalls": 6,
      "top": [
       [
        "Electrical system",
-       95
+       96
       ],
       [
        "Engine",
-       77
+       78
       ],
       [
        "Power train",
@@ -15862,16 +15862,16 @@
     },
     {
      "year": 2021,
-     "complaints": 417,
+     "complaints": 419,
      "recalls": 7,
      "top": [
       [
        "Electrical system",
-       175
+       177
       ],
       [
        "Engine",
-       149
+       150
       ],
       [
        "Power train",
@@ -15881,7 +15881,7 @@
     },
     {
      "year": 2022,
-     "complaints": 344,
+     "complaints": 345,
      "recalls": 10,
      "top": [
       [
@@ -15894,7 +15894,7 @@
       ],
       [
        "Electrical system",
-       107
+       108
       ]
      ]
     },
@@ -15919,7 +15919,7 @@
     },
     {
      "year": 2024,
-     "complaints": 77,
+     "complaints": 78,
      "recalls": 11,
      "top": [
       [
@@ -15927,12 +15927,12 @@
        28
       ],
       [
-       "Engine",
+       "Electrical system",
        26
       ],
       [
-       "Electrical system",
-       25
+       "Engine",
+       26
       ]
      ]
     },
@@ -15959,11 +15959,11 @@
    "topAreas": [
     [
      "Engine",
-     1540
+     1542
     ],
     [
      "Electrical system",
-     1399
+     1407
     ],
     [
      "Power train",
@@ -15971,11 +15971,11 @@
     ],
     [
      "Steering",
-     635
+     637
     ],
     [
      "Fuel/propulsion system",
-     354
+     355
     ]
    ]
   },
@@ -16510,12 +16510,12 @@
     },
     {
      "year": 2021,
-     "complaints": 175,
+     "complaints": 176,
      "recalls": 11,
      "top": [
       [
        "Engine",
-       112
+       113
       ],
       [
        "Electrical system",
@@ -16548,16 +16548,16 @@
     },
     {
      "year": 2023,
-     "complaints": 251,
+     "complaints": 253,
      "recalls": 4,
      "top": [
       [
        "Engine",
-       187
+       189
       ],
       [
        "Power train",
-       44
+       45
       ],
       [
        "Fuel/propulsion system",
@@ -16567,12 +16567,12 @@
     },
     {
      "year": 2024,
-     "complaints": 77,
+     "complaints": 79,
      "recalls": 2,
      "top": [
       [
        "Engine",
-       52
+       54
       ],
       [
        "Power train",
@@ -16580,13 +16580,13 @@
       ],
       [
        "Fuel/propulsion system",
-       9
+       11
       ]
      ]
     },
     {
      "year": 2025,
-     "complaints": 38,
+     "complaints": 39,
      "recalls": 1,
      "top": [
       [
@@ -16599,7 +16599,7 @@
       ],
       [
        "Power train",
-       8
+       9
       ]
      ]
     }
@@ -16607,11 +16607,11 @@
    "topAreas": [
     [
      "Engine",
-     633
+     638
     ],
     [
      "Power train",
-     184
+     186
     ],
     [
      "Electrical system",
@@ -16619,7 +16619,7 @@
     ],
     [
      "Fuel/propulsion system",
-     78
+     80
     ],
     [
      "Engine and engine cooling",
@@ -16853,16 +16853,16 @@
     },
     {
      "year": 2017,
-     "complaints": 79,
+     "complaints": 80,
      "recalls": 6,
      "top": [
       [
        "Electrical system",
-       19
+       20
       ],
       [
        "Air bags",
-       14
+       15
       ],
       [
        "Service brakes",
@@ -16872,12 +16872,12 @@
     },
     {
      "year": 2018,
-     "complaints": 95,
+     "complaints": 96,
      "recalls": 6,
      "top": [
       [
        "Electrical system",
-       22
+       23
       ],
       [
        "Air bags",
@@ -16910,12 +16910,12 @@
     },
     {
      "year": 2020,
-     "complaints": 60,
+     "complaints": 61,
      "recalls": 4,
      "top": [
       [
        "Electrical system",
-       18
+       19
       ],
       [
        "Engine",
@@ -16948,7 +16948,7 @@
     },
     {
      "year": 2022,
-     "complaints": 235,
+     "complaints": 236,
      "recalls": 10,
      "top": [
       [
@@ -17026,7 +17026,7 @@
    "topAreas": [
     [
      "Electrical system",
-     147
+     150
     ],
     [
      "Power train",
@@ -17034,7 +17034,7 @@
     ],
     [
      "Structure",
-     112
+     113
     ],
     [
      "Engine",
@@ -17162,12 +17162,12 @@
    "years": [
     {
      "year": 2016,
-     "complaints": 384,
+     "complaints": 386,
      "recalls": 7,
      "top": [
       [
        "Engine",
-       167
+       168
       ],
       [
        "Power train",
@@ -17181,12 +17181,12 @@
     },
     {
      "year": 2017,
-     "complaints": 274,
+     "complaints": 275,
      "recalls": 9,
      "top": [
       [
        "Engine",
-       81
+       82
       ],
       [
        "Power train",
@@ -17219,7 +17219,7 @@
     },
     {
      "year": 2019,
-     "complaints": 202,
+     "complaints": 203,
      "recalls": 9,
      "top": [
       [
@@ -17228,7 +17228,7 @@
       ],
       [
        "Electrical system",
-       42
+       43
       ],
       [
        "Power train",
@@ -17238,12 +17238,12 @@
     },
     {
      "year": 2020,
-     "complaints": 240,
+     "complaints": 242,
      "recalls": 8,
      "top": [
       [
        "Engine",
-       91
+       92
       ],
       [
        "Electrical system",
@@ -17263,35 +17263,35 @@
     },
     {
      "year": 2022,
-     "complaints": 197,
+     "complaints": 202,
      "recalls": 4,
      "top": [
       [
        "Power train",
-       101
+       105
       ],
       [
        "Electrical system",
        23
       ],
       [
-       "Service brakes",
+       "Forward collision avoidance",
        21
       ]
      ]
     },
     {
      "year": 2023,
-     "complaints": 56,
+     "complaints": 57,
      "recalls": 4,
      "top": [
       [
        "Power train",
-       18
+       19
       ],
       [
        "Electrical system",
-       9
+       10
       ],
       [
        "Service brakes",
@@ -17301,12 +17301,12 @@
     },
     {
      "year": 2024,
-     "complaints": 49,
+     "complaints": 52,
      "recalls": 4,
      "top": [
       [
        "Electrical system",
-       16
+       18
       ],
       [
        "Service brakes",
@@ -17320,16 +17320,16 @@
     },
     {
      "year": 2025,
-     "complaints": 145,
+     "complaints": 147,
      "recalls": 3,
      "top": [
       [
        "Engine",
-       90
+       91
       ],
       [
        "Electrical system",
-       72
+       74
       ],
       [
        "Fuel/propulsion system",
@@ -17341,19 +17341,19 @@
    "topAreas": [
     [
      "Engine",
-     534
+     538
     ],
     [
      "Power train",
-     395
+     401
     ],
     [
      "Electrical system",
-     321
+     327
     ],
     [
      "Forward collision avoidance",
-     173
+     174
     ],
     [
      "Fuel/propulsion system",
@@ -17422,16 +17422,16 @@
     },
     {
      "year": 2019,
-     "complaints": 443,
+     "complaints": 447,
      "recalls": 5,
      "top": [
       [
        "Visibility/wiper",
-       97
+       98
       ],
       [
        "Engine",
-       91
+       92
       ],
       [
        "Electrical system",
@@ -17441,7 +17441,7 @@
     },
     {
      "year": 2020,
-     "complaints": 359,
+     "complaints": 361,
      "recalls": 5,
      "top": [
       [
@@ -17450,7 +17450,7 @@
       ],
       [
        "Engine",
-       57
+       58
       ],
       [
        "Electrical system",
@@ -17460,7 +17460,7 @@
     },
     {
      "year": 2021,
-     "complaints": 123,
+     "complaints": 125,
      "recalls": 3,
      "top": [
       [
@@ -17473,13 +17473,13 @@
       ],
       [
        "Power train",
-       14
+       16
       ]
      ]
     },
     {
      "year": 2022,
-     "complaints": 31,
+     "complaints": 32,
      "recalls": 2,
      "top": [
       [
@@ -17557,19 +17557,19 @@
    "topAreas": [
     [
      "Visibility/wiper",
-     213
+     214
     ],
     [
      "Engine",
-     210
+     212
+    ],
+    [
+     "Power train",
+     126
     ],
     [
      "Electrical system",
      126
-    ],
-    [
-     "Power train",
-     123
     ],
     [
      "Service brakes",
@@ -17638,7 +17638,7 @@
     },
     {
      "year": 2019,
-     "complaints": 556,
+     "complaints": 558,
      "recalls": 11,
      "top": [
       [
@@ -17647,7 +17647,7 @@
       ],
       [
        "Electrical system",
-       155
+       156
       ],
       [
        "Engine",
@@ -17733,7 +17733,7 @@
     },
     {
      "year": 2024,
-     "complaints": 46,
+     "complaints": 47,
      "recalls": 0,
      "top": [
       [
@@ -17745,14 +17745,14 @@
        12
       ],
       [
-       "Electrical system",
-       7
+       "Power train",
+       8
       ]
      ]
     },
     {
      "year": 2025,
-     "complaints": 36,
+     "complaints": 37,
      "recalls": 2,
      "top": [
       [
@@ -17773,7 +17773,7 @@
    "topAreas": [
     [
      "Electrical system",
-     291
+     293
     ],
     [
      "Engine",
@@ -17781,11 +17781,11 @@
     ],
     [
      "Power train",
-     232
+     233
     ],
     [
      "Service brakes",
-     140
+     142
     ],
     [
      "Fuel/propulsion system",
@@ -17835,7 +17835,7 @@
     },
     {
      "year": 2018,
-     "complaints": 300,
+     "complaints": 303,
      "recalls": 14,
      "top": [
       [
@@ -17854,8 +17854,8 @@
     },
     {
      "year": 2019,
-     "complaints": 197,
-     "recalls": 5,
+     "complaints": 198,
+     "recalls": 6,
      "top": [
       [
        "Electrical system",
@@ -17863,7 +17863,7 @@
       ],
       [
        "Engine",
-       44
+       45
       ],
       [
        "Forward collision avoidance",
@@ -17874,7 +17874,7 @@
     {
      "year": 2020,
      "complaints": 143,
-     "recalls": 3,
+     "recalls": 4,
      "top": [
       [
        "Electrical system",
@@ -17892,8 +17892,8 @@
     },
     {
      "year": 2021,
-     "complaints": 147,
-     "recalls": 5,
+     "complaints": 148,
+     "recalls": 6,
      "top": [
       [
        "Engine",
@@ -17901,26 +17901,26 @@
       ],
       [
        "Electrical system",
-       26
+       27
       ],
       [
        "Fuel/propulsion system",
-       13
+       14
       ]
      ]
     },
     {
      "year": 2022,
-     "complaints": 292,
-     "recalls": 5,
+     "complaints": 295,
+     "recalls": 6,
      "top": [
       [
        "Engine",
-       116
+       117
       ],
       [
        "Electrical system",
-       70
+       71
       ],
       [
        "Lane departure",
@@ -17930,8 +17930,8 @@
     },
     {
      "year": 2023,
-     "complaints": 75,
-     "recalls": 1,
+     "complaints": 78,
+     "recalls": 2,
      "top": [
       [
        "Engine",
@@ -17939,7 +17939,7 @@
       ],
       [
        "Electrical system",
-       14
+       16
       ],
       [
        "Forward collision avoidance",
@@ -17949,12 +17949,12 @@
     },
     {
      "year": 2024,
-     "complaints": 93,
+     "complaints": 94,
      "recalls": 2,
      "top": [
       [
        "Electrical system",
-       37
+       38
       ],
       [
        "Engine",
@@ -17968,20 +17968,20 @@
     },
     {
      "year": 2025,
-     "complaints": 68,
+     "complaints": 70,
      "recalls": 3,
      "top": [
       [
        "Electrical system",
-       22
+       24
+      ],
+      [
+       "Forward collision avoidance",
+       18
       ],
       [
        "Engine",
        18
-      ],
-      [
-       "Forward collision avoidance",
-       17
       ]
      ]
     }
@@ -17989,23 +17989,23 @@
    "topAreas": [
     [
      "Engine",
-     414
+     416
     ],
     [
      "Electrical system",
-     349
+     356
     ],
     [
      "Power train",
-     159
+     161
     ],
     [
      "Forward collision avoidance",
-     133
+     134
     ],
     [
      "Fuel/propulsion system",
-     126
+     127
     ]
    ]
   }
