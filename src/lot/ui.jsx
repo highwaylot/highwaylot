@@ -48,7 +48,7 @@ const TONES = {
   warn: "bg-warn text-warn-foreground border-transparent",
   bad: "bg-bad text-bad-foreground border-transparent",
   accent: "bg-primary text-primary-foreground border-transparent",
-  neutral: "bg-muted text-muted-foreground border-transparent",
+  neutral: "bg-muted text-foreground border-transparent",
   outline: "bg-transparent text-muted-foreground border-border",
 };
 export function StatusPill({ tone = "neutral", children, className, dot = true }) {
@@ -108,8 +108,8 @@ export function Matrix({ caption, rowHeader, rows, cols, cell, selectedCol, empt
         <caption className="sr-only">{caption}</caption>
         <thead>
           <tr>
-            <th scope="col" className="text-left font-mono text-[10px] font-normal uppercase tracking-wider text-muted-foreground">{rowHeader}</th>
-            {cols.map((c) => <th key={c.key} scope="col" className={cn("font-mono text-[10px] font-normal text-muted-foreground", c.key === selectedCol && "text-foreground underline decoration-primary decoration-2 underline-offset-4")}>{c.label}</th>)}
+            <th scope="col" className="text-left font-mono text-xs font-normal uppercase tracking-wider text-muted-foreground">{rowHeader}</th>
+            {cols.map((c) => <th key={c.key} scope="col" className={cn("font-mono text-xs font-normal text-muted-foreground", c.key === selectedCol && "text-foreground underline decoration-primary decoration-2 underline-offset-4")}>{c.label}</th>)}
           </tr>
         </thead>
         <tbody>
@@ -143,7 +143,7 @@ export function FilterChips({ label, options, value, onChange, className }) {
         <button key={v} type="button" aria-pressed={value === v} onClick={() => onChange(v)}
           className={cn("inline-flex h-8 items-center gap-1.5 rounded-md border px-2.5 text-xs font-medium transition-colors",
             value === v ? "border-foreground bg-foreground text-background" : "border-border text-muted-foreground hover:border-foreground/40 hover:text-foreground")}>
-          {text}{count != null && <span className="font-mono text-[10px] opacity-70">{count}</span>}
+          {text}{count != null && <span className="font-mono text-xs opacity-70">{count}</span>}
         </button>
       ))}
     </div>

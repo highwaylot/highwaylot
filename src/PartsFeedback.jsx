@@ -36,7 +36,7 @@ const STOP = new Set(["the", "my", "a", "an", "and", "or", "of", "on", "in", "wh
 const stem = (w) => w.replace(/(ing|ed|es|s)$/, "");
 const words = (q) => q.toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter((w) => w.length > 1 && !STOP.has(w)).map(stem).filter(Boolean);
 const INDEX = [
-  ...SYMPTOMS.map((s) => ({ kind: "Symptom", title: s.title, to: `/parts/symptoms/${s.id}`, hay: `${s.title} ${s.summary} ${s.causes.map((c) => c.tell).join(" ")}`.toLowerCase() })),
+  ...SYMPTOMS.map((s) => ({ kind: "Symptom", title: s.title, to: `/parts/symptoms/${s.id}`, hay: `${s.title} ${(s.owner_words?.phrases || []).join(" ")} ${s.summary} ${s.causes.map((c) => c.tell).join(" ")}`.toLowerCase(), strong: `${s.title} ${(s.owner_words?.phrases || []).join(" ")}`.toLowerCase() })),
   ...COMPONENTS.map((c) => ({ kind: "Part", title: c.name, to: `/parts/components/${c.id}`, hay: `${c.name} ${(c.aka || []).join(" ")} ${c.summary} ${c.knowledge.filter((k) => ["symptom", "noise"].includes(k.section)).map((k) => k.body).join(" ")}`.toLowerCase(), strong: `${c.name} ${(c.aka || []).join(" ")}`.toLowerCase() })),
 ];
 export function searchParts(q) {
@@ -88,7 +88,7 @@ export function PartsSearch({ car }) {
               {results.map((r) => (
                 <li key={r.to}>
                   <Link to={r.to} className="flex items-center justify-between gap-3 px-4 py-3 text-sm text-foreground no-underline hover:text-primary-text">
-                    <span><span className="mr-2 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">{r.kind}</span>{r.title}</span>
+                    <span><span className="mr-2 font-mono text-xs uppercase tracking-wider text-muted-foreground">{r.kind}</span>{r.title}</span>
                     <ArrowRight size={14} aria-hidden className="text-muted-foreground" />
                   </Link>
                 </li>
@@ -439,7 +439,7 @@ export function PartsAdmin() {
                     </div>
                     <div className="text-muted-foreground">{describe(r)}</div>
                     {r.notes && <div className="mt-1 whitespace-pre-wrap text-foreground">“{r.notes}”</div>}
-                    <div className="mt-1 font-mono text-[10px] text-muted-foreground">#{r.id} · {new Date(r.created_at).toLocaleString()} · {r.page} · session {r.session_id?.slice(0, 8) || "–"}</div>
+                    <div className="mt-1 font-mono text-xs text-muted-foreground">#{r.id} · {new Date(r.created_at).toLocaleString()} · {r.page} · session {r.session_id?.slice(0, 8) || "–"}</div>
                   </div>
                   {view === "pending" && (
                     <div className="flex gap-2">

@@ -73,6 +73,25 @@ export function GarageButton() {
   );
 }
 
+// Home page strip: helpful context, never a gate in front of browsing.
+// The server snapshot is empty, so the first render is always the
+// no-car version and hydration matches; the active car appears after.
+export function HomeGarageStrip({ className }) {
+  const { cars, activeCar } = useGarage();
+  return (
+    <section aria-labelledby="home-garage" className={cn("flex flex-wrap items-center justify-between gap-4 rounded-lg border bg-muted px-5 py-4", className)}>
+      <div className="min-w-0">
+        <h2 id="home-garage" className="font-heading text-base font-semibold text-foreground">Garage</h2>
+        <p className="mt-0.5 text-sm text-foreground">
+          {activeCar ? <>Active car: <strong className="font-medium">{carLabel(activeCar, { nickname: true })}</strong>{cars.length > 1 ? ` · ${cars.length} saved` : ""}.</> : "Your saved cars, service log and parts."}
+          {" "}Saved on this device.
+        </p>
+      </div>
+      <Link to="/garage" className={cn(buttonVariants({ variant: "outline" }), "min-h-11 no-underline")}>Open garage</Link>
+    </section>
+  );
+}
+
 // Chips to switch between saved cars (shown where a car matters).
 export function GarageSwitcher({ className, onPick }) {
   const { cars, active } = useGarage();
@@ -115,7 +134,7 @@ function CarCard({ car, active, savedCount, logCount }) {
         <button type="button" onClick={() => { if (confirm(`Remove ${carLabel(car)} and its log from this browser?`)) garage.remove(car.id); }} className={buttonVariants({ variant: "ghost", size: "icon" })} aria-label={`Remove ${carLabel(car)}`}><Trash2 size={15} /></button>
       </div>
       <dl className="mt-3 grid grid-cols-3 gap-2 border-t pt-3 text-xs">
-        <div><dt className="text-muted-foreground">Mileage</dt><dd className="font-mono text-foreground">{car.mileage ? car.mileage.toLocaleString() : "—"}</dd>{car.mileageDate && <dd className="text-[10px] text-muted-foreground">you reported {car.mileageDate}</dd>}</div>
+        <div><dt className="text-muted-foreground">Mileage</dt><dd className="font-mono text-foreground">{car.mileage ? car.mileage.toLocaleString() : "—"}</dd>{car.mileageDate && <dd className="text-xs text-muted-foreground">you reported {car.mileageDate}</dd>}</div>
         <div><dt className="text-muted-foreground">Log entries</dt><dd className="font-mono text-foreground">{logCount}</dd></div>
         <div><dt className="text-muted-foreground">Saved parts</dt><dd className="font-mono text-foreground">{savedCount}</dd></div>
       </dl>

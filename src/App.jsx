@@ -2,7 +2,7 @@ import React, { useState, useMemo, useEffect, useRef } from "react";
 import {
   Search, MapPin, Gauge, Fuel, Calendar, X, Plus, ChevronLeft, ChevronRight,
   ShieldCheck, Phone, SlidersHorizontal, Car as CarIcon, Check, Star,
-  TrendingUp, TrendingDown, Zap, BarChart3, Building2, Camera, Lock, LockOpen, RotateCcw, FileText, DollarSign, Info, BookOpen, TriangleAlert, Sun, Moon
+  TrendingUp, TrendingDown, Zap, BarChart3, Building2, Camera, Lock, LockOpen, RotateCcw, FileText, DollarSign, Info, BookOpen, TriangleAlert, Sun, Moon, Wrench
 } from "lucide-react";
 import { Routes, Route, Navigate, useNavigate, useParams, useLocation, useSearchParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -13,7 +13,7 @@ import { Badge as UiBadge } from "@/components/ui/badge";
 import { cn } from "cn";
 import { PartsHub, PartsSymptom, PartsComponent, PartsVehicle } from "./PartsLot.jsx";
 import { PartsAdmin } from "./PartsFeedback.jsx";
-import { GarageButton, GaragePage, LotCarStrip } from "./lot/Garage.jsx";
+import { GarageButton, GaragePage, LotCarStrip, HomeGarageStrip } from "./lot/Garage.jsx";
 
 // Category URL slugs — explicit map for body types (not naive lowercasing,
 // since "Van/Minivan" has a slash that isn't a valid URL path segment on its
@@ -849,9 +849,10 @@ function NavLink({ label, to, active }) {
     <Link
       to={to}
       className={cn(
-        "flex items-center border-b-2 py-2 text-sm font-medium no-underline whitespace-nowrap",
-        active ? "border-primary text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"
+        "flex items-center border-b-2 py-2 text-sm no-underline whitespace-nowrap",
+        active ? "border-primary font-semibold text-primary-text" : "border-transparent font-medium text-muted-foreground hover:text-foreground"
       )}
+      aria-current={active ? "page" : undefined}
     >
       {label}
     </Link>
@@ -4361,7 +4362,7 @@ function GuideRedirect() {
 // background. See CLAUDE.md / MARKETPLACE_AUDIT.md for why.
 function LandingHome() {
   return (
-    <div className="relative flex min-h-screen flex-col items-center justify-center bg-background px-6 py-24">
+    <div className="relative flex min-h-screen flex-col justify-center bg-background px-5 py-20 sm:px-8">
       <ThemeToggle className="absolute right-4 top-4" />
       <JsonLd data={{
         "@context": "https://schema.org",
@@ -4375,46 +4376,41 @@ function LandingHome() {
         description="Free, honest car knowledge: valueLOT estimates what your car is worth, and wikiLOT shows used car prices, problems and mileage by make and model."
         path="/"
       />
-      <div className="mx-auto flex max-w-xl flex-col items-center text-center">
+      {/* Reference-desk layout (design handoff, direction A): left-aligned,
+          one product card each, the yellow fill only on the first decision. */}
+      <div className="mx-auto w-full max-w-4xl">
         <UiBadge variant="secondary" className="mb-5">Free · No account needed</UiBadge>
         <div className="font-heading text-5xl font-semibold tracking-tight text-foreground sm:text-6xl">
           HIGHWAY<span className="text-primary-text">LOT</span>
         </div>
-        <h1 className="mt-4 max-w-md text-balance text-muted-foreground">
+        <h1 className="mt-4 max-w-md text-balance text-base text-muted-foreground">
           Free, honest car knowledge — no dealer jargon, no sales pitch.
         </h1>
-      </div>
 
-      <div className="mt-12 grid w-full max-w-xl grid-cols-1 gap-4 sm:grid-cols-2">
-        <Card className="transition-shadow hover:shadow-md">
-          <CardHeader>
-            <DollarSign className="size-5 text-primary-text" />
-            <CardTitle className="mt-2 text-lg">valueLOT</CardTitle>
-            <CardDescription>The free car value estimate</CardDescription>
-          </CardHeader>
-          <CardFooter className="bg-transparent p-4 pt-0 border-t-0">
-            <Link to="/value" className={cn(buttonVariants({ variant: "default" }), "w-full")}>
-              Get my estimate
-            </Link>
-          </CardFooter>
-        </Card>
-        <Card className="transition-shadow hover:shadow-md">
-          <CardHeader>
-            <BookOpen className="size-5 text-primary-text" />
-            <CardTitle className="mt-2 text-lg">wikiLOT</CardTitle>
-            <CardDescription>The car price guide</CardDescription>
-          </CardHeader>
-          <CardFooter className="bg-transparent p-4 pt-0 border-t-0">
-            <Link to="/wikilot" className={cn(buttonVariants({ variant: "outline" }), "w-full")}>
-              Browse prices
-            </Link>
-          </CardFooter>
-        </Card>
-      </div>
+        <div className="mt-10 grid grid-cols-1 gap-4 border-t pt-8 md:grid-cols-3">
+          {[
+            [DollarSign, "valueLOT", "The free car value estimate", "/value", "Get my estimate", "default"],
+            [BookOpen, "wikiLOT", "The car price guide", "/wikilot", "Browse prices", "outline"],
+            [Wrench, "partsLOT", "Find the part through the problem.", "/parts", "Find parts", "outline"],
+          ].map(([Icon, name, line, to, cta, variant]) => (
+            <Card key={name} className="flex flex-col">
+              <CardHeader>
+                <Icon className="size-5 text-primary-text" aria-hidden />
+                <CardTitle className="mt-2 text-lg"><h2>{name}</h2></CardTitle>
+                <CardDescription className="text-foreground/80">{line}</CardDescription>
+              </CardHeader>
+              <CardFooter className="mt-auto border-t-0 bg-transparent p-4 pt-0">
+                <Link to={to} className={cn(buttonVariants({ variant }), "min-h-11 w-full no-underline")}>{cta}</Link>
+              </CardFooter>
+            </Card>
+          ))}
+        </div>
+        <HomeGarageStrip className="mt-4" />
 
-      <div className="mt-14 flex items-center gap-5 text-sm text-muted-foreground">
-        <Link to="/terms" className="hover:text-foreground hover:underline">Terms</Link>
-        <Link to="/privacy" className="hover:text-foreground hover:underline">Privacy</Link>
+        <div className="mt-14 flex items-center gap-5 text-sm text-muted-foreground">
+          <Link to="/terms" className="hover:text-foreground hover:underline">Terms</Link>
+          <Link to="/privacy" className="hover:text-foreground hover:underline">Privacy</Link>
+        </div>
       </div>
     </div>
   );
@@ -4470,7 +4466,7 @@ function GuideIndex() {
                   {models && (
                     <div className="mt-2.5 flex flex-wrap gap-1.5">
                       {models.map(({ modelKey, label }) => (
-                        <Link key={label} to={`/wikilot/${slugify(make)}/${slugify(modelKey)}`} className="relative z-10 rounded border bg-muted/50 px-2.5 py-1 text-[13px] text-muted-foreground no-underline hover:text-foreground">{label} · <span className="font-medium text-foreground">${guidePriceAtAge(make, modelKey, 5).toLocaleString()}</span> at 5 yrs</Link>
+                        <Link key={label} to={`/wikilot/${slugify(make)}/${slugify(modelKey)}`} className="relative z-10 rounded border bg-muted/50 px-2.5 py-1 text-[13px] text-foreground/80 no-underline hover:text-foreground">{label} · <span className="font-medium text-foreground">${guidePriceAtAge(make, modelKey, 5).toLocaleString()}</span> at 5 yrs</Link>
                       ))}
                     </div>
                   )}
@@ -4582,7 +4578,7 @@ function GuideMake() {
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {otherModels.map((name) => (
-                  <Link key={name} to={`/value?make=${encodeURIComponent(make)}&model=${encodeURIComponent(name)}`} className="rounded border bg-muted/50 px-2.5 py-1.5 text-sm text-muted-foreground no-underline hover:text-foreground">{name}</Link>
+                  <Link key={name} to={`/value?make=${encodeURIComponent(make)}&model=${encodeURIComponent(name)}`} className="rounded border bg-muted/50 px-2.5 py-1.5 text-sm text-foreground no-underline hover:underline">{name}</Link>
                 ))}
               </div>
             </div>
@@ -4985,7 +4981,7 @@ function GuidePage() {
             </p>
             <div className="overflow-hidden rounded-lg border bg-card">
               <table className="w-full text-sm">
-                <thead className="bg-muted/50 text-left text-xs uppercase tracking-wide text-muted-foreground">
+                <thead className="bg-muted/50 text-left text-xs uppercase tracking-wide text-foreground">
                   <tr><th className="px-3 py-2 font-medium sm:px-4">Model year</th><th className="px-3 py-2 font-medium sm:px-4">Typical miles</th><th className="px-3 py-2 font-medium sm:px-4">High above</th><th className="px-3 py-2 sm:px-4" /></tr>
                 </thead>
                 <tbody>
@@ -5157,7 +5153,7 @@ function Footer() {
             {" · "}<Link to="/how-we-calculate" className="underline underline-offset-2 hover:text-foreground">How we calculate</Link>
           </p>
         </div>
-        <nav aria-label="Footer" className="flex items-center gap-4">
+        <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <Link to="/value" className="font-heading text-sm text-muted-foreground hover:text-foreground">valueLOT</Link>
           <Link to="/wikilot" className="font-heading text-sm text-muted-foreground hover:text-foreground">wikiLOT</Link>
           <Link to="/parts" className="font-heading text-sm text-muted-foreground hover:text-foreground">partsLOT</Link>

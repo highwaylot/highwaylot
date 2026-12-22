@@ -4,6 +4,7 @@
     "title": "Clunking noise when turning",
     "summary": "A clunk, knock or pop as you turn the wheel usually comes from a worn joint or mount in the front suspension or steering. Several parts make almost the same sound, so the differences below matter.",
     "published": true,
+    "owner_words": { "source": "nhtsa-complaints", "sample": "37,334", "read_at": "2026-12-22", "phrases": ["clunking noise when turning", "popping noise when turning", "a loud pop", "knocking noise", "clanking from the front end"] },
     "causes": [
       { "component": "strut-mount", "likelihood": 3, "tell": "Happens even turning the wheel while parked or at walking speed; the noise comes from the top of the strut.", "sources": ["repairpal-strut-bearing", "youcanic-strut-mount"] },
       { "component": "ball-joint", "likelihood": 3, "tell": "Clunks over bumps too, and the car may wander at speed. Up-and-down play at the wheel.", "sources": ["napa-ball-joint", "jegs-ball-joint-vs-tie-rod"] },
@@ -17,6 +18,7 @@
     "title": "Clicking noise when turning",
     "summary": "A rhythmic clicking or popping that speeds up as the car moves, loudest in tight low-speed turns, is the classic sign of a worn outer CV joint.",
     "published": true,
+    "owner_words": { "source": "nhtsa-complaints", "sample": "37,334", "read_at": "2026-12-22", "phrases": ["clicking noise when turning", "clicking sound when turning", "steering wheel clicks", "clicking noise coming from the steering"] },
     "causes": [
       { "component": "cv-axle", "likelihood": 3, "tell": "Rhythmic, follows wheel speed, loudest turning sharply in a parking lot; look for grease thrown from a torn boot.", "sources": ["yourmechanic-cv-axle", "yourmechanic-cv-boot"] },
       { "component": "strut-mount", "likelihood": 1, "tell": "A single pop or creak as the wheel turns, not a rhythm that follows speed.", "sources": ["repairpal-strut-bearing"] }
@@ -27,6 +29,7 @@
     "title": "Clunk or rattle over bumps",
     "summary": "A clunk, knock or rattle over bumps points to something loose in the suspension. The sound and when it happens narrow it down.",
     "published": true,
+    "owner_words": { "source": "nhtsa-complaints", "sample": "37,334", "read_at": "2026-12-22", "phrases": ["clunking noise when going over bumps", "loud clunking noise", "rattling over small bumps", "steering wheel rattles", "noise from the rear over bumps"] },
     "causes": [
       { "component": "sway-bar-link", "likelihood": 3, "tell": "A metallic rattle over even small bumps; play when you wiggle the link by hand.", "sources": ["realtruck-sway-bar-link", "repairpal-sway-bar-link"] },
       { "component": "control-arm-bushing", "likelihood": 2, "tell": "A thump over bumps that also shows up under hard braking.", "sources": ["repairpal-control-arm-bushing", "napa-control-arm"] },
@@ -40,6 +43,7 @@
     "title": "Humming noise that gets louder with speed",
     "summary": "A hum or growl that rises with road speed, not engine speed, is most often a wheel bearing, though tires and axles can sound similar.",
     "published": true,
+    "owner_words": { "source": "nhtsa-complaints", "sample": "37,334", "read_at": "2026-12-22", "phrases": ["whining noise", "humming noise", "roaring sound", "growling", "droning"] },
     "causes": [
       { "component": "wheel-bearing", "likelihood": 3, "tell": "Changes when you steer gently left and right; may come with an ABS light.", "sources": ["oreilly-wheel-bearing", "identifix-wheel-bearing"] },
       { "component": "cv-axle", "likelihood": 1, "tell": "More of a vibration, and clicking in turns.", "sources": ["kbb-wheel-bearings", "yourmechanic-cv-axle"] }
@@ -50,6 +54,7 @@
     "title": "Squealing or grinding when braking",
     "summary": "Squealing usually means the pads' wear indicator is touching the rotor: time to replace them soon. Grinding usually means the pads are gone and metal is cutting into the rotor: stop driving on them.",
     "published": true,
+    "owner_words": { "source": "nhtsa-complaints", "sample": "37,334", "read_at": "2026-12-22", "phrases": ["grinding noise when braking", "grinding sound from the brakes", "squealing noise", "squeaking brakes", "screeching"] },
     "causes": [
       { "component": "brake-pads", "likelihood": 3, "tell": "A squeal that gets louder over weeks, then grinding once the friction material is gone.", "sources": ["oreilly-when-to-change-brakes", "cars-need-new-brakes"] },
       { "component": "wheel-bearing", "likelihood": 1, "tell": "Grinding from one wheel that is there when not braking too.", "sources": ["kbb-wheel-bearings"] }
@@ -60,6 +65,7 @@
     "title": "Steering wanders or feels loose",
     "summary": "If you keep correcting to stay straight, or there's slack before the wheels respond, a worn steering or suspension joint is usually letting the wheel move on its own.",
     "published": true,
+    "owner_words": { "source": "nhtsa-complaints", "sample": "37,334", "read_at": "2026-12-22", "phrases": ["pulls to the left", "drifts to the right", "the car wanders", "loose steering", "play in the steering wheel", "wobble at highway speeds"] },
     "causes": [
       { "component": "outer-tie-rod-end", "likelihood": 3, "tell": "Play in the steering wheel and side-to-side play at the tire.", "sources": ["repairpal-tie-rod-end", "jegs-ball-joint-vs-tie-rod"] },
       { "component": "ball-joint", "likelihood": 2, "tell": "Wanders more at higher speed; up-and-down play at the tire.", "sources": ["napa-ball-joint"] },

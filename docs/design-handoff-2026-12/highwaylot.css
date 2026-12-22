@@ -1,0 +1,20 @@
+/* Optional identity layer, applied after the existing Nova system.
+   Use these classes on existing components: no global token overrides.
+   All scale values are existing Tailwind/Nova steps. */
+@layer components {
+  .lot-identity-header { @apply border-b border-border pb-6 pt-8 md:pb-8 md:pt-12; }
+  .lot-identity-title { @apply text-3xl md:text-4xl font-semibold tracking-tight leading-tight; }
+  .lot-identity-lede { @apply mt-3 text-base text-muted-foreground leading-relaxed; }
+  .lot-identity-kicker { @apply font-mono text-xs uppercase tracking-wide text-muted-foreground; }
+  .lot-identity-section { @apply border-t border-border pt-6; }
+  .lot-identity-figure { @apply text-3xl md:text-4xl font-semibold tracking-tight tabular-nums text-primary-text; }
+  .lot-identity-card { @apply rounded-lg border border-border bg-card text-card-foreground p-4 md:p-6; }
+  .lot-identity-link { @apply text-primary-text underline underline-offset-4; }
+  .lot-identity-action { @apply min-h-11 w-full sm:w-auto rounded-md font-medium; }
+  .lot-identity-control { border-color: var(--field-border); }
+  .lot-identity-selected { @apply border-b-2 border-primary font-semibold; }
+  .lot-identity-field .lot-identity-header { @apply bg-muted p-6 md:p-8 rounded-lg; }
+  .lot-identity-field .lot-identity-header :is(.lot-identity-lede, .lot-identity-kicker) { @apply text-foreground; }
+  .lot-identity-muted-band { @apply bg-muted text-foreground; }
+  .lot-identity-field .lot-identity-section { @apply border-t-2; }
+}

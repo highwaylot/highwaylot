@@ -56,7 +56,7 @@ function Cite({ ids, order }) {
   const nums = ids.map((id) => order.indexOf(id) + 1).filter((n) => n > 0).sort((a, b) => a - b);
   if (!nums.length) return null;
   return (
-    <sup className="ml-0.5 font-mono text-[10px] text-muted-foreground">
+    <sup className="ml-0.5 font-mono text-xs text-muted-foreground">
       {nums.map((n, i) => <a key={n} href={`#src-${n}`} className="no-underline hover:text-foreground">{i ? "," : ""}{n}</a>)}
     </sup>
   );
@@ -222,7 +222,7 @@ function RetailerDirectory({ car, setCar, component }) {
           options={[["all", "Any link"], ["checked", "Link checked"], ["blocked", "Unverified"]]} />
       </div>
       <div className="overflow-hidden rounded-lg border bg-card">
-        <div className="hidden grid-cols-[1.4fr_1fr_1fr_auto] gap-3 border-b bg-muted/50 px-4 py-2 font-mono text-[10px] uppercase tracking-wider text-muted-foreground md:grid">
+        <div className="hidden grid-cols-[1.4fr_1fr_1fr_auto] gap-3 border-b bg-muted/50 px-4 py-2 font-mono text-[11px] uppercase tracking-wider text-foreground md:grid">
           <span>Retailer</span><span>Link</span><span>Status</span><span className="w-28" />
         </div>
         {shown.length ? (
@@ -231,7 +231,7 @@ function RetailerDirectory({ car, setCar, component }) {
               <li key={s.id} className="grid gap-x-3 gap-y-1.5 px-4 py-3 md:grid-cols-[1.4fr_1fr_1fr_auto] md:items-center">
                 <div className="min-w-0">
                   <div className="font-heading text-sm font-semibold text-foreground">{s.name}</div>
-                  <div className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">{KIND_LABEL[s.kind]}</div>
+                  <div className="font-mono text-xs uppercase tracking-wider text-muted-foreground">{KIND_LABEL[s.kind]}</div>
                 </div>
                 <div className="text-xs text-muted-foreground"><span className="text-foreground">{linkType}</span><span className="block">{how}</span></div>
                 <div className="flex flex-wrap gap-1"><StatusPill tone="outline">Fit not verified</StatusPill><LinkPill check={check} /></div>
@@ -262,7 +262,7 @@ function SymptomExplorer({ car, compact }) {
               sel === x.id ? "border-foreground bg-foreground text-background" : "bg-card text-foreground hover:border-foreground/40")}>
             <AudioWaveform size={15} aria-hidden className={cn("shrink-0", sel === x.id ? "text-primary" : "text-muted-foreground")} />
             <span className="min-w-0 flex-1">{x.title}</span>
-            <span className="font-mono text-[10px] opacity-60">{x.causes.length}</span>
+            <span className="font-mono text-xs opacity-60">{x.causes.length}</span>
           </button>
         ))}
       </div>
@@ -317,7 +317,7 @@ function SystemsIndex({ flagged = {}, onPick }) {
                 <h3 className="font-heading text-sm font-semibold text-foreground">{sys.name}</h3>
                 <span className="flex items-center gap-2">
                   {flagged[sys.id] > 0 && <StatusPill tone="warn">Owner reports · {flagged[sys.id]} yr</StatusPill>}
-                  <span className="font-mono text-[10px] text-muted-foreground">{sys.comps.length}</span>
+                  <span className="font-mono text-xs text-muted-foreground">{sys.comps.length}</span>
                 </span>
               </div>
               <ul>
@@ -367,7 +367,7 @@ export function PartsHub() {
               <img src="/parts/illustration-cv-joint-960.webp" srcSet="/parts/illustration-cv-joint-960.webp 960w, /parts/illustration-cv-joint.webp 1536w" sizes="(min-width: 1024px) 460px, 100vw"
                 width="960" height="640" alt="Illustration of a CV axle joint and a ball bearing on a dark background" className="block aspect-[3/2] h-auto w-full object-cover" fetchpriority="high" />
             </div>
-            <figcaption className="mt-1.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Illustration · CV joint and bearing · not a specific part</figcaption>
+            <figcaption className="mt-1.5 font-mono text-xs uppercase tracking-wider text-muted-foreground">Illustration · CV joint and bearing · not a specific part</figcaption>
           </figure>
         </div>
       </div>
@@ -439,7 +439,7 @@ export function PartsSymptom() {
   const s = SYMPTOMS.find((x) => x.id === slug);
   const [car, setCar] = useActiveCar();
   if (!s) return <NotFound />;
-  const order = [...new Set(s.causes.flatMap((c) => c.sources))];
+  const order = [...new Set([...s.causes.flatMap((c) => c.sources), ...(s.owner_words ? [s.owner_words.source] : [])])];
   const path = `/parts/symptoms/${s.id}`;
   const description = `${s.summary.split(". ")[0]}. See the likely causes, how to tell them apart and which part to check.`.slice(0, 158);
   const causes = s.causes.slice().sort((a, b) => b.likelihood - a.likelihood);
@@ -464,6 +464,19 @@ export function PartsSymptom() {
           <p className="leading-relaxed text-foreground">{s.summary}</p>
         </section>
 
+        {s.owner_words && (
+          <section aria-labelledby="hl-owner-words" className="mb-8">
+            <h2 id="hl-owner-words" className="font-heading text-sm font-semibold text-foreground">How owners describe it</h2>
+            <ul className="mt-2 flex flex-wrap gap-1.5">
+              {s.owner_words.phrases.map((p) => <li key={p} className="rounded-md border bg-card px-2.5 py-1 text-sm text-foreground">{p}</li>)}
+            </ul>
+            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+              Common wording in {s.owner_words.sample} NHTSA owner complaints we read for this guide. It shows how people put it, not how often the problem happens.
+              <Cite ids={[s.owner_words.source]} order={order} />
+            </p>
+          </section>
+        )}
+
         <SectionRule n={1} title="Likely causes" lede="Ranked by how often repair publishers name them for this symptom. Use the tell to narrow it down." />
         <ol className="space-y-2.5">
           {causes.map((c, i) => {
@@ -474,7 +487,7 @@ export function PartsSymptom() {
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                     <Link to={`/parts/components/${comp.id}`} className="font-heading font-semibold text-foreground no-underline after:absolute after:inset-0 hover:underline">{comp.name}</Link>
-                    <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground"><Meter level={c.likelihood} label={LIKELIHOOD[c.likelihood]} />{LIKELIHOOD[c.likelihood]} · {systemOf(comp).name}</span>
+                    <span className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-muted-foreground"><Meter level={c.likelihood} label={LIKELIHOOD[c.likelihood]} />{LIKELIHOOD[c.likelihood]} · {systemOf(comp).name}</span>
                   </div>
                   <p className="mt-1 text-sm leading-relaxed text-muted-foreground"><span className="font-medium text-foreground">The tell: </span>{c.tell}<span className="relative z-10"><Cite ids={c.sources} order={order} /></span></p>
                 </div>
@@ -720,7 +733,7 @@ export function PartsVehicle() {
               </div>
               <div className="grid gap-3 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
                 <Panel kicker="Owner complaints by model year" aside={<span className="font-mono">NHTSA</span>}>
-                  <div className="mb-2 hidden justify-end gap-2.5 pr-1 font-mono text-[10px] uppercase tracking-wider text-muted-foreground sm:flex"><span className="w-12 text-right">Filed</span><span className="w-16 text-right">Recalls</span></div>
+                  <div className="mb-2 hidden justify-end gap-2.5 pr-1 font-mono text-xs uppercase tracking-wider text-muted-foreground sm:flex"><span className="w-12 text-right">Filed</span><span className="w-16 text-right">Recalls</span></div>
                   <BarChart rows={yearRows} caption={`${name} NHTSA owner complaints by model year`} unit="complaints" selected={year || null} onSelect={(k) => setYear(year === k ? "" : k)} />
                   <p className="mt-3 text-xs text-muted-foreground">Counts are complaints owners filed, not failure rates. Older and more common models collect more.{missing.length > 0 && <> A dash means NHTSA returned no complaints for that year when we last checked ({missing.join(", ")}), so treat it as missing data, not as zero problems.</>}</p>
                 </Panel>
@@ -735,7 +748,7 @@ export function PartsVehicle() {
                           const sys = SYSTEM_OF_AREA[area];
                           return (
                             <li key={area} className="flex items-center justify-between gap-3 py-2">
-                              <span className="min-w-0"><span className="mr-2 font-mono text-[10px] text-muted-foreground">{i + 1}</span><span className="text-foreground">{area}</span>
+                              <span className="min-w-0"><span className="mr-2 font-mono text-xs text-muted-foreground">{i + 1}</span><span className="text-foreground">{area}</span>
                                 {sys && SYSTEMS.some((s) => s.id === sys.id) ? <a href="#systems" className="ml-2 text-xs underline underline-offset-2">{sys.name} parts</a> : <span className="ml-2 text-xs text-muted-foreground">not covered yet</span>}
                               </span>
                               <span className="font-mono text-xs tabular-nums text-foreground">{count.toLocaleString()}</span>

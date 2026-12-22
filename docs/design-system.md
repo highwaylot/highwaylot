@@ -70,3 +70,21 @@ See `docs/partslot/redesign-prototype/`. We took its ideas, not its palette.
 4. Every figure needs its source and its limits right next to it.
 5. Check both themes, a 390 px width, and React hydration (no #418 or #425
    errors).
+
+## December 2026 handoff (outside designer)
+
+Saved as delivered in `docs/design-handoff-2026-12/`. We took direction A
+("Reference desk"). Applied:
+
+- Home: left-aligned; one card each for valueLOT, wikiLOT and partsLOT, with
+  the yellow fill only on "Get my estimate"; a Garage strip ("Saved on this
+  device"). H1, title and meta unchanged.
+- Nav: the current product is semibold, `text-primary-text`, yellow
+  underline, `aria-current="page"`.
+- Contrast: no `text-muted-foreground` on a `bg-muted` surface (4.34:1 in
+  light mode). Use `text-foreground` there. The neutral pill follows this.
+- Small text: 12px (`text-xs`) is the floor; no `text-[10px]`.
+- Main actions on home are at least 44px tall (`min-h-11`).
+
+Copy changes from the voice ledger wait for the owner: see
+`docs/design-handoff-2026-12/COPY_PROPOSALS.md`.

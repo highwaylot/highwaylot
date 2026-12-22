@@ -1,0 +1,127 @@
+{
+ "generatedAt": "2026-12-22T02:02:09.685Z",
+ "source": "NHTSA owner complaints API (complaintsByVehicle), narrative text",
+ "scope": "90 wikiLOT models, model years 2010, 2013, 2016, 2019, complaints filed under suspension, steering, service brakes, wheels, tires or power train",
+ "narratives": 37334,
+ "note": "Counts of the sound or feel words owners used in sentences that also name the situation. They show how people describe problems, not how often problems happen.",
+ "symptoms": {
+  "clunking-noise-when-turning": {
+   "sentences": 690,
+   "words": {
+    "clunking": 187,
+    "popping": 128,
+    "knocking": 84,
+    "pop": 65,
+    "clunk": 58,
+    "popped": 52,
+    "pops": 42,
+    "clanking": 26,
+    "knock": 10,
+    "thunk": 6,
+    "knocks": 6,
+    "poping": 5,
+    "clunks": 5,
+    "clunky": 4,
+    "knocked": 3
+   }
+  },
+  "clicking-noise-when-turning": {
+   "sentences": 483,
+   "words": {
+    "clicking": 334,
+    "clicks": 43,
+    "click": 41,
+    "ticking": 17,
+    "snap": 17,
+    "snapped": 13,
+    "snapping": 5,
+    "clicked": 4,
+    "tick": 4,
+    "clicky": 2,
+    "ticket": 1,
+    "snaped": 1,
+    "tickets": 1
+   }
+  },
+  "clunk-over-bumps": {
+   "sentences": 130,
+   "words": {
+    "clunking": 42,
+    "rattling": 16,
+    "knocking": 11,
+    "clanking": 9,
+    "rattle": 8,
+    "rattles": 8,
+    "clunk": 7,
+    "knocked": 4,
+    "clunks": 4,
+    "banging": 4,
+    "clunky": 3,
+    "rattled": 3,
+    "thunk": 2,
+    "bang": 2,
+    "clank": 2
+   }
+  },
+  "humming-noise-that-gets-louder-with-speed": {
+   "sentences": 234,
+   "words": {
+    "whining": 122,
+    "humming": 33,
+    "whine": 20,
+    "roaring": 16,
+    "growling": 7,
+    "droning": 5,
+    "roar": 4,
+    "growl": 4,
+    "whines": 3,
+    "roared": 3,
+    "hum": 3,
+    "humid": 2,
+    "hump": 2,
+    "human": 2,
+    "whinning": 1
+   }
+  },
+  "squealing-or-grinding-when-braking": {
+   "sentences": 546,
+   "words": {
+    "grinding": 227,
+    "squeaking": 63,
+    "squealing": 58,
+    "squeal": 37,
+    "grind": 33,
+    "squeak": 26,
+    "screeching": 20,
+    "scraping": 18,
+    "squeaky": 11,
+    "grinds": 7,
+    "squeaks": 7,
+    "screech": 7,
+    "squeaked": 6,
+    "squeals": 6,
+    "screeched": 5
+   }
+  },
+  "steering-wanders-or-feels-loose": {
+   "sentences": 2421,
+   "words": {
+    "pull": 462,
+    "loose": 459,
+    "pulled": 323,
+    "pulling": 225,
+    "play": 223,
+    "wanders": 117,
+    "drift": 96,
+    "wobble": 85,
+    "pulls": 75,
+    "wandering": 61,
+    "drifting": 60,
+    "drifts": 51,
+    "wander": 45,
+    "shimmy": 30,
+    "drifted": 21
+   }
+  }
+ }
+}

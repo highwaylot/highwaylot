@@ -61,6 +61,11 @@ export function validatePartsData(d) {
   }
   for (const s of d.symptoms) {
     if (!s.causes?.length) errors.push(`symptom ${s.id}: no causes`);
+    if (s.owner_words) {
+      const ow = s.owner_words;
+      if (!Array.isArray(ow.phrases) || !ow.phrases.length) errors.push(`symptom ${s.id}: owner_words has no phrases`);
+      needSources([ow.source], `symptom ${s.id} owner_words`);
+    }
     for (const c of s.causes) {
       if (!components.has(c.component)) errors.push(`symptom ${s.id}: unknown component ${c.component}`);
       else if (!d.catalog.components.find((x) => x.id === c.component).published) errors.push(`symptom ${s.id}: links unpublished component ${c.component}`);

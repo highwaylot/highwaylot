@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HIGHWAYLOT design directions</title>
+<style>
+:root {
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.145 0 0);
+    /* Brand yellow as the one accent color — everything else (grays,
+       spacing, radius, shadows) stays the shadcn Nova default rather than
+       custom-invented values. */
+    --primary: oklch(0.81 0.17 78);
+    --primary-foreground: oklch(0.145 0 0);
+    /* Same brand hue, darkened for use as TEXT on a light background —
+       --primary itself is only ~1.8:1 contrast against white (fine as a
+       button fill with dark text on top, unreadable as text itself). This
+       is the color every "text-primary" headline number actually uses. */
+    --primary-text: oklch(0.55 0.15 70);
+    /* Status tints (good / caution / problem) — background + readable text. */
+    --good: #E7F0EA;
+    --good-foreground: #2F6B4F;
+    --bad: #FBE4E3;
+    --bad-foreground: #A32D2D;
+    --bad-border: #E8B4B2;
+    --warn: #FFF3D6;
+    --warn-foreground: #7A5A00;
+    /* Legacy inline-style palette (the C object in App.jsx) points here so
+       those components follow the theme too. */
+    --hl-ink: #1B2431;
+    --hl-line: #DEDBD1;
+    /* Form controls and focus: borders >= 3:1, placeholder >= 4.5:1. */
+    --field-border: #8c8c8c;
+    --placeholder: #6b6f76;
+    --focus: #1B2431;
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.205 0 0);
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.556 0 0);
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: oklch(0.205 0 0);
+    --destructive: oklch(0.577 0.245 27.325);
+    --border: oklch(0.922 0 0);
+    --input: oklch(0.922 0 0);
+    --ring: oklch(0.708 0 0);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --radius: 0.625rem;
+    --sidebar: oklch(0.985 0 0);
+    --sidebar-foreground: oklch(0.145 0 0);
+    --sidebar-primary: oklch(0.205 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+    color-scheme: dark;
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.205 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    /* The brand yellow stays the accent in dark mode too. */
+    --primary: oklch(0.81 0.17 78);
+    --primary-foreground: oklch(0.145 0 0);
+    --primary-text: oklch(0.8 0.14 78);
+    --good: oklch(0.3 0.05 155);
+    --good-foreground: oklch(0.83 0.1 155);
+    --bad: oklch(0.3 0.07 25);
+    --bad-foreground: oklch(0.8 0.11 25);
+    --bad-border: oklch(0.45 0.1 25);
+    --warn: oklch(0.32 0.06 80);
+    --warn-foreground: oklch(0.86 0.12 85);
+    --hl-ink: oklch(0.985 0 0);
+    --hl-line: oklch(1 0 0 / 18%);
+    --field-border: #767676;
+    --placeholder: #a3a3a3;
+    --focus: #F5B700;
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: oklch(0.556 0 0);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --sidebar: oklch(0.205 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.488 0.243 264.376);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-ring: oklch(0.556 0 0);
+}
+
+
+*{box-sizing:border-box}body{margin:0;font:400 16px/1.5 "Geist Variable",system-ui,sans-serif;background:var(--background);color:var(--foreground)}
+button,select{font:inherit;color:inherit}button,select,a{touch-action:manipulation}button,select{min-height:44px;border:1px solid var(--field-border);border-radius:calc(var(--radius)*.8);background:var(--card);padding:8px 12px}button{cursor:pointer;font-weight:500}button:hover:not(:disabled){background:var(--muted)}button:disabled{cursor:not-allowed;opacity:.55}button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+a{color:var(--primary-text);text-underline-offset:4px}h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:600;letter-spacing:-.025em;line-height:1.2}h1{font-size:36px}h2{font-size:20px}h3{font-size:16px}
+.toolbar{display:flex;gap:12px;align-items:end;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--border);background:var(--muted)}.toolbar label{display:grid;gap:4px;font-size:12px}.toolbar p{font-size:12px;color:var(--muted-foreground);flex-basis:100%}
+.frame{margin:0 auto;width:100%;max-width:1280px;container-type:inline-size;min-height:720px;background:var(--background)}.frame.phone{max-width:390px;border-inline:1px solid var(--border)}.shell{max-width:1024px;margin:auto;padding:0 24px}.top{display:flex;gap:24px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);padding:12px 24px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:8px;font-weight:600;font-size:20px;letter-spacing:-.04em}.brand svg{width:26px;height:30px}.lot{color:var(--primary-text)}.nav{display:flex;gap:16px;flex-wrap:wrap;align-items:center}.nav button{border:0;border-radius:0;background:transparent;padding:8px 0;font-size:14px}.nav button[aria-current=page]{border-bottom:2px solid var(--primary);font-weight:600;color:var(--primary-text)}.hero{padding:48px 0 32px;border-bottom:1px solid var(--border)}.hero.home{text-align:left}.home h1{font-size:48px}.lede,.quiet{color:var(--muted-foreground)}.lede{margin-top:12px;max-width:60ch}.mono{font:400 12px/1.5 ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--muted-foreground);margin-bottom:8px}.section{padding:24px 0;border-top:1px solid var(--border)}.section h2{margin-bottom:16px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:24px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);min-width:0}.card p{margin:8px 0 16px}.card button{width:100%}.primary{background:var(--primary);color:var(--primary-foreground);border:1px solid var(--primary-foreground)}.primary:hover:not(:disabled){background:var(--primary);color:var(--primary-foreground);box-shadow:inset 0 0 0 2px var(--primary-foreground)}.selected{border:2px solid var(--primary-text);font-weight:600}.status{display:inline-block;border-radius:99px;padding:4px 8px;font-size:12px;font-weight:500;background:var(--warn);color:var(--warn-foreground)}.status.good{background:var(--good);color:var(--good-foreground)}.status.bad{background:var(--bad);color:var(--bad-foreground)}.status.neutral{background:var(--muted);color:var(--muted-foreground)}.status.outline{background:var(--card);border:1px solid var(--field-border);color:var(--foreground)}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.spread{display:flex;justify-content:space-between;gap:16px;align-items:start;flex-wrap:wrap}.figure{font-size:36px;font-weight:600;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--primary-text)}.strip{padding:16px;margin:16px 0;border:1px solid var(--border);border-radius:var(--radius);background:var(--muted)}.barrow{display:grid;grid-template-columns:80px 1fr 74px;gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid var(--border);font-size:14px}.track{height:12px;background:var(--muted);border:1px dashed var(--field-border);border-radius:4px}.source{font-size:14px;color:var(--muted-foreground);margin-top:8px}.footer{border-top:1px solid var(--border);padding:24px 0;display:flex;gap:24px;font-size:14px}.ident{min-width:240px}.field .hero{background:var(--muted);padding:32px 24px;border-radius:var(--radius);margin-top:24px}.field .section{border-top:2px solid var(--border)}.field .card{padding:16px}.field .home h1{font-size:36px}.skip{position:absolute;left:8px;top:-100px;background:var(--card);padding:8px;z-index:10}.skip:focus{top:8px}
+@container(max-width:640px){.shell{padding:0 16px}.top{padding:12px 16px;gap:8px}.nav{gap:12px;width:100%;justify-content:space-between}.hero{padding:32px 0 24px}.home h1,h1,.field .home h1{font-size:30px}.grid,.grid.two{grid-template-columns:1fr}.card{padding:16px}.field .hero{padding:24px 16px}.ident{width:100%;min-width:0}.figure{font-size:30px}.barrow{grid-template-columns:64px 1fr 62px}.row button{flex:1 1 auto}}
+/* Existing muted foreground fails 4.5:1 over muted light surface; use foreground there. */
+.toolbar p,.strip .quiet,.field .hero .lede,.field .hero .mono,.status.neutral{color:var(--foreground)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style></head>
+<body><div class="toolbar" aria-label="Prototype controls">
+<label>Direction<select id="direction"><option value="desk">A · Reference desk</option><option value="field">B · Field index</option></select></label>
+<label>Page<select id="page"><option value="home">Homepage</option><option value="wiki">wikiLOT model</option><option value="parts">partsLOT vehicle</option></select></label>
+<label>Theme<select id="theme"><option>Light</option><option>Dark</option></select></label>
+<label>Width<select id="width"><option value="desktop">1280px maximum</option><option value="phone">390px maximum</option></select></label>
+<p>Design-only reference. No live market, VIN, diagnosis, or stock data. Uses local Geist if available, otherwise system sans. Production must use the existing self-hosted Geist. Controls switch 24 combinations.</p></div>
+<div class="frame" id="frame"><a href="#main" class="skip">Skip to main content</a><header class="top"><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 34">
+  <path d="M 16 1 L 30 6.5 L 30 17 Q 30 27 16 33 Q 2 27 2 17 L 2 6.5 Z" fill="#F5B700" stroke="#1B2431" stroke-width="2"/>
+  <path d="M 16 6 L 16 28" stroke="#1B2431" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.5"/>
+</svg>
+<span>HIGHWAY<span class="lot">LOT</span></span></div><nav class="nav" aria-label="Product navigation"><button data-route="home">Home</button><button data-unsupported="value">valueLOT</button><button data-route="wiki">wikiLOT</button><button data-route="parts">partsLOT</button><button data-unsupported="garage">Garage</button></nav></header><main id="main" class="shell" tabindex="-1"></main><div class="shell"><footer class="footer"><span>Terms</span><span>Privacy</span><span>Design reference only</span></footer></div></div>
+<template id="home"><section class="hero home"><h1>HIGHWAY<span class="lot">LOT</span></h1><p class="lede">Free, honest car knowledge — no dealer jargon, no sales pitch.</p><p class="lede">No account needed to browse.</p></section><section class="section"><div class="grid"><article class="card"><h2>valueLOT</h2><p class="quiet">The free car value estimate</p><button class="primary" data-action="estimate">Get my estimate</button></article><article class="card"><h2>wikiLOT</h2><p class="quiet">The car price guide</p><button data-route="wiki">Browse prices</button></article><article class="card"><h2>partsLOT</h2><p class="quiet">Find the part through the problem.</p><button data-route="parts">Find parts</button></article></div><div class="strip spread"><div><h3>Garage</h3><p class="quiet">Your saved cars, service log and parts.</p></div><button data-unsupported="garage">Open garage</button></div></section></template>
+<template id="wiki"><section class="hero spread"><div><p class="mono">wikiLOT / Toyota / Camry</p><h1>Used Toyota Camry value by year</h1><p class="lede">A reference for comparing model years.</p></div><div><p class="mono">Example value panel</p><p class="figure">—</p><span class="status neutral">No sample data</span></div></section><div class="strip spread"><div><h3>Toyota Camry</h3><p class="quiet">Use the same vehicle across LOT products.</p></div><button data-route="parts">Find Camry parts</button></div><section class="section"><h2>Price by age</h2><div class="card"><div class="barrow"><span>New</span><span class="track" aria-label="No data"></span><span>No data</span></div><div class="barrow"><span>3 years</span><span class="track" aria-label="No data"></span><span>No data</span></div><div class="barrow"><span>5 years</span><span class="track" aria-label="No data"></span><span>No data</span></div><p class="source">Design-only. Production retains existing values, source notes and methodology. Missing is not zero.</p></div></section><section class="section"><h2>Toyota Camry problems to check, by model year</h2><article class="card"><h3>Owner complaints filed with NHTSA, by model year</h3><p>Complaint reports are not a failure rate. The preview does not contain complaint counts.</p><a href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener noreferrer">Check official recalls</a></article></section><section class="section"><h2>Is the Toyota Camry a good used car?</h2><p class="quiet">Production retains the existing sourced reference and headings. No new verdict is asserted in this specimen.</p></section></template>
+<template id="parts"><section class="hero spread"><div><p class="mono">partsLOT / Toyota Camry</p><h1>Toyota Camry parts</h1><p class="lede">Find the part through the problem.</p></div><div class="card ident"><p class="mono">Your vehicle</p><h3>2019 Toyota Camry</h3><p><span class="status">Fit not verified</span></p><button data-unsupported="vehicle">Change vehicle</button></div></section><nav class="row strip" aria-label="Page sections"><a href="#owners">Overview</a><a href="#systems">Parts by system</a><a href="#symptoms">Symptoms</a><a href="#retailers">Retailer directory</a></nav><section class="section" id="owners"><h2>What owners report</h2><div class="grid two"><div class="card"><p class="mono">Complaints</p><p class="figure">—</p><span class="status neutral">No sample data</span><p class="source">NHTSA reports, not diagnosis.</p></div><div class="card"><p class="mono">Recalls</p><p class="figure">—</p><a href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener noreferrer">Check official recalls</a></div></div></section><section class="section" id="systems"><h2>Parts by system</h2><div class="grid two"><article class="card"><h3>Brakes</h3><p class="quiet">Brake pads</p><button data-action="fitment">Check fitment</button></article><article class="card"><h3>Steering</h3><p class="quiet">Outer tie rod end</p><button data-action="fitment">Check fitment</button></article><article class="card"><h3>Suspension</h3><p class="quiet">Ball joint</p><button data-action="fitment">Check fitment</button></article><article class="card"><h3>Axles &amp; drivetrain</h3><p class="quiet">CV axle &amp; joint</p><button data-action="fitment">Check fitment</button></article></div></section><section class="section" id="symptoms"><h2>What are you noticing?</h2><div class="row"><button data-chip aria-pressed="false">Click when turning</button><button data-chip aria-pressed="false">Clunk over bumps</button><button data-chip aria-pressed="false">Vibration</button></div><p class="source">Symptoms can have more than one cause.</p></section><section class="section" id="retailers"><h2>Retailer directory</h2><p class="quiet">No live listings in this design preview. Production sources availability and fitment separately.</p></section></template>
+<div id="announcement" role="status" aria-live="polite" style="position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--border);padding:12px 16px;display:none"></div>
+<script>
+const $=id=>document.getElementById(id),frame=$('frame'),main=$('main');
+function announce(message){const el=$('announcement');el.textContent=message;el.style.display='block'}
+function render(){document.documentElement.classList.toggle('dark',$('theme').value==='Dark');frame.classList.toggle('field',$('direction').value==='field');frame.classList.toggle('phone',$('width').value==='phone');const p=$('page').value;main.replaceChildren($(p).content.cloneNode(true));document.querySelectorAll('.nav button').forEach(b=>b.dataset.route===p?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));$('announcement').style.display='none'}
+['direction','page','theme','width'].forEach(id=>$(id).addEventListener('change',render));
+frame.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.route){$('page').value=b.dataset.route;render();main.focus()}else if(b.hasAttribute('data-chip')){let selected=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(selected));b.classList.toggle('selected',selected);announce(selected?'Symptom selected in the preview; no diagnosis is calculated.':'Symptom cleared.')}else if(b.dataset.action||b.dataset.unsupported){announce('This is a design reference. That action connects to the existing production flow; no data is submitted.')}});
+render();
+</script></body></html>

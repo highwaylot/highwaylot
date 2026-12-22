@@ -116,6 +116,11 @@ re-run).
   directory.
 - `/parts/components/:id` (8 pages) and `/parts/symptoms/:id` (6 pages).
 
+**Owner wording:** each symptom has `owner_words`: phrases mined from
+37,334 NHTSA complaint narratives by `scripts/partslot-phrases.mjs` (counts
+in `data/partslot/phrases.json`). They feed search and a "How owners
+describe it" list. They describe wording, never frequency.
+
 **Known data issue (not fixed):** NHTSA returned no complaints for 106 of
 900 model years. Many are recent years that still have recalls (for
 example, the 2021–25 F-150). It's probably a model-name mismatch in
@@ -131,6 +136,9 @@ example, the 2021–25 F-150). It's probably a model-name mismatch in
 - **Docs:** `docs/design-system.md` (building blocks in `src/lot/ui.jsx`) and
   `docs/design-brief/README.md`, the brief for an outside designer. The owner
   thinks the site is bland. The zip package of the brief was sent to them.
+- **Dec 2026 handoff:** `docs/design-handoff-2026-12/` (direction A applied;
+  copy proposals waiting on the owner in `COPY_PROPOSALS.md`; voice ledger in
+  `HIGHWAYLOT_VOICE_LEDGER.md`).
 - **Image rule:** no AI or stock image presented as a specific car or part.
   The one partsLOT illustration is captioned "not a specific part."
 
