@@ -12,7 +12,10 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter }
 import { Badge as UiBadge } from "@/components/ui/badge";
 import { cn } from "cn";
 import { PartsHub, PartsSymptom, PartsComponent, PartsVehicle } from "./PartsLot.jsx";
-import { PartsAdmin } from "./PartsFeedback.jsx";
+import { PartsAdmin, LotAdminPanel } from "./PartsFeedback.jsx";
+import { trackPageView } from "./lot/track.js";
+import { AgreeNote } from "./lot/ui.jsx";
+import { TERMS_UPDATED } from "./lot/legal.js";
 import { GarageButton, GaragePage, LotCarStrip, HomeGarageStrip } from "./lot/Garage.jsx";
 
 // Category URL slugs — explicit map for body types (not naive lowercasing,
@@ -64,7 +67,7 @@ function categoryToPath(category) {
 // as broken.
 function ScrollToTop() {
   const { pathname } = useLocation();
-  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  useEffect(() => { window.scrollTo(0, 0); trackPageView(pathname); }, [pathname]);
   return null;
 }
 
@@ -2732,6 +2735,7 @@ function ValueMyCar({ log }) {
       <Button onClick={submit} disabled={!!TURNSTILE_SITE_KEY && !captchaToken} className={cn("mt-3 w-full", liveEstimate && !result && "hl-unlock-ready")} size="lg">
         {result ? <><RotateCcw size={14} /> Update my breakdown</> : liveEstimate ? <><Lock size={14} /> Unlock my full breakdown</> : "Get my estimate"}
       </Button>
+      <AgreeNote action="getting an estimate" className="mt-2 text-center" />
       {saveError && !result && (
         <div className="mt-3 rounded-md bg-bad px-3 py-2 text-xs text-bad-foreground">{saveError}</div>
       )}
@@ -3611,6 +3615,7 @@ function AdminPage() {
     { key: "reports", label: `Reports (${pendingReports.length})` },
     { key: "qr", label: "QR results" },
     { key: "trash", label: `Trash (${deletedListings.length})` },
+    { key: "lot", label: "partsLOT & Garage" },
   ];
 
   return (
@@ -3641,6 +3646,8 @@ function AdminPage() {
           }}>{t.label}</button>
         ))}
       </div>
+
+      {tab === "lot" && <LotAdminPanel secret={secret} />}
 
       {tab === "overview" && (
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 16 }}>
@@ -5073,65 +5080,99 @@ function HowWeCalculate() {
   );
 }
 
-function Terms() {
+// Terms and Privacy share one layout. Sections are [heading, body] pairs;
+// a body can be a string or JSX.
+function LegalPage({ title, intro, path, description, sections, other }) {
   return (
-    <div style={{ maxWidth: 680, margin: "0 auto", padding: "48px 20px 70px" }}>
-      <SEOHead title="Terms of Service | HIGHWAYLOT" description="HIGHWAYLOT's terms of service — the valuation tool and price guide, what we don't guarantee, and your responsibilities as a user." path="/terms" />
-      <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
-        <FileText size={20} color={C.ink} /><h1 style={{ fontFamily: FONT_HEAD, fontSize: 24, color: C.ink, margin: 0 }}>Terms of Service</h1>
+    <div className="mx-auto max-w-2xl px-5 pb-20 pt-12">
+      <SEOHead title={`${title} | HIGHWAYLOT`} description={description} path={path} />
+      <div className="flex items-center gap-2"><FileText size={20} className="text-primary-text" aria-hidden /><h1 className="font-heading text-3xl font-semibold tracking-tight text-foreground">{title}</h1></div>
+      <p className="mt-3 text-[15px] leading-relaxed text-foreground">{intro}</p>
+      <p className="mt-1 text-sm text-muted-foreground">Last updated {TERMS_UPDATED}</p>
+      <nav aria-label="On this page" className="mt-6 rounded-lg border bg-card p-4 text-sm">
+        <ol className="grid gap-1 sm:grid-cols-2">
+          {sections.map(([h], i) => <li key={h}><a href={`#s-${i + 1}`} className="text-foreground underline-offset-2 hover:underline">{i + 1}. {h}</a></li>)}
+        </ol>
+      </nav>
+      <div className="mt-8 space-y-7">
+        {sections.map(([h, body], i) => (
+          <section key={h} id={`s-${i + 1}`} aria-labelledby={`s-${i + 1}-h`} className="scroll-mt-6">
+            <h2 id={`s-${i + 1}-h`} className="font-heading text-lg font-semibold text-foreground">{i + 1}. {h}</h2>
+            <div className="mt-1.5 space-y-2 text-[15px] leading-relaxed text-foreground">{typeof body === "string" ? <p>{body}</p> : body}</div>
+          </section>
+        ))}
       </div>
-      <p style={{ color: C.steel, fontSize: 13, marginBottom: 4 }}>By using HIGHWAYLOT, you agree to the following terms.</p>
-      <p style={{ color: C.steel, fontSize: 12.5, marginBottom: 20 }}>Last updated October 26, 2026</p>
-      {[
-        ["What HIGHWAYLOT is.", "HIGHWAYLOT is a free car knowledge resource — a car valuation tool and wikiLOT, a price guide by make and model — built for people who don't know cars."],
-        ["Estimates and guide prices aren't guarantees.", "Valuation estimates and wikiLOT's price-guide figures are formula-based references built from depreciation modeling and public data. They are not appraisals, and we don't guarantee any car would actually sell for the range shown."],
-        ["No ID or account required.", "You don't need to submit identification or create an account to use the valuation tool or price guide."],
-        ["Data collection and use.", "Using HIGHWAYLOT means you consent to the data collection and use described in our Privacy Policy, including analytics, research, and the potential licensing or sharing of aggregated or anonymized usage data."],
-        ["Prohibited use.", "You may not scrape the site in bulk, submit fraudulent data, or try to disrupt the site. HIGHWAYLOT may restrict access at its discretion."],
-        ["No warranty; limitation of liability.", "HIGHWAYLOT is provided on an \"as is\" basis, without warranties of any kind. To the fullest extent permitted by law, HIGHWAYLOT is not liable for any damages arising from your use of the site."],
-        ["Changes to these terms.", "These terms may be updated from time to time. Continued use of HIGHWAYLOT after changes are posted constitutes acceptance of the revised terms."],
-      ].map(([title, body], i) => (
-        <div key={i} style={{ marginBottom: 18 }}>
-          <div style={{ fontFamily: FONT_HEAD, fontSize: 15, color: C.ink, marginBottom: 4 }}>{title}</div>
-          <div style={{ fontSize: 13.5, color: "var(--foreground)", lineHeight: 1.6 }}>{body}</div>
-        </div>
-      ))}
-      <div style={{ display: "flex", gap: 10, marginTop: 8 }}>
-        <Link to="/wikilot" style={{ background: "transparent", border: `1px solid ${C.line}`, borderRadius: 4, padding: "10px 20px", fontFamily: FONT_HEAD, textDecoration: "none", display: "inline-block", color: C.ink }}>Back</Link>
-        <Link to="/privacy" style={{ background: "transparent", border: `1px solid ${C.line}`, borderRadius: 4, padding: "10px 20px", fontFamily: FONT_HEAD, textDecoration: "none", display: "inline-block", color: C.ink }}>Privacy Policy</Link>
+      <div className="mt-10 flex flex-wrap gap-3">
+        <Link to="/" className={cn(buttonVariants({ variant: "outline" }), "no-underline")}>Home</Link>
+        <Link to={other[0]} className={cn(buttonVariants({ variant: "outline" }), "no-underline")}>{other[1]}</Link>
       </div>
     </div>
   );
 }
 
+function Terms() {
+  return (
+    <LegalPage
+      title="Terms of Service"
+      path="/terms"
+      description="HIGHWAYLOT's terms: what valueLOT, wikiLOT, partsLOT and the Garage are, what we don't guarantee, store links, and the reports you send us."
+      intro="These terms cover your use of HIGHWAYLOT. Browsing the site means you accept them. When you send us something, like a value estimate or an owner report, the note next to the button links here, and the version shown above applies to what you sent."
+      other={["/privacy", "Privacy Policy"]}
+      sections={[
+        ["What HIGHWAYLOT is", "HIGHWAYLOT is a free car knowledge site: valueLOT (car value estimates), wikiLOT (a used-car price guide), partsLOT (from a symptom to the likely part, and where to buy it) and the Garage (your saved cars). We don't sell cars or parts, and we aren't a dealer, a repair shop or an inspection service."],
+        ["Who can use it", "You need to be at least 13 to use HIGHWAYLOT. If you send us something, you confirm you're allowed to agree to these terms."],
+        ["Estimates and guide prices aren't offers", "valueLOT estimates and wikiLOT prices are formula-based references built from depreciation modeling and public data. They are not appraisals or offers, and we don't promise any car would sell for the range shown."],
+        ["partsLOT is a reference, not a diagnosis", <>
+          <p>Likely causes, checks and parts come from the sources we cite. A likely cause doesn't confirm a part has failed, and nothing on HIGHWAYLOT replaces an inspection by a qualified mechanic.</p>
+          <p>If braking, steering or control is affected, stop driving when it is safe to do so and get qualified help. Check open recalls for your car with your VIN on <a href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener noreferrer" className="text-primary-text underline underline-offset-2">nhtsa.gov/recalls</a>.</p>
+        </>],
+        ["Fit is not guaranteed", "We don't verify that a part number fits your car unless a page says so and cites the source. Confirm fit with the store's fit checker, the part maker or your VIN before you buy. Fit labels follow the definitions shown on each page."],
+        ["Stores and other sites", "Store links take you to other companies' sites. Prices, stock, shipping, returns and warranties are theirs, under their own terms. Link-check labels say only whether a link opened when we checked it; they don't mean a part is in stock or that we vouch for the store."],
+        ["Affiliate links", "Some store links may earn us a small commission if you buy. That never changes which stores we list or their order: stores are listed the same way whether or not they pay us."],
+        ["Public data", "Complaint, recall and price data come from public sources such as NHTSA and the US Bureau of Labor Statistics. They can be incomplete or late. Missing data is shown as missing, never as zero, and owner complaint counts are not failure rates."],
+        ["What you send us", <>
+          <p>When you send an estimate request, an owner report or a search, you confirm it's accurate as far as you know and that it's yours to share. Don't include other people's personal information.</p>
+          <p>You give HIGHWAYLOT a free, worldwide, permanent license to store, review, summarize and publish what you send, mostly as counts and summaries, and to use it to improve the site. We may edit, reject or remove anything. Owner reports are reviewed before they count, and they never change fit labels by themselves.</p>
+        </>],
+        ["Your Garage", "Garage cars, service log and saved parts are stored in your browser on this device. We don't back them up: clearing your browser data deletes them. Use Export on the Garage page to keep a copy."],
+        ["Things you may not do", "Don't copy the site in bulk or scrape it, send fake or automated reports or estimates, get around rate limits or bot checks, or try to disrupt the site. We may block access at our discretion."],
+        ["Our content", "The site's text, data compilations and design belong to HIGHWAYLOT or the people we license them from. You're welcome to link to any page and quote short passages with credit. Sources we cite belong to their publishers."],
+        ["No warranty; limit of liability", "HIGHWAYLOT is provided \"as is\", without warranties of any kind. To the fullest extent the law allows, HIGHWAYLOT isn't liable for any loss arising from using the site, including repair, purchase or sale decisions you make based on it."],
+        ["Changes to these terms", "We may update these terms. The date at the top shows the latest version, and we'll describe important changes on this page. Using the site after a change means you accept the new version. Anything you sent earlier stays under the version that applied when you sent it."],
+        ["Contact", <p>Questions about these terms: <a href="mailto:hugo@highwaylot.com" className="text-primary-text underline underline-offset-2">hugo@highwaylot.com</a>.</p>],
+      ]}
+    />
+  );
+}
+
 function PrivacyPolicy() {
   return (
-    <div style={{ maxWidth: 680, margin: "0 auto", padding: "48px 20px 70px" }}>
-      <SEOHead title="Privacy Policy | HIGHWAYLOT" description="How HIGHWAYLOT collects, uses, and shares information — no account required to use the valuation tool or price guide." path="/privacy" />
-      <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
-        <FileText size={20} color={C.ink} /><h1 style={{ fontFamily: FONT_HEAD, fontSize: 24, color: C.ink, margin: 0 }}>Privacy Policy</h1>
-      </div>
-      <p style={{ color: C.steel, fontSize: 13, marginBottom: 4 }}>How HIGHWAYLOT collects, uses, and shares information.</p>
-      <p style={{ color: C.steel, fontSize: 12.5, marginBottom: 20 }}>Last updated October 26, 2026</p>
-      {[
-        ["No account required.", "You don't need to create an account to use the valuation tool or browse the wikiLOT price guide."],
-        ["What we collect.", "When you use valueLOT, we save the vehicle details you enter — year, make, model, mileage, condition, body style, what you paid, any issues you mark, your state, and whether the car is financed and the remaining loan balance — along with the estimate. We also log basic usage events (pages viewed, tool actions) and standard technical data like IP address, browser, and device. This is tied to a browser session, not to a login or your name. A VIN you enter is used only to look up the vehicle and isn't saved."],
-        ["Services that handle your data.", "Supabase stores the data above. Vercel hosts the site. Cloudflare Turnstile runs a bot check on the valuation form and processes technical information about your browser to do so. If you use VIN auto-fill, the VIN is sent to NHTSA's public vehicle database to look up the year, make, and model; model lists are also loaded from NHTSA."],
-        ["How we use it.", "We use this data to operate and improve the valuation tool and price guide and to understand usage behavior, including analytics and research. Aggregated or anonymized data may be analyzed, licensed, or shared with third parties such as advertisers or market-research partners. We do not sell or share personally identifying information without your consent."],
-        ["California residents (CCPA).", "California residents have rights under the CCPA regarding the sale or sharing of personal information, including the right to opt out. Contact hugo@highwaylot.com to make a request."],
-        ["Cookies and browser storage.", "We use session storage for basic session info — like a referral code from a flyer link — for the length of your visit only. If you switch between light and dark mode, that choice is kept in your browser's local storage (hl-theme) until you clear it. We don't use advertising or tracking cookies."],
-        ["Changes to this policy.", "This policy may be updated from time to time. Continued use of HIGHWAYLOT after changes are posted constitutes acceptance of the revised policy."],
-      ].map(([title, body], i) => (
-        <div key={i} style={{ marginBottom: 18 }}>
-          <div style={{ fontFamily: FONT_HEAD, fontSize: 15, color: C.ink, marginBottom: 4 }}>{title}</div>
-          <div style={{ fontSize: 13.5, color: "var(--foreground)", lineHeight: 1.6 }}>{body}</div>
-        </div>
-      ))}
-      <div style={{ display: "flex", gap: 10, marginTop: 8 }}>
-        <Link to="/wikilot" style={{ background: "transparent", border: `1px solid ${C.line}`, borderRadius: 4, padding: "10px 20px", fontFamily: FONT_HEAD, textDecoration: "none", display: "inline-block", color: C.ink }}>Back</Link>
-        <Link to="/terms" style={{ background: "transparent", border: `1px solid ${C.line}`, borderRadius: 4, padding: "10px 20px", fontFamily: FONT_HEAD, textDecoration: "none", display: "inline-block", color: C.ink }}>Terms of Service</Link>
-      </div>
-    </div>
+    <LegalPage
+      title="Privacy Policy"
+      path="/privacy"
+      description="How HIGHWAYLOT collects and uses information: no account needed, the Garage stays on your device, and owner reports need no name or email."
+      intro="How HIGHWAYLOT collects, uses and shares information. You don't need an account for anything on the site, and we never ask for your name to use it."
+      other={["/terms", "Terms of Service"]}
+      sections={[
+        ["No account required", "valueLOT, wikiLOT, partsLOT and the Garage all work without an account, a name or an email address."],
+        ["What we collect", <>
+          <p><strong className="font-medium">valueLOT.</strong> The vehicle details you enter (year, make, model, mileage, condition, body style, what you paid, any issues you mark, your state, and whether the car is financed and the remaining loan balance) along with the estimate. A VIN you enter is used only to look up the vehicle and isn't saved.</p>
+          <p><strong className="font-medium">partsLOT owner reports.</strong> What you choose to send: the car, part, brand and part number, store, outcome, miles or months on the part, and your notes. Optionally the trim, engine and the first 8 to 11 characters of the VIN (this identifies the build, not your car). No name or email.</p>
+          <p><strong className="font-medium">Searches.</strong> When a partsLOT search finds nothing, we save the search text, and the car if you picked one, so we know what to cover next.</p>
+          <p><strong className="font-medium">Anonymous usage counts.</strong> Pages viewed, store links clicked (which store, part and car), how many results a search found, and Garage actions (a car added, a part saved, the type of a log entry). These never include your notes, mileage or VIN.</p>
+          <p><strong className="font-medium">Technical data.</strong> Standard data like IP address, browser and device, used for security and rate limits.</p>
+        </>],
+        ["Your Garage stays on your device", "Garage cars, nicknames, mileage, service log and saved parts are stored in your browser (local storage, key hl-garage). They aren't sent to us, apart from the anonymous counts above. You can export or clear them on the Garage page."],
+        ["Services that handle your data", "Supabase stores the data above. Vercel hosts the site. Cloudflare Turnstile runs a bot check on the valuation form and processes technical information about your browser to do so. VIN auto-fill sends the VIN to NHTSA's public vehicle database to look up the year, make and model."],
+        ["Store links", "When you open a store link, you leave HIGHWAYLOT and that store's privacy policy applies. If a link is an affiliate link, the store or its affiliate network may set its own cookies to credit the sale. We don't receive your purchase details."],
+        ["How we use it", "We use this data to run and improve HIGHWAYLOT, to review owner reports, and to understand how the site is used. Approved owner reports appear only as counts and summaries. Aggregated or anonymized data may be analyzed, licensed or shared with third parties such as market-research partners. We don't sell or share information that identifies you without your consent."],
+        ["Deleting what you sent", "Owner reports and estimates aren't tied to a name, so we may not be able to find yours. If you can tell us roughly what and when you sent it, email us and we'll delete what we can match."],
+        ["California residents (CCPA)", "California residents have rights under the CCPA regarding the sale or sharing of personal information, including the right to opt out. Contact hugo@highwaylot.com to make a request."],
+        ["Cookies and browser storage", "We don't set advertising or tracking cookies. We use your browser's session storage for the length of a visit (a referral code from a flyer link, a per-visit id, and which pages were already counted), and local storage for your light or dark mode choice (hl-theme) and your Garage (hl-garage)."],
+        ["Children", "HIGHWAYLOT isn't meant for children under 13, and we don't knowingly collect their information."],
+        ["Changes to this policy", "We may update this policy. The date at the top shows the latest version. Using the site after a change means you accept the updated policy."],
+      ]}
+    />
   );
 }
 

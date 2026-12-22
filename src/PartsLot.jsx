@@ -10,6 +10,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ArrowRight, AudioWaveform, Bookmark, BookmarkCheck, Check, ExternalLink, Layers, Search, ShieldCheck, ShieldQuestion } from "lucide-react";
 import { cn } from "cn";
+import { track } from "./lot/track.js";
 import { buttonVariants } from "@/components/ui/button";
 import catalog from "../data/partslot/catalog.json";
 import symptoms from "../data/partslot/symptoms.json";
@@ -236,7 +237,7 @@ function RetailerDirectory({ car, setCar, component }) {
                 </div>
                 <div className="text-xs text-muted-foreground"><span className="text-foreground">{linkType}</span><span className="block">{how}</span></div>
                 <div className="flex flex-wrap gap-1"><StatusPill tone="outline">Fit not verified</StatusPill><LinkPill check={check} /></div>
-                <a href={url} rel="noopener nofollow" target="_blank" className={cn(buttonVariants({ variant: deep ? "default" : "outline", size: "sm" }), "w-full shrink-0 md:w-28")}>
+                <a href={url} rel="noopener nofollow" target="_blank" onClick={() => track("parts_store_click", { supplier: s.id, component: component?.id || null, make: car.make, model: car.model, year: car.year ? Number(car.year) : null, link: deep ? "deep" : "search" })} className={cn(buttonVariants({ variant: deep ? "default" : "outline", size: "sm" }), "w-full shrink-0 md:w-28")}>
                   {deep ? "Check price" : "Visit store"} <ExternalLink size={13} aria-hidden />
                   <span className="sr-only">at {s.name} (opens in a new tab)</span>
                 </a>

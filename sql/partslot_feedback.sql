@@ -60,6 +60,7 @@ create table if not exists public.partslot_feedback (
   notes            text check (length(notes) <= 1000),
   page             text check (length(page) <= 200),
   session_id       text check (length(session_id) <= 64),   -- the site's anonymous per-tab id, to spot one visitor filing many reports
+  terms_version    text check (length(terms_version) <= 20),  -- which Terms the person agreed to when sending (shown next to the send button)
   -- review
   state            partslot_review_state not null default 'pending',
   review_note      text,
@@ -75,6 +76,9 @@ create table if not exists public.partslot_feedback (
   check (kind <> 'longevity' or miles_on_part is not null or months_on_part is not null),
   check (kind in ('search_miss','supplier_fulfillment') or model_id is not null)
 );
+-- Safe on a table created before terms_version existed.
+alter table public.partslot_feedback add column if not exists terms_version text check (length(terms_version) <= 20);
+
 create index if not exists partslot_feedback_pending on public.partslot_feedback (state, created_at) where state = 'pending';
 create index if not exists partslot_feedback_component on public.partslot_feedback (component_id, kind) where state = 'approved';
 create index if not exists partslot_feedback_part on public.partslot_feedback (part_number_norm) where part_number_norm <> '';

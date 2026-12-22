@@ -8,6 +8,7 @@
 // HTML always renders "no car" and the browser fills in after hydration
 // without a mismatch.
 import { useSyncExternalStore } from "react";
+import { track } from "./track.js";
 
 const KEY = "hl-garage";
 const LEGACY_KEY = "hl-parts-car"; // stage-1 single remembered car
@@ -61,6 +62,7 @@ export const garage = {
     if (hit) return write({ ...g, cars: g.cars.map((c) => (c.id === hit.id ? { ...c, year: car.year ?? c.year } : c)), active: hit.id });
     const added = { id: uid(), make: car.make, model: car.model, year: car.year || "", nickname: "", addedAt: new Date().toISOString().slice(0, 10) };
     write({ ...g, cars: [added, ...g.cars].slice(0, MAX_CARS), active: added.id });
+    track("garage_car_added", { make: added.make, model: added.model, year: added.year ? Number(added.year) : null });
   },
   update(id, patch) { const g = read(); write({ ...g, cars: g.cars.map((c) => (c.id === id ? { ...c, ...patch } : c)) }); },
   remove(id) {
@@ -69,11 +71,12 @@ export const garage = {
     write({ ...g, cars, active: g.active === id ? cars[0]?.id ?? null : g.active, log: g.log.filter((l) => l.carId !== id), saved: g.saved.filter((s) => s.carId !== id) });
   },
   setActive(id) { write({ ...read(), active: id }); },
-  addLog(entry) { const g = read(); write({ ...g, log: [{ id: uid(), ...entry }, ...g.log].slice(0, 500) }); },
+  addLog(entry) { const g = read(); write({ ...g, log: [{ id: uid(), ...entry }, ...g.log].slice(0, 500) }); track("garage_log_added", { kind: entry.kind || null }); },
   removeLog(id) { const g = read(); write({ ...g, log: g.log.filter((l) => l.id !== id) }); },
   toggleSaved(carId, component) {
     const g = read();
     const has = g.saved.some((s) => s.carId === carId && s.component === component);
+    if (!has) track("garage_part_saved", { component });
     write({ ...g, saved: has ? g.saved.filter((s) => !(s.carId === carId && s.component === component)) : [{ carId, component, savedAt: new Date().toISOString().slice(0, 10) }, ...g.saved] });
   },
   clear() { write(EMPTY); },

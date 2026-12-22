@@ -90,6 +90,19 @@ for (const make of makes) {
   const errors = validatePartsData(loadPartsData());
   if (errors.length) { console.error(`prerender: partsLOT data problems:\n  ${errors.join("\n  ")}`); process.exit(1); }
   for (const url of PARTS_PAGES) pages.push({ url, data: {} });
+  // Data health for the admin dashboard: counts and dates only.
+  const pd = loadPartsData();
+  const checks = Object.values(pd.linkChecks?.results || {});
+  const st = (k) => checks.filter((c) => c.status === k).length;
+  const years = Object.values(history).flatMap((h) => h.years || []);
+  fs.writeFileSync(path.join(dist, "data-health.json"), JSON.stringify({
+    builtAt: new Date().toISOString(),
+    nhtsa: { updatedAt: live.updatedAt || null, models: Object.keys(history).length, modelYears: years.length, yearsWithoutComplaints: years.filter((y) => !(y.complaints > 0)).length },
+    market: live.market ? { yoyPct: live.market.yoyPct ?? null, period: live.market.period ?? null } : null,
+    parts: { systems: pd.catalog.systems.length, components: pd.catalog.components.filter((c) => c.published).length, symptoms: pd.symptoms.length, sources: pd.sources.length, suppliers: pd.suppliers.length, symptomsWithOwnerWords: pd.symptoms.filter((s) => s.owner_words).length },
+    links: { checkedAt: pd.linkChecks?.checkedAt || null, total: checks.length, ok: st("ok") + st("redirected"), blocked: st("blocked"), failed: checks.length - st("ok") - st("redirected") - st("blocked") },
+    linkChangesLogged: JSON.parse(fs.readFileSync("data/partslot/changes.json", "utf8")).length,
+  }));
   for (const g of GUIDE_CATALOG) {
     const key = `${slugify(g.make)}/${slugify(g.modelKey)}`;
     pages.push({ url: `/parts/${key}`, data: history[key] ? { nhtsa: { [key]: history[key] } } : {} });

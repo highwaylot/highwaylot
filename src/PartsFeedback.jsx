@@ -8,6 +8,9 @@ import { ArrowRight, Check, Search } from "lucide-react";
 import { cn } from "cn";
 import { buttonVariants } from "@/components/ui/button";
 import { supabase } from "./lib/supabaseClient";
+import { track } from "./lot/track.js";
+import { TERMS_VERSION } from "./lot/legal.js";
+import { AgreeNote } from "./lot/ui.jsx";
 import catalog from "../data/partslot/catalog.json";
 import symptoms from "../data/partslot/symptoms.json";
 import suppliers from "../data/partslot/suppliers.json";
@@ -27,7 +30,7 @@ const carName = (car) => {
 const clip = (v, n) => { const t = (v || "").trim(); return t ? t.slice(0, n) : null; };
 
 async function submitFeedback(row) {
-  const { error } = await supabase.from("partslot_feedback").insert({ ...row, session_id: sessionId(), page: typeof location !== "undefined" ? location.pathname.slice(0, 200) : null });
+  const { error } = await supabase.from("partslot_feedback").insert({ ...row, terms_version: TERMS_VERSION, session_id: sessionId(), page: typeof location !== "undefined" ? location.pathname.slice(0, 200) : null });
   if (error) throw error;
 }
 
@@ -65,6 +68,7 @@ export function PartsSearch({ car }) {
     if (!query) return;
     setSubmitted(query);
     setLogged(false);
+    track("parts_search", { hits: searchParts(query).length });
     if (!searchParts(query).length) {
       // A search that finds nothing tells us what to research next.
       submitFeedback({ kind: "search_miss", search_query: query.slice(0, 120), model_id: modelId(car), year: car?.year ? Number(car.year) : null })
@@ -317,6 +321,7 @@ export function FeedbackPanel({ component, car, CarPicker, setCar }) {
             <button type="submit" disabled={state === "sending"} className={buttonVariants({ variant: "default" })}>{state === "sending" ? "Sending…" : "Send report"}</button>
             <span className="text-xs text-muted-foreground">No name or email needed. Reviewed before it counts.</span>
           </div>
+          <AgreeNote action="sending a report" />
         </div>
       )}
     </form>
@@ -373,25 +378,67 @@ function describe(r) {
 
 export function PartsAdmin() {
   const { secret } = useParams();
-  const [params, setParams] = useSearchParams();
-  const tab = params.get("tab") || "reports";
+  return (
+    <div className="mx-auto max-w-5xl px-5 py-8">
+      <SEOHead title="LOT admin" description="LOT products admin." path="/admin/parts" noindex />
+      <h1 className="font-heading text-2xl font-semibold text-foreground">partsLOT & Garage</h1>
+      <LotAdminPanel secret={secret} />
+    </div>
+  );
+}
+
+const EVENT_TEXT = {
+  page_view: "Page views", parts_search: "partsLOT searches", parts_store_click: "Store clicks",
+  garage_car_added: "Cars added to garages", garage_log_added: "Service log entries", garage_part_saved: "Parts saved",
+  valuation_submitted: "Valuations", quiz_complete: "Quiz completions",
+};
+const TOP_TEXT = { store: "Stores clicked", store_part: "Parts behind store clicks", store_car: "Cars behind store clicks", garage_car: "Cars added to garages", saved_part: "Parts saved", log_kind: "Service log entries", search: "Searches", page: "Most viewed LOT pages" };
+
+function Stat({ label, value, note, tone }) {
+  return (
+    <div className="rounded-lg border bg-card p-4">
+      <div className="text-xs text-muted-foreground">{label}</div>
+      <div className={cn("mt-1 font-heading text-2xl font-semibold tabular-nums", tone === "bad" ? "text-bad-foreground" : tone === "warn" ? "text-warn-foreground" : "text-foreground")}>{value ?? "—"}</div>
+      {note && <div className="mt-0.5 text-xs text-muted-foreground">{note}</div>}
+    </div>
+  );
+}
+const ago = (iso) => {
+  if (!iso) return "never";
+  const d = Math.round((Date.now() - new Date(iso).getTime()) / 86400000);
+  return d <= 0 ? "today" : d === 1 ? "1 day ago" : `${d} days ago`;
+};
+
+// Every LOT data stream in one place. Used on /admin/parts/:secret and as a
+// tab of the main admin dashboard; both use the partsLOT admin secret.
+export function LotAdminPanel({ secret }) {
+  const [tab, setTab] = useState("overview");
+  const [days, setDays] = useState(30);
   const [status, setStatus] = useState("checking");
   const [reports, setReports] = useState([]);
   const [misses, setMisses] = useState([]);
   const [changes, setChanges] = useState([]);
+  const [activity, setActivity] = useState(null);
+  const [top, setTop] = useState(null);
+  const [health, setHealth] = useState(null);
   const [kind, setKind] = useState("");
   const [view, setView] = useState("pending");
 
   const load = async () => {
-    const [a, b, c] = await Promise.all([
+    const [a, b, c, d, e] = await Promise.all([
       supabase.rpc("partslot_admin_feedback", { p_secret: secret, p_state: view, p_limit: 500 }),
-      supabase.rpc("partslot_admin_search_misses", { p_secret: secret, p_days: 90 }),
+      supabase.rpc("partslot_admin_search_misses", { p_secret: secret, p_days: days }),
       supabase.rpc("partslot_admin_pending_changes", { p_secret: secret }),
+      supabase.rpc("lot_admin_activity", { p_secret: secret, p_days: days }),
+      supabase.rpc("lot_admin_top", { p_secret: secret, p_days: days }),
     ]);
     if (a.error) { setStatus(/not authorized/.test(a.error.message) ? "denied" : "error"); return; }
-    setReports(a.data || []); setMisses(b.data || []); setChanges(c.data || []); setStatus("ready");
+    setReports(a.data || []); setMisses(b.data || []); setChanges(c.data || []);
+    setActivity(d.error ? null : d.data || []); setTop(e.error ? null : e.data || []);
+    setStatus("ready");
   };
-  useEffect(() => { load(); }, [secret, view]);
+  useEffect(() => { load(); }, [secret, view, days]);
+  useEffect(() => { fetch("/data-health.json").then((r) => (r.ok ? r.json() : null)).then(setHealth, () => setHealth(null)); }, []);
 
   const review = async (id, state) => {
     const { error } = await supabase.rpc("partslot_admin_review_feedback", { p_secret: secret, p_id: id, p_state: state, p_note: null });
@@ -404,21 +451,99 @@ export function PartsAdmin() {
 
   const shown = reports.filter((r) => !kind || r.kind === kind);
   const counts = reports.reduce((m, r) => ((m[r.kind] = (m[r.kind] || 0) + 1), m), {});
+  const totals = (activity || []).reduce((m, r) => ((m[r.type] = (m[r.type] || 0) + Number(r.n)), m), {});
+  const byProduct = (activity || []).filter((r) => r.type === "page_view").reduce((m, r) => ((m[r.product] = (m[r.product] || 0) + Number(r.n)), m), {});
+  const topBy = (metric) => (top || []).filter((r) => r.metric === metric).slice(0, 8);
+  const label = (metric, key) => (["store"].includes(metric) ? SUPPLIER[key]?.name || key : ["store_part", "saved_part"].includes(metric) ? COMPONENT[key]?.name || key : key);
+  const h = health;
 
   return (
-    <div className="mx-auto max-w-5xl px-5 py-8">
-      <SEOHead title="partsLOT admin" description="partsLOT review queue." path="/admin/parts" noindex />
-      <h1 className="font-heading text-2xl font-semibold text-foreground">partsLOT review</h1>
+    <div>
       {status === "checking" && <p className="mt-4 text-sm text-muted-foreground">Checking…</p>}
-      {status === "denied" && <p className="mt-4 text-sm text-destructive">Wrong secret.</p>}
-      {status === "error" && <p className="mt-4 text-sm text-destructive">Couldn't load. Has sql/partslot_feedback.sql been run in Supabase?</p>}
+      {status === "denied" && <p className="mt-4 text-sm text-destructive">Wrong secret for partsLOT. Use the secret stored in private.partslot_admin.</p>}
+      {status === "error" && <p className="mt-4 text-sm text-destructive">Couldn't load. Have sql/partslot_schema.sql, partslot_feedback.sql and lot_admin_activity.sql been run in Supabase?</p>}
       {status === "ready" && <>
-        <div className="mt-4 flex gap-1 border-b text-sm">
-          {[["reports", `Owner reports (${reports.length})`], ["misses", `Search misses (${misses.length})`], ["changes", `Link changes (${changes.length})`]].map(([k, t]) => (
-            <button key={k} type="button" onClick={() => setParams({ tab: k }, { replace: true })} className={cn("-mb-px border-b-2 px-3 py-2", tab === k ? "border-primary text-foreground" : "border-transparent text-muted-foreground")}>{t}</button>
-          ))}
+        <div className="mt-4 flex flex-wrap items-end justify-between gap-2 border-b">
+          <div className="flex flex-wrap gap-1 text-sm">
+            {[["overview", "Overview"], ["reports", `Owner reports (${reports.length})`], ["misses", `Search misses (${misses.length})`], ["stores", "Store clicks"], ["changes", `Link changes (${changes.length})`]].map(([k, t]) => (
+              <button key={k} type="button" aria-pressed={tab === k} onClick={() => setTab(k)} className={cn("-mb-px border-b-2 px-3 py-2", tab === k ? "border-primary font-semibold text-foreground" : "border-transparent text-muted-foreground hover:text-foreground")}>{t}</button>
+            ))}
+          </div>
+          <label className="mb-1.5 flex items-center gap-2 text-xs text-muted-foreground">Period
+            <select className="h-8 rounded border bg-background px-2 text-foreground" value={days} onChange={(e) => setDays(Number(e.target.value))}>
+              {[7, 30, 90, 365].map((d) => <option key={d} value={d}>Last {d} days</option>)}
+            </select>
+          </label>
         </div>
 
+        {tab === "overview" && <div className="mt-5 space-y-8">
+          <section>
+            <h2 className="mb-2 font-heading text-base font-semibold text-foreground">Use, last {days} days</h2>
+            {activity == null ? <p className="text-sm text-muted-foreground">Activity needs sql/lot_admin_activity.sql run in Supabase.</p> : (
+              <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+                {Object.entries(EVENT_TEXT).map(([k, t]) => <Stat key={k} label={t} value={(totals[k] || 0).toLocaleString()} />)}
+              </div>
+            )}
+            {activity && Object.keys(byProduct).length > 0 && (
+              <p className="mt-2 text-xs text-muted-foreground">Page views by product: {Object.entries(byProduct).sort((a, b) => b[1] - a[1]).map(([p, n]) => `${p} ${n.toLocaleString()}`).join(" · ")}</p>
+            )}
+          </section>
+          <section>
+            <h2 className="mb-2 font-heading text-base font-semibold text-foreground">Needs you</h2>
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+              <Stat label="Owner reports waiting" value={view === "pending" ? reports.length : "—"} tone={reports.length && view === "pending" ? "warn" : null} />
+              <Stat label="Searches with no results" value={misses.reduce((a, m) => a + Number(m.searches), 0)} note={`${misses.length} different searches`} />
+              <Stat label="Link changes to review" value={changes.length} tone={changes.length ? "warn" : null} />
+              <Stat label="Store or source links failing" value={h?.links.failed} tone={h?.links.failed ? "bad" : null} note={h ? `of ${h.links.total} checked ${ago(h.links.checkedAt)}` : null} />
+            </div>
+          </section>
+          <section>
+            <h2 className="mb-2 font-heading text-base font-semibold text-foreground">Data health</h2>
+            {!h ? <p className="text-sm text-muted-foreground">No data-health.json in this build.</p> : (
+              <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+                <Stat label="NHTSA data refreshed" value={ago(h.nhtsa.updatedAt)} tone={h.nhtsa.updatedAt && Date.now() - new Date(h.nhtsa.updatedAt) > 10 * 86400000 ? "warn" : null} note={`${h.nhtsa.models} models, ${h.nhtsa.modelYears} model years`} />
+                <Stat label="Model years with no complaint data" value={h.nhtsa.yearsWithoutComplaints} tone={h.nhtsa.yearsWithoutComplaints ? "warn" : null} note="Shown as missing on the site, never zero" />
+                <Stat label="Used-car price trend" value={h.market?.yoyPct != null ? `${h.market.yoyPct}%` : null} note={h.market?.period ? `BLS, ${h.market.period}` : null} />
+                <Stat label="Link sweep" value={ago(h.links.checkedAt)} note={`${h.links.ok} ok · ${h.links.blocked} block checks`} />
+                <Stat label="Published parts" value={h.parts.components} note={`${h.parts.systems} systems`} />
+                <Stat label="Symptom guides" value={h.parts.symptoms} note={`${h.parts.symptomsWithOwnerWords} with owner wording`} />
+                <Stat label="Sources" value={h.parts.sources} note={`${h.parts.suppliers} stores`} />
+                <Stat label="Site built" value={ago(h.builtAt)} />
+              </div>
+            )}
+          </section>
+          {top && <section>
+            <h2 className="mb-2 font-heading text-base font-semibold text-foreground">What people use</h2>
+            <div className="grid gap-3 md:grid-cols-2">
+              {Object.entries(TOP_TEXT).map(([m, t]) => {
+                const rows = topBy(m);
+                return (
+                  <div key={m} className="rounded-lg border bg-card p-4">
+                    <div className="text-sm font-medium text-foreground">{t}</div>
+                    {!rows.length ? <p className="mt-1 text-xs text-muted-foreground">None yet.</p> : (
+                      <ul className="mt-2 space-y-1 text-sm">{rows.map((r) => <li key={r.key} className="flex justify-between gap-3"><span className="min-w-0 truncate text-foreground">{label(m, r.key)}</span><span className="tabular-nums text-muted-foreground">{Number(r.n).toLocaleString()}</span></li>)}</ul>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+            <p className="mt-2 text-xs text-muted-foreground">Garage data itself stays on people's devices. These are anonymous counts of actions, with no notes, mileage or VINs.</p>
+          </section>}
+        </div>}
+
+        {tab === "stores" && (
+          top == null ? <p className="mt-4 text-sm text-muted-foreground">Store clicks need sql/lot_admin_activity.sql run in Supabase.</p> : (
+            <div className="mt-4 grid gap-3 md:grid-cols-3">
+              {["store", "store_part", "store_car"].map((m) => (
+                <div key={m} className="rounded-lg border bg-card p-4">
+                  <div className="text-sm font-medium text-foreground">{TOP_TEXT[m]}</div>
+                  {!topBy(m).length ? <p className="mt-1 text-xs text-muted-foreground">None yet.</p> : <ul className="mt-2 space-y-1 text-sm">{(top || []).filter((r) => r.metric === m).map((r) => <li key={r.key} className="flex justify-between gap-3"><span className="min-w-0 truncate">{label(m, r.key)}</span><span className="tabular-nums text-muted-foreground">{Number(r.n)}</span></li>)}</ul>}
+                </div>
+              ))}
+              <p className="text-xs text-muted-foreground md:col-span-3">Clicks on store links from partsLOT. Use this when applying to affiliate programs; sales are only reported by the networks.</p>
+            </div>
+          )
+        )}
         {tab === "reports" && <>
           <div className="my-3 flex flex-wrap items-center gap-2 text-xs">
             <select className="h-8 rounded border bg-background px-2" value={view} onChange={(e) => setView(e.target.value)}>
@@ -455,7 +580,7 @@ export function PartsAdmin() {
         </>}
 
         {tab === "misses" && (
-          !misses.length ? <p className="mt-4 text-sm text-muted-foreground">No search misses in the last 90 days.</p> : (
+          !misses.length ? <p className="mt-4 text-sm text-muted-foreground">No search misses in this period.</p> : (
             <table className="mt-4 w-full text-sm">
               <thead><tr className="text-left text-xs text-muted-foreground"><th className="py-2">Search (no results)</th><th>Times</th><th>Last</th></tr></thead>
               <tbody>{misses.map((m) => <tr key={m.query} className="border-t"><td className="py-2 text-foreground">{m.query}</td><td>{m.searches}</td><td className="text-muted-foreground">{new Date(m.last_seen).toLocaleDateString()}</td></tr>)}</tbody>

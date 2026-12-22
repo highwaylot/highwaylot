@@ -6,6 +6,7 @@
 // See docs/design-system.md.
 import React from "react";
 import { cn } from "cn";
+import { Link } from "react-router-dom";
 
 // Small mono label above a heading or panel ("OWNER REPORTS").
 export function Kicker({ children, className }) {
@@ -167,5 +168,15 @@ export function Meter({ level, max = 3, label }) {
     <span role="img" aria-label={label} className="inline-flex gap-0.5 align-middle">
       {Array.from({ length: max }, (_, i) => <span key={i} className={cn("h-2 w-3.5 rounded-[2px]", i < level ? "bg-primary" : "bg-muted")} />)}
     </span>
+  );
+}
+
+// Shown right next to any button that sends us something. Browsing needs
+// no agreement; sending data does, so the notice sits where that happens.
+export function AgreeNote({ action = "sending", className }) {
+  return (
+    <p className={cn("text-xs text-muted-foreground", className)}>
+      By {action}, you agree to our <Link to="/terms" className="underline underline-offset-2 hover:text-foreground">Terms</Link> and <Link to="/privacy" className="underline underline-offset-2 hover:text-foreground">Privacy Policy</Link>.
+    </p>
   );
 }

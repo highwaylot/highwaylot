@@ -176,3 +176,20 @@ example, the 2021–25 F-150). It's probably a model-name mismatch in
 - Every change: both themes, 390px and 1280px, no React #418 or #425
   hydration errors, no horizontal overflow, valid JSON-LD on all pages,
   titles 60 characters or less.
+
+## Admin, tracking and consent (2026-12-22)
+
+- **One dashboard:** `LotAdminPanel` (src/PartsFeedback.jsx) shows use,
+  "needs you", data health and top stores/parts/cars. It's the
+  "partsLOT & Garage" tab of `/admin/:secret` and the whole of
+  `/admin/parts/:secret`. It uses the partsLOT admin secret, so store the
+  same secret in `private.partslot_admin` as the main admin uses.
+- **SQL to run after the partsLOT files:** `sql/lot_admin_activity.sql`
+  (activity and top-values functions over the `events` table).
+- **Events** (`src/lot/track.js`): page_view (once per path per visit),
+  parts_search (result count only), parts_store_click, garage_car_added,
+  garage_log_added, garage_part_saved. No free text, notes, mileage or VINs.
+- **Data health:** the build writes `dist/data-health.json` (counts and dates).
+- **Consent:** no gate for browsing. An `AgreeNote` sits next to every send
+  button (valueLOT, owner reports), and owner reports store `terms_version`
+  (`src/lot/legal.js`; bump it when the Terms change in substance).
