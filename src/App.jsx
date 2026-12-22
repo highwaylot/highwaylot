@@ -12,6 +12,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter }
 import { Badge as UiBadge } from "@/components/ui/badge";
 import { cn } from "cn";
 import { PartsHub, PartsSymptom, PartsComponent, PartsVehicle } from "./PartsLot.jsx";
+import { PartsAdmin } from "./PartsFeedback.jsx";
 
 // Category URL slugs — explicit map for body types (not naive lowercasing,
 // since "Van/Minivan" has a slash that isn't a valid URL path segment on its
@@ -5286,6 +5287,7 @@ export default function App() {
         <Route path="/how-we-calculate" element={<HowWeCalculate />} />
         <Route path="/terms" element={<Terms />} />
         <Route path="/privacy" element={<PrivacyPolicy />} />
+        <Route path="/admin/parts/:secret" element={<PartsAdmin />} />
         <Route path="/admin/:secret" element={<AdminPage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>

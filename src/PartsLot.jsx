@@ -19,6 +19,7 @@ import {
   SEOHead, JsonLd, GuideHero, NotFound, GUIDE_CATALOG, slugify, getPrerenderData, formatDataDate,
   SITE_URL, ORG_ID, DEFAULT_SHARE_IMAGE, SITE_PUBLISHED,
 } from "./App.jsx";
+import { FeedbackPanel, FeedbackSummary, PartsSearch } from "./PartsFeedback.jsx";
 
 // ---------- data helpers ----------
 const SOURCE = Object.fromEntries(sources.map((s) => [s.id, s]));
@@ -118,7 +119,7 @@ const breadcrumbLd = (items) => ({
 
 // Make → model → year. Trim and engine are asked for only once the catalog
 // has them for that car (none researched yet), so the picker stays short.
-function CarPicker({ car, onChange, compact }) {
+export function CarPicker({ car, onChange, compact }) {
   const makes = useMemo(() => [...new Set(GUIDE_CATALOG.map((g) => g.make))].sort(), []);
   const [make, setMake] = useState(car?.make || "");
   const [model, setModel] = useState(car?.model || "");
@@ -219,7 +220,7 @@ function WhereToBuy({ car, setCar, component }) {
               </li>
             ))}
           </ul>
-          <p className="mt-2 text-xs text-muted-foreground">Prices and stock live on each store's site; we don't copy them. Links are not paid placements.</p>
+          <p className="mt-2 text-xs text-muted-foreground">Prices and stock live on each store's site; we don't copy them. Links are not paid placements.{component && <> Bought one? <a href="#k-report" className="underline underline-offset-2">Tell us how it went</a>.</>}</p>
         </>
       )}
     </div>
@@ -289,6 +290,7 @@ export function PartsHub() {
 
       <div className="mx-auto max-w-4xl px-5 py-10">
         <SectionRule n={1} title="What are you noticing?" />
+        <div className="mb-4"><PartsSearch car={car} /></div>
         <ul className="grid gap-2.5 sm:grid-cols-2">
           {SYMPTOMS.map((s) => (
             <li key={s.id}>
@@ -466,6 +468,12 @@ export function PartsComponent() {
         <section>
           <SectionRule n={++n} title={`Where to buy a ${c.name.toLowerCase()}`} />
           <WhereToBuy car={car} setCar={setCar} component={c} />
+        </section>
+
+        <section aria-labelledby="k-report">
+          <SectionRule n={++n} title="Tell us what happened" id="k-report" />
+          <FeedbackSummary componentId={c.id} car={carEntry(car) ? car : null} />
+          <FeedbackPanel component={c} car={car} setCar={setCar} CarPicker={CarPicker} />
         </section>
 
         <section className="mt-10 border-t pt-5">
