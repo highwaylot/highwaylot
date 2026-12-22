@@ -86,5 +86,5 @@ Saved as delivered in `docs/design-handoff-2026-12/`. We took direction A
 - Small text: 12px (`text-xs`) is the floor; no `text-[10px]`.
 - Main actions on home are at least 44px tall (`min-h-11`).
 
-Copy changes from the voice ledger wait for the owner: see
+Copy changes from the voice ledger were approved and applied: see
 `docs/design-handoff-2026-12/COPY_PROPOSALS.md`.

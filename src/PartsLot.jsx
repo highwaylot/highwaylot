@@ -172,18 +172,18 @@ function LinkPill({ check }) {
   const st = linkState(check);
   const date = check ? formatDataDate(check.checkedAt.slice(0, 10)) : "";
   if (st === "checked") return <StatusPill tone="good">Link checked {date}</StatusPill>;
-  if (st === "blocked") return <StatusPill tone="outline">Store blocks checks</StatusPill>;
-  if (st === "failed") return <StatusPill tone="bad">Check failed {date}</StatusPill>;
+  if (st === "blocked") return <StatusPill tone="outline">Link not checked (store blocks checks)</StatusPill>;
+  if (st === "failed") return <StatusPill tone="bad">Link unavailable {date}</StatusPill>;
   return <StatusPill tone="outline">Not checked yet</StatusPill>;
 }
 
 const FIT_STATES = [
-  ["confirmed", "Confirmed fit", "A listed source says this exact part number fits this car.", "good"],
+  ["confirmed", "Fit verified", "A listed source says this exact part number fits this car.", "good"],
   ["conditional", "Fits with a condition", "Only for certain production dates, options, sides or VIN ranges. The condition is shown.", "warn"],
   ["interchange", "Interchangeable", "Not listed for this car, but documented as the same part as one that is.", "neutral"],
   ["superseded", "Superseded", "The original number was replaced by a newer one.", "neutral"],
   ["requires_mod", "Needs modification", "Fits only with changes, which are described.", "warn"],
-  ["unverified", "Not verified", "Reported or likely, but no source confirms it yet.", "outline"],
+  ["unverified", "Fit not verified", "Reported or likely, but no source confirms it yet.", "outline"],
 ];
 function FitNotice() {
   return (
@@ -215,11 +215,12 @@ function RetailerDirectory({ car, setCar, component }) {
     <div className="space-y-3">
       <ActiveCarBar car={car} setCar={setCar} />
       <FitNotice />
+      <p className="text-sm text-foreground">Stores are listed the same way whether or not they pay us.</p>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <FilterChips label="Filter by store type" value={channel} onChange={setChannel}
           options={[["all", "All", links.length], ...kinds.map((k) => [k, KIND_LABEL[k], links.filter((l) => l.s.kind === k).length])]} />
         <FilterChips label="Filter by link check" value={health} onChange={setHealth}
-          options={[["all", "Any link"], ["checked", "Link checked"], ["blocked", "Unverified"]]} />
+          options={[["all", "Any link"], ["checked", "Link checked"], ["blocked", "Link not checked"]]} />
       </div>
       <div className="overflow-hidden rounded-lg border bg-card">
         <div className="hidden grid-cols-[1.4fr_1fr_1fr_auto] gap-3 border-b bg-muted/50 px-4 py-2 font-mono text-[11px] uppercase tracking-wider text-foreground md:grid">
@@ -496,7 +497,13 @@ export function PartsSymptom() {
             );
           })}
         </ol>
-        <p className="mt-3 text-xs text-muted-foreground">These parts can sound alike. If you can't tell which it is, a mechanic can check them all in one inspection.</p>
+        <p className="mt-3 text-sm text-foreground">A noise can have more than one cause. A likely cause here doesn't confirm the part has failed.</p>
+        <p className="mt-1 text-xs text-muted-foreground">These parts can sound alike. If you can't tell which it is, a mechanic can check them all in one inspection.</p>
+        {causes.some((c) => ["brakes", "steering"].includes(systemOf(COMPONENT[c.component]).id)) && (
+          <p role="note" className="mt-3 rounded-lg border border-bad-border bg-bad px-4 py-3 text-sm text-bad-foreground">
+            If braking, steering or control is affected, stop driving when it is safe to do so and get qualified help.
+          </p>
+        )}
 
         <SectionRule n={2} title="Your car" lede="Open a cause above to see how to check it and where to buy it for your car." />
         <ActiveCarBar car={car} setCar={setCar} />

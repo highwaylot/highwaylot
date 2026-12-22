@@ -1,10 +1,10 @@
-# Copy changes proposed from the voice ledger (not applied)
+# Copy changes from the voice ledger (all 7 approved and applied 2026-12-22)
 
 The handoff says new wording goes to the owner before it ships. These are
-the places where live copy differs from the ledger's dictionary. Nothing
-below is on the site yet. Reply with the numbers you approve.
+the places where live copy differed from the ledger's dictionary. The owner
+approved all seven; they are live on next.
 
-| # | Where | Live now | Ledger wording | Why |
+| # | Where | Was | Now | Why |
 |---|---|---|---|---|
 | 1 | Home meta description | "…valueLOT estimates what your car is worth, and wikiLOT shows used car prices…" | Add partsLOT: "…and partsLOT finds the part through the problem." | partsLOT goes live with the next push to main; the description should name it |
 | 2 | Store link pill, check failed | "Check failed [date]" | "Link unavailable [date]" | Dictionary term for an observed failure |

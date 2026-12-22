@@ -137,7 +137,7 @@ example, the 2021–25 F-150). It's probably a model-name mismatch in
   `docs/design-brief/README.md`, the brief for an outside designer. The owner
   thinks the site is bland. The zip package of the brief was sent to them.
 - **Dec 2026 handoff:** `docs/design-handoff-2026-12/` (direction A applied;
-  copy proposals waiting on the owner in `COPY_PROPOSALS.md`; voice ledger in
+  copy proposals in `COPY_PROPOSALS.md`, all applied; voice ledger in
   `HIGHWAYLOT_VOICE_LEDGER.md`).
 - **Image rule:** no AI or stock image presented as a specific car or part.
   The one partsLOT illustration is captioned "not a specific part."

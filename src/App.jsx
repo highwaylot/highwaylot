@@ -4373,7 +4373,7 @@ function LandingHome() {
       }} />
       <SEOHead
         title="Free Car Value Estimate & Used Car Price Guide | HIGHWAYLOT"
-        description="Free, honest car knowledge: valueLOT estimates what your car is worth, and wikiLOT shows used car prices, problems and mileage by make and model."
+        description="Free, honest car knowledge: valueLOT estimates your car's worth, wikiLOT shows used car prices and problems, and partsLOT finds the part through the problem."
         path="/"
       />
       {/* Reference-desk layout (design handoff, direction A): left-aligned,
