@@ -1,0 +1,203 @@
+{
+  "contract_version": "0.1",
+  "status": "proposed-not-implemented",
+  "note": "Illustrative field type registry for receiving AI; not executable JSON Schema. Adapt to existing schema and implement validation, foreign keys, tenant isolation and migrations. No actual fitment or personal records.",
+  "enums": {
+    "publication": [
+      "draft",
+      "in_review",
+      "approved",
+      "retired",
+      "rejected"
+    ],
+    "fitment": [
+      "draft",
+      "in_review",
+      "verified",
+      "conditional",
+      "unverified",
+      "conflicting",
+      "rejected",
+      "retired"
+    ],
+    "availability": [
+      "in_stock",
+      "limited",
+      "backorder",
+      "unknown",
+      "expired"
+    ],
+    "visibility": [
+      "private",
+      "authorized_grant",
+      "tenant",
+      "approved_aggregate",
+      "public_catalog"
+    ],
+    "evidence": [
+      "authoritative",
+      "licensed",
+      "documented_shop",
+      "reported_owner",
+      "seller_claim",
+      "inferred_unverified"
+    ]
+  },
+  "entities": {
+    "model_family": {
+      "id": "uuid",
+      "make": "string",
+      "canonical_name": "string",
+      "aliases": "string[]",
+      "external_aliases": "external_alias[]",
+      "publish_status": "enum",
+      "sources": "source_ref[]"
+    },
+    "configuration": {
+      "id": "uuid",
+      "family_id": "uuid",
+      "market": "string",
+      "model_year": "integer|null",
+      "generation": "string|null",
+      "body": "string|null",
+      "trim": "string|null",
+      "engine_code": "string|null",
+      "powertrain": "enum|null",
+      "transmission_code": "string|null",
+      "drive": "string|null",
+      "production_date_range": "object|null",
+      "option_codes": "string[]",
+      "verification_status": "enum",
+      "sources": "source_ref[]"
+    },
+    "vehicle_instance": {
+      "id": "uuid",
+      "private_token": "opaque",
+      "configuration_id": "uuid|null",
+      "identity_claims": "restricted refs",
+      "configuration_status": "enum",
+      "current_owner_grants": "private refs"
+    },
+    "component_type": {
+      "id": "uuid",
+      "system_code": "string",
+      "canonical_name": "string",
+      "aliases": "string[]",
+      "registered_attribute_schema_id": "uuid",
+      "review_status": "enum"
+    },
+    "catalog_part": {
+      "id": "uuid",
+      "component_type_id": "uuid",
+      "manufacturer_id": "uuid",
+      "mpn": "string",
+      "gtin": "string|null",
+      "attributes": "typed attribute map",
+      "sources": "source_ref[]",
+      "review_status": "enum"
+    },
+    "fitment_assertion": {
+      "id": "uuid",
+      "part_id": "uuid",
+      "configuration_id": "uuid",
+      "required": "qualifier expression",
+      "excluded": "qualifier expression",
+      "source_refs": "source_ref[]",
+      "position": "string|null",
+      "status": "enum",
+      "reviewed_at": "datetime|null",
+      "reviewer_id": "uuid|null",
+      "valid_until": "datetime|null"
+    },
+    "offer": {
+      "id": "uuid",
+      "supplier_id": "uuid",
+      "part_id": "uuid",
+      "seller_sku": "string",
+      "condition": "enum",
+      "available_quantity": "integer|null",
+      "availability": "enum",
+      "currency": "ISO currency",
+      "unit_price_minor": "integer|null",
+      "shipping_minor": "integer|null",
+      "core_deposit_minor": "integer|null",
+      "checked_at": "datetime",
+      "valid_until": "datetime|null",
+      "offer_url": "url",
+      "source_ref": "uuid",
+      "permission_ref": "uuid"
+    },
+    "event": {
+      "id": "uuid",
+      "schema_version": "semver",
+      "entity_id": "uuid",
+      "kind": "registry enum",
+      "tenant_id": "uuid",
+      "actor_role": "enum",
+      "occurred_at": "datetime|null",
+      "recorded_at": "datetime",
+      "evidence_ref": "uuid[]",
+      "idempotency_key": "string",
+      "correlation_id": "uuid|null",
+      "visibility": "enum",
+      "purpose": "string",
+      "revision_of": "uuid|null",
+      "payload": "kind-specific object",
+      "review_status": "enum"
+    },
+    "source_record": {
+      "id": "uuid",
+      "authority": "string",
+      "source_url": "url",
+      "external_id": "string|null",
+      "external_version": "string|null",
+      "retrieved_at": "datetime",
+      "rights_status": "enum",
+      "permitted_uses": "enum[]",
+      "content_hash": "string|null",
+      "review_status": "enum"
+    },
+    "share_grant": {
+      "id": "uuid",
+      "entity_id": "uuid",
+      "grantor_id": "uuid",
+      "grantee_id": "uuid",
+      "scope": "enum[]",
+      "issued_at": "datetime",
+      "expires_at": "datetime|null",
+      "revoked_at": "datetime|null"
+    }
+  },
+  "unique_key_candidates": {
+    "catalog_part": [
+      "manufacturer_id",
+      "mpn",
+      "revision"
+    ],
+    "external_alias": [
+      "namespace",
+      "entity_kind",
+      "external_id",
+      "scope"
+    ],
+    "offer": [
+      "supplier_id",
+      "seller_sku"
+    ],
+    "event": [
+      "tenant_id",
+      "source_namespace",
+      "idempotency_key"
+    ]
+  },
+  "publish_gates": [
+    "Candidate seeds never auto-publish.",
+    "Vehicle configuration requires authoritative mapping and review.",
+    "Exact catalog part requires authoritative identifiers and source rights.",
+    "Fitment verified requires required qualifiers known and true, no conflict, credible reviewed evidence.",
+    "Offer requires actual source permission, freshness and price accuracy.",
+    "Photo requires reviewed subject scope and rights, attribution and approved storage.",
+    "Only authorized private instance records; no public VIN or personal data."
+  ],
+  "example_note": "No invented production IDs, VINs, offers, prices or fitment. Seed IDs in catalog_bundle.json are staging cross-references, not VAIL IDs."
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A vehicle-first parts reference."><meta name="theme-color" content="#e8e9e2"><title>partsLOT — Vehicle intelligence</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="topbar"><div class="nav shell">
+<a class="brand" href="#home" aria-label="partsLOT home"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i></span><span>parts<b>LOT</b><span class="brand-dot">.</span></span></a>
+<nav aria-label="Main navigation"><a href="#home" id="nav-home">Find a part</a><a href="#vehicle" id="nav-vehicle">Vehicle reference</a><a href="#sources" id="nav-sources">Sourcing</a></nav>
+<button class="garage-btn" id="garageOpen"><span class="garage-icon" aria-hidden="true">▥</span> My garage <span class="garage-count" id="garageCount">1</span></button>
+</div></header>
+<main id="home-view" class="shell page">
+<section class="hero">
+<div class="hero-copy"><div class="eyebrow"><span class="tiny-line"></span> THE VEHICLE REFERENCE</div><h1>Find the part.<br><em>Understand<br class="desktop-break"> the problem.</em></h1><p>From what you hear and feel to the parts that may be involved. Explore the evidence, then find your source.</p></div>
+<div class="hero-image" role="img" aria-label="Macro photograph of brushed machined metal automotive components"></div>
+
+</section>
+<section class="vehicle-select" aria-labelledby="select-heading"><div class="select-title"><span class="kicker">YOUR VEHICLE</span><h2 id="select-heading">Start with what you drive.</h2><p>Saved on this device. Fitment is checked separately.</p></div>
+<form id="vehicleForm" class="vehicle-form"><label>Make<select id="make"><option>Ford</option></select></label><label>Model<select id="model"><option>F-150</option></select></label><label>Model year<select id="year"></select></label><button class="primary" type="submit">Explore vehicle </button></form>
+</section>
+<section class="entry section"><div class="section-head"><div><h2>Find what matters.</h2></div><p>Start with a known part, or follow a symptom.</p></div><div class="entry-grid"><button class="entry-card" data-route="systems"><span class="entry-symbol"><span class="assembly"><i></i><i></i><i></i></span></span><span><strong>Explore by system</strong><small>Brakes, suspension, steering and drivetrain.</small></span><span class="entry-action">Explore</span></button><button class="entry-card" data-route="symptoms"><span class="entry-symbol waveform" aria-hidden="true">∿</span><span><strong>Follow a symptom</strong><small>Connect a noise, sensation or change to related parts.</small></span><span class="entry-action">Explore</span></button></div></section>
+</main>
+<main id="vehicle-view" class="shell page" hidden>
+<div class="breadcrumb"><a href="#home">Vehicle library</a><span>/</span><span id="crumb">Ford F-150</span></div>
+<section class="vehicle-hero"><div><div class="eyebrow"><span class="tiny-line"></span> VEHICLE REFERENCE</div><h1>Ford F-150<span class="brand-dot">.</span></h1><p>Explore owner reports, related components and places to source parts.</p></div><div class="vehicle-identity"><span class="kicker">ACTIVE VEHICLE</span><strong id="activeVehicle">2026 Ford F-150</strong><span class="fit-state"><span></span> Fitment not verified</span><button id="changeVehicle" class="text-btn">Change vehicle</button></div></section>
+<div class="subnav" aria-label="Vehicle sections"><button data-tab="overview" class="active">Overview</button><button data-tab="systems">Parts by system</button><button data-tab="symptoms">Symptoms</button><button data-tab="sources">Retailer directory</button></div>
+<div class="workspace-grid">
+<section id="overview-panel" class="reports panel">
+<div class="panel-top"><div class="kicker">OWNER REPORTS</div><span class="historical">Historical data</span></div>
+<h2>Axles &amp;<br>drivetrain</h2><p>Top-three complaint area across five model years in the supplied reference.</p>
+<div class="reports-meta"><span>MODEL YEAR</span><span>REPORTED COMPLAINTS</span></div>
+<div class="chart" id="chart"></div>
+<p class="chart-note">2016–2020 example counts. Reports are not failure rates or a diagnosis of your vehicle.</p>
+<a class="source-link" href="https://www.nhtsa.gov/" target="_blank" rel="noopener">Visit NHTSA</a>
+</section>
+<section id="systems-panel" class="systems panel"><div class="panel-top"><div class="kicker">COMPONENT INDEX</div><span class="muted">7 parts</span></div><div class="systems-heading"><h2>Parts by system</h2><label class="search"><span>⌕</span><input id="partSearch" placeholder="Search parts" aria-label="Search parts"></label></div><div class="system-grid" id="systemGrid"></div><div class="index-note">Explore components before confirming vehicle-specific fitment.</div></section>
+<section id="symptoms-panel" class="panel symptoms"><div class="panel-top"><div class="kicker">SYMPTOM EXPLORER</div></div><h2>What are you noticing?</h2><p>Select a symptom to see illustrative component relationships. These are not verified diagnoses. Seek a professional inspection for braking or steering concerns.</p><div class="symptom-grid" id="symptomGrid"></div><div class="symptom-result" id="symptomResult" hidden></div></section>
+<section id="sources-panel" class="panel sources"><div class="panel-top"><div class="kicker">SOURCING</div></div><div class="section-head sources-heading"><div><h2>Find a source.</h2><p id="sourceContext">Retailers for your active vehicle.</p></div></div><div class="fit-banner"><span class="fit-icon">!</span><div><strong>Fitment not verified</strong><p>Confirm compatibility with the retailer using your engine, trim or VIN. Prices and inventory are not live in this prototype.</p></div></div><div class="filter-row" id="retailerFilters"></div><div class="retailer-head"><span>RETAILER</span><span>CHANNEL</span><span>LINK TYPE</span><span></span></div><div id="retailerGrid"></div><p class="chart-note">Directory links open retailer websites; no live link checks or part-level matches are claimed.</p></section>
+</div>
+</main>
+<footer class="shell footer"><a class="brand footer-brand" href="#home"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i></span>parts<b>LOT</b><span class="brand-dot">.</span></a><span>Independent vehicle reference</span><span>Design prototype · Sample data from supplied screenshots</span></footer>
+<dialog id="garageDialog"><div class="dialog-header"><div><div class="kicker">MY GARAGE</div><h2>Your vehicle.</h2></div><button class="close" data-close="garageDialog" aria-label="Close">×</button></div><div class="garage-car"><div><span class="kicker">SAVED LOCALLY</span><strong id="savedVehicle">2026 Ford F-150</strong></div><span class="fit-state"><span></span> Fitment not verified</span></div><div class="dialog-actions"><button class="secondary" id="garageChange">Change vehicle</button><button class="primary" id="garageExplore">Open reference</button></div></dialog>
+<dialog id="partDialog"><div class="dialog-header"><div><div class="kicker" id="partSystem"></div><h2 id="partTitle"></h2></div><button class="close" data-close="partDialog" aria-label="Close">×</button></div><p id="partDescription"></p><div class="fit-banner"><span class="fit-icon">!</span><div><strong>Fitment not verified</strong><p id="partFit"></p></div></div><div class="dialog-actions"><button class="secondary" data-close="partDialog">Back to index</button><button class="primary" id="findPartSources">Explore sources</button></div></dialog>
+<script src="app.js"></script>
+</body></html>

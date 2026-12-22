@@ -1,0 +1,58 @@
+Toyota|P0|Camry,Corolla,RAV4,Tacoma,Tundra,Highlander,4Runner,Prius
+Toyota|P1|Avalon,Venza,Sienna,Sequoia,Land Cruiser,GR86,GR Supra,Corolla Cross,Crown,C-HR,Matrix,Yaris,bZ4X
+Honda|P0|Civic,Accord,CR-V,Pilot,Odyssey
+Honda|P1|HR-V,Passport,Ridgeline,Fit,Insight,Element,Prelude,Prologue
+Ford|P0|F-150,Escape,Explorer,Mustang,Edge,Ranger
+Ford|P1|F-250 Super Duty,F-350 Super Duty,Bronco,Bronco Sport,Expedition,Fusion,Focus,Taurus,Transit,Transit Connect,Maverick,Flex,Fiesta,Mustang Mach-E,F-150 Lightning
+Chevrolet|P0|Silverado 1500,Equinox,Tahoe,Malibu,Traverse,Colorado
+Chevrolet|P1|Silverado 2500 HD,Silverado 3500 HD,Suburban,Express,Impala,Cruze,Sonic,Trax,Trailblazer,Blazer,Camaro,Corvette,Bolt EV,Bolt EUV,Silverado EV,Equinox EV
+GMC|P0|Sierra 1500,Yukon,Acadia,Terrain,Canyon
+GMC|P1|Sierra 2500 HD,Sierra 3500 HD,Yukon XL,Savana,Hummer EV Pickup,Hummer EV SUV
+Ram|P0|1500,2500,3500
+Ram|P1|ProMaster,ProMaster City
+Dodge|P1|Charger,Challenger,Durango,Journey,Grand Caravan,Dart,Avenger,Caliber,Magnum,Hornet
+Jeep|P0|Wrangler,Grand Cherokee,Cherokee,Compass,Gladiator
+Jeep|P1|Renegade,Patriot,Liberty,Wagoneer,Grand Wagoneer
+Chrysler|P1|300,Pacifica,Town & Country,Voyager,200
+Nissan|P0|Altima,Sentra,Rogue,Frontier,Pathfinder
+Nissan|P1|Maxima,Murano,Versa,Kicks,Armada,Titan,Titan XD,370Z,350Z,Z,Leaf,Ariya,Juke,Rogue Sport,Xterra
+Hyundai|P0|Elantra,Sonata,Tucson,Santa Fe
+Hyundai|P1|Accent,Veloster,Kona,Venue,Palisade,Santa Cruz,Ioniq,Ioniq 5,Ioniq 6,Azera,Genesis Coupe
+Kia|P0|Forte,Optima,K5,Sportage,Sorento,Soul
+Kia|P1|Rio,Seltos,Telluride,Carnival,Sedona,Stinger,Niro,EV6,EV9,K4
+Subaru|P0|Outback,Forester,Crosstrek,Impreza,Legacy
+Subaru|P1|WRX,BRZ,Ascent,Tribeca,Solterra
+Mazda|P0|Mazda3,Mazda6,CX-5
+Mazda|P1|MX-5 Miata,CX-3,CX-30,CX-50,CX-70,CX-90,CX-9,Mazda2,RX-8
+Volkswagen|P1|Golf,GTI,Golf R,Jetta,Passat,Tiguan,Atlas,Atlas Cross Sport,Taos,Beetle,CC,Arteon,ID.4
+BMW|P1|2 Series,3 Series,4 Series,5 Series,6 Series,7 Series,8 Series,X1,X2,X3,X4,X5,X6,X7,Z4,i3,i4,i5,i7,iX,M2,M3,M4,M5,M8
+Mercedes-Benz|P1|A-Class,C-Class,E-Class,S-Class,CLA,CLS,GLA,GLB,GLC,GLE,GLS,G-Class,SL,SLC,AMG GT,Sprinter,Metris,EQB,EQE,EQS
+Audi|P1|A3,A4,A5,A6,A7,A8,Q3,Q5,Q7,Q8,TT,R8,S3,S4,S5,S6,RS 3,RS 5,RS 6,e-tron,Q4 e-tron,e-tron GT
+Lexus|P1|IS,ES,GS,LS,UX,NX,RX,GX,LX,RC,LC,CT,TX,RZ
+Acura|P1|ILX,TL,TLX,TSX,Integra,RSX,RL,RLX,RDX,MDX,ZDX,NSX
+Infiniti|P1|G35,G37,Q50,Q60,Q70,QX30,QX50,QX55,QX60,QX70,QX80,FX35,FX45
+Cadillac|P1|CTS,ATS,CT4,CT5,CT6,XT4,XT5,XT6,Escalade,Escalade ESV,SRX,LYRIQ
+Buick|P1|Encore,Encore GX,Envision,Enclave,Envista,Regal,LaCrosse,Verano
+Lincoln|P1|MKZ,MKS,MKC,MKX,MKT,Continental,Corsair,Nautilus,Aviator,Navigator,Town Car
+Volvo|P2|S40,S60,S80,S90,V50,V60,V70,V90,XC40,XC60,XC70,XC90,EX30,EX90,C40
+Porsche|P2|911,Boxster,Cayman,718 Boxster,718 Cayman,Macan,Cayenne,Panamera,Taycan
+Land Rover|P2|Defender,Discovery,Discovery Sport,LR2,LR3,LR4,Range Rover,Range Rover Sport,Range Rover Evoque,Range Rover Velar
+Jaguar|P2|XE,XF,XJ,F-Type,F-Pace,E-Pace,I-Pace
+Mitsubishi|P1|Outlander,Outlander Sport,Eclipse Cross,Mirage,Lancer,Eclipse,Galant
+Mini|P2|Cooper Hardtop,Cooper Convertible,Clubman,Countryman,Paceman
+Tesla|P2|Model 3,Model Y,Model S,Model X,Cybertruck
+Genesis|P2|G70,G80,G90,GV60,GV70,GV80
+Rivian|P2|R1T,R1S
+Polestar|P2|Polestar 2,Polestar 3,Polestar 4
+Lucid|P2|Air,Gravity
+Fiat|P2|500,500L,500X,124 Spider,500e
+Alfa Romeo|P2|Giulia,Stelvio,Tonale,4C
+Suzuki|P2|SX4,Kizashi,Grand Vitara,XL7,Forenza,Aerio
+Pontiac|P2|G6,G8,Vibe,Grand Prix,Grand Am,Firebird,Solstice,Torrent
+Saturn|P2|Ion,VUE,Aura,Outlook,Sky
+Scion|P2|tC,xA,xB,xD,FR-S,iA,iM
+Mercury|P2|Grand Marquis,Milan,Mariner,Mountaineer,Sable
+Oldsmobile|P2|Alero,Intrigue,Bravada,Aurora
+Saab|P2|9-3,9-5,9-2X,9-7X
+Hummer|P2|H2,H3
+Isuzu|P2|Rodeo,Ascender,Amigo,VehiCROSS

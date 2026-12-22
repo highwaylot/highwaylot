@@ -1,0 +1,332 @@
+[
+  {
+    "system_code": "ENG",
+    "system_name": "Engine mechanical",
+    "priority_hint": "expand after validation",
+    "attribute_candidates": [
+      "engine_code",
+      "production_date",
+      "material",
+      "measurements",
+      "mounting",
+      "part_number"
+    ]
+  },
+  {
+    "system_code": "TIM",
+    "system_name": "Timing and valvetrain",
+    "priority_hint": "expand after validation",
+    "attribute_candidates": [
+      "engine_code",
+      "timing_system",
+      "tooth_count",
+      "length",
+      "material",
+      "kit_contents"
+    ]
+  },
+  {
+    "system_code": "LUB",
+    "system_name": "Lubrication and service",
+    "priority_hint": "pilot candidate",
+    "attribute_candidates": [
+      "fluid_spec",
+      "capacity",
+      "thread",
+      "seal",
+      "dimensions",
+      "viscosity_or_rating_if_applicable"
+    ]
+  },
+  {
+    "system_code": "CLG",
+    "system_name": "Cooling",
+    "priority_hint": "pilot candidate",
+    "attribute_candidates": [
+      "engine_code",
+      "dimensions",
+      "connection_diameter",
+      "pressure_rating",
+      "mount",
+      "voltage_if_electric"
+    ]
+  },
+  {
+    "system_code": "INT",
+    "system_name": "Air intake and induction",
+    "priority_hint": "pilot candidate",
+    "attribute_candidates": [
+      "engine_code",
+      "diameters",
+      "connector",
+      "boost_config",
+      "mounting",
+      "material"
+    ]
+  },
+  {
+    "system_code": "FUE",
+    "system_name": "Fuel system",
+    "priority_hint": "pilot candidate",
+    "attribute_candidates": [
+      "engine_code",
+      "fuel_type",
+      "pressure_rating",
+      "connector",
+      "mounting",
+      "flow_or_capacity_if_applicable"
+    ]
+  },
+  {
+    "system_code": "IGN",
+    "system_name": "Ignition and starting",
+    "priority_hint": "pilot candidate",
+    "attribute_candidates": [
+      "engine_code",
+      "thread",
+      "reach",
+      "heat_range",
+      "voltage",
+      "connector",
+      "resistance_if_applicable"
+    ]
+  },
+  {
+    "system_code": "ELE",
+    "system_name": "Electrical and charging",
+    "priority_hint": "pilot candidate",
+    "attribute_candidates": [
+      "voltage",
+      "amperage",
+      "connector_pin_count",
+      "connector_keying",
+      "mounting",
+      "programming_requirement"
+    ]
+  },
+  {
+    "system_code": "EXH",
+    "system_name": "Exhaust and emissions",
+    "priority_hint": "expand after validation",
+    "attribute_candidates": [
+      "engine_code",
+      "emissions_market",
+      "position",
+      "diameter",
+      "flange",
+      "approval_status",
+      "connector"
+    ]
+  },
+  {
+    "system_code": "TRA",
+    "system_name": "Transmission and clutch",
+    "priority_hint": "expand after validation",
+    "attribute_candidates": [
+      "transmission_code",
+      "gear_count",
+      "drive_type",
+      "dimensions",
+      "spline_count",
+      "programming_requirement"
+    ]
+  },
+  {
+    "system_code": "DRV",
+    "system_name": "Driveline and axles",
+    "priority_hint": "expand after validation",
+    "attribute_candidates": [
+      "drive_type",
+      "axle_code",
+      "position",
+      "spline_count",
+      "length",
+      "flange",
+      "gear_ratio_if_applicable"
+    ]
+  },
+  {
+    "system_code": "BRK",
+    "system_name": "Brakes",
+    "priority_hint": "pilot candidate",
+    "attribute_candidates": [
+      "axle",
+      "side",
+      "brake_package",
+      "diameter_mm",
+      "thickness_mm",
+      "bolt_pattern",
+      "connector",
+      "position"
+    ]
+  },
+  {
+    "system_code": "STR",
+    "system_name": "Steering",
+    "priority_hint": "expand after validation",
+    "attribute_candidates": [
+      "drive_type",
+      "steering_type",
+      "side",
+      "length",
+      "thread",
+      "mounting",
+      "calibration_requirement"
+    ]
+  },
+  {
+    "system_code": "SUS",
+    "system_name": "Suspension",
+    "priority_hint": "pilot candidate",
+    "attribute_candidates": [
+      "axle",
+      "side",
+      "body",
+      "load_rating",
+      "dimensions",
+      "suspension_type",
+      "mounting"
+    ]
+  },
+  {
+    "system_code": "WHL",
+    "system_name": "Wheels and hubs",
+    "priority_hint": "pilot candidate",
+    "attribute_candidates": [
+      "diameter",
+      "width",
+      "bolt_pattern",
+      "center_bore",
+      "offset",
+      "load_rating",
+      "clearance",
+      "tire_spec_if_applicable"
+    ]
+  },
+  {
+    "system_code": "HVA",
+    "system_name": "Climate control",
+    "priority_hint": "pilot candidate",
+    "attribute_candidates": [
+      "powertrain",
+      "refrigerant_spec",
+      "voltage",
+      "connector",
+      "dimensions",
+      "mounting"
+    ]
+  },
+  {
+    "system_code": "BDY",
+    "system_name": "Body and exterior",
+    "priority_hint": "expand after validation",
+    "attribute_candidates": [
+      "body_style",
+      "facelift",
+      "side",
+      "position",
+      "material",
+      "mounting",
+      "finish",
+      "market"
+    ]
+  },
+  {
+    "system_code": "LGT",
+    "system_name": "Lighting",
+    "priority_hint": "expand after validation",
+    "attribute_candidates": [
+      "body_style",
+      "facelift",
+      "side",
+      "market",
+      "technology",
+      "connector",
+      "adaptive_type",
+      "module_inclusion"
+    ]
+  },
+  {
+    "system_code": "GLS",
+    "system_name": "Glass and mirrors",
+    "priority_hint": "expand after validation",
+    "attribute_candidates": [
+      "body_style",
+      "side",
+      "position",
+      "dimensions",
+      "tint",
+      "heating",
+      "camera_sensor_provisions",
+      "connector"
+    ]
+  },
+  {
+    "system_code": "CAB",
+    "system_name": "Interior and comfort",
+    "priority_hint": "expand after validation",
+    "attribute_candidates": [
+      "body_style",
+      "trim",
+      "material",
+      "color",
+      "side",
+      "position",
+      "connector",
+      "airbag_compatibility"
+    ]
+  },
+  {
+    "system_code": "SAF",
+    "system_name": "Safety and assistance",
+    "priority_hint": "expand after validation",
+    "attribute_candidates": [
+      "market",
+      "position",
+      "option_code",
+      "connector",
+      "calibration_requirement",
+      "approval_status"
+    ]
+  },
+  {
+    "system_code": "HYB",
+    "system_name": "Hybrid and electric",
+    "priority_hint": "expand after validation",
+    "attribute_candidates": [
+      "powertrain_code",
+      "voltage",
+      "capacity",
+      "connector",
+      "thermal_spec",
+      "service_restriction"
+    ]
+  },
+  {
+    "system_code": "TRK",
+    "system_name": "Truck and towing",
+    "priority_hint": "expand after validation",
+    "attribute_candidates": [
+      "cab",
+      "bed_length",
+      "wheelbase",
+      "position",
+      "load_rating",
+      "mounting",
+      "vehicle_package"
+    ]
+  },
+  {
+    "system_code": "KIT",
+    "system_name": "Kits and hardware",
+    "priority_hint": "expand after validation",
+    "attribute_candidates": [
+      "component_scope",
+      "quantity",
+      "material",
+      "thread",
+      "dimensions",
+      "kit_contents"
+    ]
+  }
+]

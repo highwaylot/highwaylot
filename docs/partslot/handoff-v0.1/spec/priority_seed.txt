@@ -1,0 +1,50 @@
+1|P0|Customer/job problem validation|Interview owners, specialists and 5–10 independent shops; pick a repeat problem with evidence.|Stop building a broad catalog without demand signal.|Discovery interviews; actual search tasks and willingness to switch
+2|P0|Catalog rights and authorized supply|Secure pilot data rights, offer feeds and contact 3–5 viable suppliers.|No reliable data or legal display means no business.|Written permission/terms; meaningful pilot SKU coverage
+3|P0|Canonical data and interoperability|Implement normalized entities, ACES/PIES maps, provenance, staging and stable IDs.|Avoid expensive rearchitecture and false fitment.|Validated import; conflict and dedupe tests
+4|P0|Exact fitment and safety gates|Evidence-backed qualifiers, rejected/conflicting states, manual review, risky-category restrictions.|Trust and wrong-part costs determine viability.|Zero fabricated matches; measure wrong-fit returns
+5|P0|Deep initial vehicle cohort|Select 3–5 candidate families and 30–50 part types based on observed demand and supply.|Depth beats a giant empty marketplace.|Pilot coverage report; successful real tests
+6|P0|Source freshness and fail-safe expiry|Implement offer verification, expiry and retry, stock checks before purchase.|Stale prices or ghost inventory destroy trust.|Stale-offer rate and sync reliability
+7|P0|Reuse existing marketplace code|Repo audit, backup, auth/roles, migration plan, preserve useful UI and checkout.|Avoid regressions and duplicate systems.|Inventory and audit report; clean rollback
+8|P0|Security, privacy, and user ownership|Tenant isolation, least privilege, MFA, retention, private VIN and document handling.|Leak or fraud could end platform.|Authorization tests; deletion and recovery test
+9|P0|Search/UI funnel|Manual/vehicle-aware queries, VIN-assisted route, part labels, aliases and conditional fitment.|User needs correct answer quickly.|Search success; median time to match
+10|P0|Seller and buyer trust terms|Verification, condition, dispatch, return, core, warranty, disputes, category policy.|Returns and liabilities can erase margin.|Documented policy and audited listings
+11|P0|Unit economics and metrics|Model net revenue minus variable costs; set pilot thresholds using real data.|GMV is not profit; avoid growth at a loss.|Positive contribution path; attribution
+12|P0|Database reliability and admin tools|Staging, record approval, corrections, backups, restore, change audit, operations monitoring.|Maintainable by small team.|Restore drill; rollback; review queue
+13|P0|Source and photo review process|Verify each asset scope, license, author, rights and display attribution.|Protect data integrity and content rights.|No unapproved publishing
+14|P1|Persistent digital garage MVP|Saved vehicle, timeline, vehicle-aware search, reminders and lists.|Retention independent of shopping.|Activation and returning cohort
+15|P1|Reverse marketplace/RFQ|Unserved requests, supplier quotes, no private info leaks, expiration.|Marketplace liquidity before every seller lists.|Matched request and response time
+16|P1|Supplier outreach and onboarding|Simple feed schema, seller autofill, conditions, verification and support.|Reduce supply-side friction.|Time to first vetted offer; active suppliers
+17|P1|Mechanic parts desk|Job context, sourcing, comparison, RFQ and export.|Prove frequent B2B demand without CRM replacement.|Weekly active shops; time to quote
+18|P1|Fitment feedback and corrections|Capture failure, returns and qualified repair evidence with review.|Proprietary data compounds.|Useful verified corrections per cohort
+19|P1|Source-based diagnostic knowledge|Symptoms, DTCs, cause uncertainty, review, primary evidence and safe escalation.|Capture symptom intent while protecting users.|Useful pages; research-to-search conversion
+20|P1|SEO technical architecture|Canonical URL, index gating, approved schema, sitemaps, speed and mobile accessibility.|Acquisition without thin content penalties.|Index quality, qualified organic conversions
+21|P1|Alternative acquisition channels|Enthusiast groups (permission), partner referral, email opt-in, useful garage tools.|Reduce search dependence.|Acquisition channel mix and repeat visits
+22|P1|Supplier comparisons and landed cost|Include condition, shipping, return, warranties and source time.|Differentiate from listing dumps.|Offer comparison success and orders
+23|P1|Marketplace commercial/legal design|Choose lead/affiliate vs direct, merchant of record, tax/refund/provider review.|No unsupported financial or transaction structure.|Contract and payment flow review
+24|P1|Case and incident support queue|Repair claims, data errors, chargebacks, seller disputes, correction SLA.|Trust survives failures.|Time to resolution
+25|P1|Structured type-specific specs hub|Typed attributes and units, synonyms, required qualifiers, advanced search.|Supports unusual components and accurate filters.|Schema completeness; false-filter rate
+26|P1|Photo gallery and model recognition|Real representative gen photos and correct exact-part assets.|Reduce confusion without misleading evidence.|Approved image coverage
+27|P1|Shop workflow and quote approvals|Team access, estimate lines, approvals, PO receiving, actual outcome.|Recurring paid use and auditable work.|Job/estimate conversion and adoption
+28|P2|Price and inventory alerts|Per-vehicle part alerts, opt-in and stale suppression.|Pull customer back when useful.|Opt-in and useful alert conversion
+29|P2|Returns/core/warranty ledger|Track deadlines and actual credits, reasons, affected fitment.|Reduce shop losses and improve intelligence.|Recovered credits; repeat problems
+30|P2|Data quality dashboards|Mapping gaps, conflicting claims, coverage by cohort, source health.|Scale review rather than manual hunting.|Review aging and source SLA
+31|P2|Garage documentation and share grants|Receipt extraction with manual review, private documents, owner and shop authorization.|Make service history practically useful.|Saved events, access audit
+32|P2|Vehicle passport and ownership transfer|Redacted user-controlled export and expiring share links.|Lifecycle continuity and voluntary portability.|Successful transfers; zero unauthorized sharing
+33|P2|Local fulfillment|Authorized pickup, lead time, region filters and verified vendor availability.|Solve urgency and complement online supply.|On-time local fulfillment
+34|P2|Lifecycle maintenance and recall signals|Only sourced rules; caution around reporting and coverage.|Useful preventive retention.|Correct reminder and recall links
+35|P2|Shop software integration|CSV first, then approved APIs based on pilot demand.|Avoid duplicate data entry and reduce churn.|Adoption and sync success
+36|P2|Financial operations|Reconcile actual revenue, refunds, fees, taxes and partner statements.|Manage real business cash flow.|Monthly reconciliation
+37|P2|Accessibility/localization|Mobile performance, correct units, accessible forms, market-specific terminology.|Usability and readiness for expansion.|Accessibility test pass; page speed
+38|P2|Counterfeit and condition controls|Evidence-based seller moderation, risk flag review and genuine used-item photos.|Avoid harmful or deceptive listings.|Dispute rates and review time
+39|P3|B2B plans and willingness-to-pay tests|Validate paid shop features and small pilot cohorts.|Recurring income only if value is demonstrated.|Paid renewal and unit contribution
+40|P3|Vendor-neutral developer API|Versioned schema, auth, rate limits, data rights and documented exports.|Potential platform infrastructure business.|Approved third-party pilot integration
+41|P3|Anonymized demand analytics|Aggregate sufficient cohorts, suppress rare combos, review consent and licensing.|Useful market signal without trading identity.|Actionable aggregate insights
+42|P3|Interchange and supersession expansion|Human-reviewed directional and conditional edges, multi-market differentiation.|Hard-to-find parts advantage.|Verified successful substitutions
+43|P3|Multi-branch and fleet features|Tenant hierarchy, scopes, fleet service continuity.|Higher-frequency expansion if validated.|Pilot commercial contracts
+44|P3|Geographic and EV expansion|Market-specific fitment, local rules, safety controls and supplier availability.|Growth after proving core unit economics.|Market-specific readiness
+45|P4|White-label and commercial data licensing|License only rights-cleared aggregated/proprietary product data.|Potential high-leverage revenue; prove demand first.|Rights audit and signed paying pilot
+46|P4|Predictive recommendations|Only validated evidence, calibrated uncertainty, no safety assurance.|Possible optimization, not a launch need.|Validation against held-out outcomes
+47|P4|Industry consortium/taxonomy adoption|Publish VAIL docs, license neutral interfaces, obtain independent adoption.|Formal ecosystem positioning after evidence.|External users and governance
+48|P4|Advanced visualization/AI photo matching|Use real verified assets and suggestion-only OCR/visual recognition.|Lower listing friction but not proof of fitment.|Measured accuracy and human review
+49|P4|Telematics/fleet monitoring|Explicit user permission, privacy analysis and value validation before any collection.|Potential feature with high privacy burden.|Clear approved use case
+50|P4|Native apps/loyalty rewards|Only if web active users and recurring flows justify spend.|Additional channel; not core defensibility.|Retention lift and measured economics

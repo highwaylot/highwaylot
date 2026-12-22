@@ -1,0 +1,452 @@
+[
+  {
+    "rank": 1,
+    "priority": "P0",
+    "capability": "Customer/job problem validation",
+    "implementation": "Interview owners, specialists and 5–10 independent shops; pick a repeat problem with evidence.",
+    "rationale": "Stop building a broad catalog without demand signal.",
+    "success_gate": "Discovery interviews; actual search tasks and willingness to switch",
+    "status": "proposed"
+  },
+  {
+    "rank": 2,
+    "priority": "P0",
+    "capability": "Catalog rights and authorized supply",
+    "implementation": "Secure pilot data rights, offer feeds and contact 3–5 viable suppliers.",
+    "rationale": "No reliable data or legal display means no business.",
+    "success_gate": "Written permission/terms; meaningful pilot SKU coverage",
+    "status": "proposed"
+  },
+  {
+    "rank": 3,
+    "priority": "P0",
+    "capability": "Canonical data and interoperability",
+    "implementation": "Implement normalized entities, ACES/PIES maps, provenance, staging and stable IDs.",
+    "rationale": "Avoid expensive rearchitecture and false fitment.",
+    "success_gate": "Validated import; conflict and dedupe tests",
+    "status": "proposed"
+  },
+  {
+    "rank": 4,
+    "priority": "P0",
+    "capability": "Exact fitment and safety gates",
+    "implementation": "Evidence-backed qualifiers, rejected/conflicting states, manual review, risky-category restrictions.",
+    "rationale": "Trust and wrong-part costs determine viability.",
+    "success_gate": "Zero fabricated matches; measure wrong-fit returns",
+    "status": "proposed"
+  },
+  {
+    "rank": 5,
+    "priority": "P0",
+    "capability": "Deep initial vehicle cohort",
+    "implementation": "Select 3–5 candidate families and 30–50 part types based on observed demand and supply.",
+    "rationale": "Depth beats a giant empty marketplace.",
+    "success_gate": "Pilot coverage report; successful real tests",
+    "status": "proposed"
+  },
+  {
+    "rank": 6,
+    "priority": "P0",
+    "capability": "Source freshness and fail-safe expiry",
+    "implementation": "Implement offer verification, expiry and retry, stock checks before purchase.",
+    "rationale": "Stale prices or ghost inventory destroy trust.",
+    "success_gate": "Stale-offer rate and sync reliability",
+    "status": "proposed"
+  },
+  {
+    "rank": 7,
+    "priority": "P0",
+    "capability": "Reuse existing marketplace code",
+    "implementation": "Repo audit, backup, auth/roles, migration plan, preserve useful UI and checkout.",
+    "rationale": "Avoid regressions and duplicate systems.",
+    "success_gate": "Inventory and audit report; clean rollback",
+    "status": "proposed"
+  },
+  {
+    "rank": 8,
+    "priority": "P0",
+    "capability": "Security, privacy, and user ownership",
+    "implementation": "Tenant isolation, least privilege, MFA, retention, private VIN and document handling.",
+    "rationale": "Leak or fraud could end platform.",
+    "success_gate": "Authorization tests; deletion and recovery test",
+    "status": "proposed"
+  },
+  {
+    "rank": 9,
+    "priority": "P0",
+    "capability": "Search/UI funnel",
+    "implementation": "Manual/vehicle-aware queries, VIN-assisted route, part labels, aliases and conditional fitment.",
+    "rationale": "User needs correct answer quickly.",
+    "success_gate": "Search success; median time to match",
+    "status": "proposed"
+  },
+  {
+    "rank": 10,
+    "priority": "P0",
+    "capability": "Seller and buyer trust terms",
+    "implementation": "Verification, condition, dispatch, return, core, warranty, disputes, category policy.",
+    "rationale": "Returns and liabilities can erase margin.",
+    "success_gate": "Documented policy and audited listings",
+    "status": "proposed"
+  },
+  {
+    "rank": 11,
+    "priority": "P0",
+    "capability": "Unit economics and metrics",
+    "implementation": "Model net revenue minus variable costs; set pilot thresholds using real data.",
+    "rationale": "GMV is not profit; avoid growth at a loss.",
+    "success_gate": "Positive contribution path; attribution",
+    "status": "proposed"
+  },
+  {
+    "rank": 12,
+    "priority": "P0",
+    "capability": "Database reliability and admin tools",
+    "implementation": "Staging, record approval, corrections, backups, restore, change audit, operations monitoring.",
+    "rationale": "Maintainable by small team.",
+    "success_gate": "Restore drill; rollback; review queue",
+    "status": "proposed"
+  },
+  {
+    "rank": 13,
+    "priority": "P0",
+    "capability": "Source and photo review process",
+    "implementation": "Verify each asset scope, license, author, rights and display attribution.",
+    "rationale": "Protect data integrity and content rights.",
+    "success_gate": "No unapproved publishing",
+    "status": "proposed"
+  },
+  {
+    "rank": 14,
+    "priority": "P1",
+    "capability": "Persistent digital garage MVP",
+    "implementation": "Saved vehicle, timeline, vehicle-aware search, reminders and lists.",
+    "rationale": "Retention independent of shopping.",
+    "success_gate": "Activation and returning cohort",
+    "status": "proposed"
+  },
+  {
+    "rank": 15,
+    "priority": "P1",
+    "capability": "Reverse marketplace/RFQ",
+    "implementation": "Unserved requests, supplier quotes, no private info leaks, expiration.",
+    "rationale": "Marketplace liquidity before every seller lists.",
+    "success_gate": "Matched request and response time",
+    "status": "proposed"
+  },
+  {
+    "rank": 16,
+    "priority": "P1",
+    "capability": "Supplier outreach and onboarding",
+    "implementation": "Simple feed schema, seller autofill, conditions, verification and support.",
+    "rationale": "Reduce supply-side friction.",
+    "success_gate": "Time to first vetted offer; active suppliers",
+    "status": "proposed"
+  },
+  {
+    "rank": 17,
+    "priority": "P1",
+    "capability": "Mechanic parts desk",
+    "implementation": "Job context, sourcing, comparison, RFQ and export.",
+    "rationale": "Prove frequent B2B demand without CRM replacement.",
+    "success_gate": "Weekly active shops; time to quote",
+    "status": "proposed"
+  },
+  {
+    "rank": 18,
+    "priority": "P1",
+    "capability": "Fitment feedback and corrections",
+    "implementation": "Capture failure, returns and qualified repair evidence with review.",
+    "rationale": "Proprietary data compounds.",
+    "success_gate": "Useful verified corrections per cohort",
+    "status": "proposed"
+  },
+  {
+    "rank": 19,
+    "priority": "P1",
+    "capability": "Source-based diagnostic knowledge",
+    "implementation": "Symptoms, DTCs, cause uncertainty, review, primary evidence and safe escalation.",
+    "rationale": "Capture symptom intent while protecting users.",
+    "success_gate": "Useful pages; research-to-search conversion",
+    "status": "proposed"
+  },
+  {
+    "rank": 20,
+    "priority": "P1",
+    "capability": "SEO technical architecture",
+    "implementation": "Canonical URL, index gating, approved schema, sitemaps, speed and mobile accessibility.",
+    "rationale": "Acquisition without thin content penalties.",
+    "success_gate": "Index quality, qualified organic conversions",
+    "status": "proposed"
+  },
+  {
+    "rank": 21,
+    "priority": "P1",
+    "capability": "Alternative acquisition channels",
+    "implementation": "Enthusiast groups (permission), partner referral, email opt-in, useful garage tools.",
+    "rationale": "Reduce search dependence.",
+    "success_gate": "Acquisition channel mix and repeat visits",
+    "status": "proposed"
+  },
+  {
+    "rank": 22,
+    "priority": "P1",
+    "capability": "Supplier comparisons and landed cost",
+    "implementation": "Include condition, shipping, return, warranties and source time.",
+    "rationale": "Differentiate from listing dumps.",
+    "success_gate": "Offer comparison success and orders",
+    "status": "proposed"
+  },
+  {
+    "rank": 23,
+    "priority": "P1",
+    "capability": "Marketplace commercial/legal design",
+    "implementation": "Choose lead/affiliate vs direct, merchant of record, tax/refund/provider review.",
+    "rationale": "No unsupported financial or transaction structure.",
+    "success_gate": "Contract and payment flow review",
+    "status": "proposed"
+  },
+  {
+    "rank": 24,
+    "priority": "P1",
+    "capability": "Case and incident support queue",
+    "implementation": "Repair claims, data errors, chargebacks, seller disputes, correction SLA.",
+    "rationale": "Trust survives failures.",
+    "success_gate": "Time to resolution",
+    "status": "proposed"
+  },
+  {
+    "rank": 25,
+    "priority": "P1",
+    "capability": "Structured type-specific specs hub",
+    "implementation": "Typed attributes and units, synonyms, required qualifiers, advanced search.",
+    "rationale": "Supports unusual components and accurate filters.",
+    "success_gate": "Schema completeness; false-filter rate",
+    "status": "proposed"
+  },
+  {
+    "rank": 26,
+    "priority": "P1",
+    "capability": "Photo gallery and model recognition",
+    "implementation": "Real representative gen photos and correct exact-part assets.",
+    "rationale": "Reduce confusion without misleading evidence.",
+    "success_gate": "Approved image coverage",
+    "status": "proposed"
+  },
+  {
+    "rank": 27,
+    "priority": "P1",
+    "capability": "Shop workflow and quote approvals",
+    "implementation": "Team access, estimate lines, approvals, PO receiving, actual outcome.",
+    "rationale": "Recurring paid use and auditable work.",
+    "success_gate": "Job/estimate conversion and adoption",
+    "status": "proposed"
+  },
+  {
+    "rank": 28,
+    "priority": "P2",
+    "capability": "Price and inventory alerts",
+    "implementation": "Per-vehicle part alerts, opt-in and stale suppression.",
+    "rationale": "Pull customer back when useful.",
+    "success_gate": "Opt-in and useful alert conversion",
+    "status": "proposed"
+  },
+  {
+    "rank": 29,
+    "priority": "P2",
+    "capability": "Returns/core/warranty ledger",
+    "implementation": "Track deadlines and actual credits, reasons, affected fitment.",
+    "rationale": "Reduce shop losses and improve intelligence.",
+    "success_gate": "Recovered credits; repeat problems",
+    "status": "proposed"
+  },
+  {
+    "rank": 30,
+    "priority": "P2",
+    "capability": "Data quality dashboards",
+    "implementation": "Mapping gaps, conflicting claims, coverage by cohort, source health.",
+    "rationale": "Scale review rather than manual hunting.",
+    "success_gate": "Review aging and source SLA",
+    "status": "proposed"
+  },
+  {
+    "rank": 31,
+    "priority": "P2",
+    "capability": "Garage documentation and share grants",
+    "implementation": "Receipt extraction with manual review, private documents, owner and shop authorization.",
+    "rationale": "Make service history practically useful.",
+    "success_gate": "Saved events, access audit",
+    "status": "proposed"
+  },
+  {
+    "rank": 32,
+    "priority": "P2",
+    "capability": "Vehicle passport and ownership transfer",
+    "implementation": "Redacted user-controlled export and expiring share links.",
+    "rationale": "Lifecycle continuity and voluntary portability.",
+    "success_gate": "Successful transfers; zero unauthorized sharing",
+    "status": "proposed"
+  },
+  {
+    "rank": 33,
+    "priority": "P2",
+    "capability": "Local fulfillment",
+    "implementation": "Authorized pickup, lead time, region filters and verified vendor availability.",
+    "rationale": "Solve urgency and complement online supply.",
+    "success_gate": "On-time local fulfillment",
+    "status": "proposed"
+  },
+  {
+    "rank": 34,
+    "priority": "P2",
+    "capability": "Lifecycle maintenance and recall signals",
+    "implementation": "Only sourced rules; caution around reporting and coverage.",
+    "rationale": "Useful preventive retention.",
+    "success_gate": "Correct reminder and recall links",
+    "status": "proposed"
+  },
+  {
+    "rank": 35,
+    "priority": "P2",
+    "capability": "Shop software integration",
+    "implementation": "CSV first, then approved APIs based on pilot demand.",
+    "rationale": "Avoid duplicate data entry and reduce churn.",
+    "success_gate": "Adoption and sync success",
+    "status": "proposed"
+  },
+  {
+    "rank": 36,
+    "priority": "P2",
+    "capability": "Financial operations",
+    "implementation": "Reconcile actual revenue, refunds, fees, taxes and partner statements.",
+    "rationale": "Manage real business cash flow.",
+    "success_gate": "Monthly reconciliation",
+    "status": "proposed"
+  },
+  {
+    "rank": 37,
+    "priority": "P2",
+    "capability": "Accessibility/localization",
+    "implementation": "Mobile performance, correct units, accessible forms, market-specific terminology.",
+    "rationale": "Usability and readiness for expansion.",
+    "success_gate": "Accessibility test pass; page speed",
+    "status": "proposed"
+  },
+  {
+    "rank": 38,
+    "priority": "P2",
+    "capability": "Counterfeit and condition controls",
+    "implementation": "Evidence-based seller moderation, risk flag review and genuine used-item photos.",
+    "rationale": "Avoid harmful or deceptive listings.",
+    "success_gate": "Dispute rates and review time",
+    "status": "proposed"
+  },
+  {
+    "rank": 39,
+    "priority": "P3",
+    "capability": "B2B plans and willingness-to-pay tests",
+    "implementation": "Validate paid shop features and small pilot cohorts.",
+    "rationale": "Recurring income only if value is demonstrated.",
+    "success_gate": "Paid renewal and unit contribution",
+    "status": "proposed"
+  },
+  {
+    "rank": 40,
+    "priority": "P3",
+    "capability": "Vendor-neutral developer API",
+    "implementation": "Versioned schema, auth, rate limits, data rights and documented exports.",
+    "rationale": "Potential platform infrastructure business.",
+    "success_gate": "Approved third-party pilot integration",
+    "status": "proposed"
+  },
+  {
+    "rank": 41,
+    "priority": "P3",
+    "capability": "Anonymized demand analytics",
+    "implementation": "Aggregate sufficient cohorts, suppress rare combos, review consent and licensing.",
+    "rationale": "Useful market signal without trading identity.",
+    "success_gate": "Actionable aggregate insights",
+    "status": "proposed"
+  },
+  {
+    "rank": 42,
+    "priority": "P3",
+    "capability": "Interchange and supersession expansion",
+    "implementation": "Human-reviewed directional and conditional edges, multi-market differentiation.",
+    "rationale": "Hard-to-find parts advantage.",
+    "success_gate": "Verified successful substitutions",
+    "status": "proposed"
+  },
+  {
+    "rank": 43,
+    "priority": "P3",
+    "capability": "Multi-branch and fleet features",
+    "implementation": "Tenant hierarchy, scopes, fleet service continuity.",
+    "rationale": "Higher-frequency expansion if validated.",
+    "success_gate": "Pilot commercial contracts",
+    "status": "proposed"
+  },
+  {
+    "rank": 44,
+    "priority": "P3",
+    "capability": "Geographic and EV expansion",
+    "implementation": "Market-specific fitment, local rules, safety controls and supplier availability.",
+    "rationale": "Growth after proving core unit economics.",
+    "success_gate": "Market-specific readiness",
+    "status": "proposed"
+  },
+  {
+    "rank": 45,
+    "priority": "P4",
+    "capability": "White-label and commercial data licensing",
+    "implementation": "License only rights-cleared aggregated/proprietary product data.",
+    "rationale": "Potential high-leverage revenue; prove demand first.",
+    "success_gate": "Rights audit and signed paying pilot",
+    "status": "proposed"
+  },
+  {
+    "rank": 46,
+    "priority": "P4",
+    "capability": "Predictive recommendations",
+    "implementation": "Only validated evidence, calibrated uncertainty, no safety assurance.",
+    "rationale": "Possible optimization, not a launch need.",
+    "success_gate": "Validation against held-out outcomes",
+    "status": "proposed"
+  },
+  {
+    "rank": 47,
+    "priority": "P4",
+    "capability": "Industry consortium/taxonomy adoption",
+    "implementation": "Publish VAIL docs, license neutral interfaces, obtain independent adoption.",
+    "rationale": "Formal ecosystem positioning after evidence.",
+    "success_gate": "External users and governance",
+    "status": "proposed"
+  },
+  {
+    "rank": 48,
+    "priority": "P4",
+    "capability": "Advanced visualization/AI photo matching",
+    "implementation": "Use real verified assets and suggestion-only OCR/visual recognition.",
+    "rationale": "Lower listing friction but not proof of fitment.",
+    "success_gate": "Measured accuracy and human review",
+    "status": "proposed"
+  },
+  {
+    "rank": 49,
+    "priority": "P4",
+    "capability": "Telematics/fleet monitoring",
+    "implementation": "Explicit user permission, privacy analysis and value validation before any collection.",
+    "rationale": "Potential feature with high privacy burden.",
+    "success_gate": "Clear approved use case",
+    "status": "proposed"
+  },
+  {
+    "rank": 50,
+    "priority": "P4",
+    "capability": "Native apps/loyalty rewards",
+    "implementation": "Only if web active users and recurring flows justify spend.",
+    "rationale": "Additional channel; not core defensibility.",
+    "success_gate": "Retention lift and measured economics",
+    "status": "proposed"
+  }
+]
