@@ -11,6 +11,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { Badge as UiBadge } from "@/components/ui/badge";
 import { cn } from "cn";
+import { PartsHub, PartsSymptom, PartsComponent, PartsVehicle } from "./PartsLot.jsx";
 
 // Category URL slugs — explicit map for body types (not naive lowercasing,
 // since "Van/Minivan" has a slash that isn't a valid URL path segment on its
@@ -27,6 +28,7 @@ const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|
 // navigation to any other page still fetches live.
 let prerenderData = (typeof window !== "undefined" && window.__HL_DATA__) || {};
 export function setPrerenderData(data) { prerenderData = data || {}; }
+export function getPrerenderData() { return prerenderData; }
 
 const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 function formatDataDate(iso) {
@@ -830,6 +832,7 @@ function TopBar() {
         <nav aria-label="Main" className="flex flex-wrap gap-5">
           <NavLink label="valueLOT" to="/value" active={pathname === "/value"} />
           <NavLink label="wikiLOT" to="/wikilot" active={pathname.startsWith("/wikilot")} />
+          <NavLink label="partsLOT" to="/parts" active={pathname.startsWith("/parts")} />
         </nav>
         <ThemeToggle className="ml-auto" />
       </div>
@@ -5151,6 +5154,7 @@ function Footer() {
         <nav aria-label="Footer" className="flex items-center gap-4">
           <Link to="/value" className="font-heading text-sm text-muted-foreground hover:text-foreground">valueLOT</Link>
           <Link to="/wikilot" className="font-heading text-sm text-muted-foreground hover:text-foreground">wikiLOT</Link>
+          <Link to="/parts" className="font-heading text-sm text-muted-foreground hover:text-foreground">partsLOT</Link>
           <Link to="/terms" className="font-heading text-sm text-muted-foreground hover:text-foreground">Terms</Link>
           <Link to="/privacy" className="font-heading text-sm text-muted-foreground hover:text-foreground">Privacy</Link>
         </nav>
@@ -5270,6 +5274,10 @@ export default function App() {
         <Route path="/wikilot" element={<GuideIndex />} />
         <Route path="/wikilot/:make" element={<GuideMake />} />
         <Route path="/wikilot/:make/:model" element={<GuidePage />} />
+        <Route path="/parts" element={<PartsHub />} />
+        <Route path="/parts/symptoms/:slug" element={<PartsSymptom />} />
+        <Route path="/parts/components/:slug" element={<PartsComponent />} />
+        <Route path="/parts/:make/:model" element={<PartsVehicle />} />
         {/* Old /guide URLs — redirect rather than 404 for anything already
             indexed or bookmarked. */}
         <Route path="/guide" element={<Navigate to="/wikilot" replace />} />
@@ -5298,4 +5306,4 @@ function NotFound() {
   );
 }
 
-export { GUIDE_CATALOG, MAKE_BASE_PRICE, slugify, isGuideCarModel, classifyGuideBodyTypes };
+export { GUIDE_CATALOG, MAKE_BASE_PRICE, slugify, isGuideCarModel, classifyGuideBodyTypes, SEOHead, JsonLd, GuideHero, NotFound, formatDataDate, SITE_URL, ORG_ID, DEFAULT_SHARE_IMAGE, SITE_PUBLISHED };

@@ -7,11 +7,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { loadPartsData, validatePartsData } from "./partslot-lib.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
 const ssr = await import(pathToFileURL(path.join(root, "dist-ssr/entry-server.js")).href);
-const { render, GUIDE_CATALOG, MAKE_BASE_PRICE, slugify, classifyGuideBodyTypes } = ssr;
+const { render, GUIDE_CATALOG, MAKE_BASE_PRICE, slugify, classifyGuideBodyTypes, PARTS_PAGES } = ssr;
 
 // NHTSA is a public API that stalls and throttles bursts (on Vercel's build
 // machines it started refusing requests partway through), so every request
@@ -80,6 +81,18 @@ for (const make of makes) {
   for (const g of curated) {
     const key = `${slugify(make)}/${slugify(g.modelKey)}`;
     pages.push({ url: `/wikilot/${key}`, data: history[key] ? { nhtsa: { [key]: history[key] } } : {} });
+  }
+}
+
+// partsLOT: hub, symptom and component pages, plus one page per curated
+// model (seeded with its NHTSA history). Fails the build on bad catalog data.
+{
+  const errors = validatePartsData(loadPartsData());
+  if (errors.length) { console.error(`prerender: partsLOT data problems:\n  ${errors.join("\n  ")}`); process.exit(1); }
+  for (const url of PARTS_PAGES) pages.push({ url, data: {} });
+  for (const g of GUIDE_CATALOG) {
+    const key = `${slugify(g.make)}/${slugify(g.modelKey)}`;
+    pages.push({ url: `/parts/${key}`, data: history[key] ? { nhtsa: { [key]: history[key] } } : {} });
   }
 }
 

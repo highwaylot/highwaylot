@@ -4,6 +4,7 @@ import { StaticRouter } from "react-router-dom/server";
 import { HelmetProvider } from "react-helmet-async";
 import App, { setPrerenderData } from "./App.jsx";
 
+export { PARTS_PAGES } from "./PartsLot.jsx";
 export { GUIDE_CATALOG, MAKE_BASE_PRICE, slugify, isGuideCarModel, classifyGuideBodyTypes } from "./App.jsx";
 
 export function render(url, data) {

@@ -1,0 +1,39 @@
+name: partsLOT sweep
+
+# Every 2 days: validate the partsLOT catalog and re-check every source and
+# store link (one request at a time; no price or stock scraping). Writes
+# data/partslot/link-checks.json and logs status changes to changes.json.
+# The commit triggers a normal Vercel deploy.
+on:
+  schedule:
+    - cron: "41 7 */2 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: partslot-sweep
+  cancel-in-progress: false
+
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/partslot-sweep.mjs
+      - name: Commit and push if anything changed
+        run: |
+          if git diff --quiet -- data/partslot; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/partslot/link-checks.json data/partslot/changes.json
+          git commit -m "partsLOT sweep: link checks"
+          git push

@@ -1,0 +1,41 @@
+[
+  { "id": "repairpal-sway-bar-link", "url": "https://repairpal.com/sway-bar-end-link", "title": "Signs Your Sway Bar Links Have Gone Bad", "publisher": "RepairPal", "kind": "repair_info", "reliability": 3, "accessed_at": "2026-12-22" },
+  { "id": "yourmechanic-sway-bar-link", "url": "https://www.yourmechanic.com/article/symptoms-of-bad-or-failing-stabilizer-bar-links", "title": "Bad Stabilizer or Sway Bar Link Symptoms", "publisher": "YourMechanic", "kind": "repair_info", "reliability": 3, "accessed_at": "2026-12-22" },
+  { "id": "realtruck-sway-bar-link", "url": "https://realtruck.com/blog/4-bad-sway-bar-link-symptoms/", "title": "Four Bad Sway Bar Link Symptoms", "publisher": "RealTruck", "kind": "industry", "reliability": 2, "accessed_at": "2026-12-22" },
+  { "id": "delphi-anti-roll-bar-link", "url": "https://www.delphiautoparts.com/apac/mom/how-to/article/symptoms-of-a-bad-anti-roll-bar-link", "title": "Symptoms of a bad anti-roll bar link", "publisher": "Delphi Technologies", "kind": "industry", "reliability": 4, "accessed_at": "2026-12-22" },
+
+  { "id": "yourmechanic-cv-axle", "url": "https://www.yourmechanic.com/article/symptoms-of-a-bad-or-failing-axle-cv-shaft-assembly", "title": "Signs & Symptoms of a Bad CV Axle/Joint", "publisher": "YourMechanic", "kind": "repair_info", "reliability": 3, "accessed_at": "2026-12-22" },
+  { "id": "yourmechanic-cv-boot", "url": "https://www.yourmechanic.com/article/symptoms-of-a-bad-or-failing-cv-boot", "title": "Symptoms of a Bad or Failing CV Boot", "publisher": "YourMechanic", "kind": "repair_info", "reliability": 3, "accessed_at": "2026-12-22" },
+  { "id": "haynes-cv-boots", "url": "https://us.haynes.com/blogs/tips-tutorials/checking-and-maintaining-cv-joint-boots", "title": "Checking and maintaining CV joint boots", "publisher": "Haynes", "kind": "repair_info", "reliability": 4, "accessed_at": "2026-12-22" },
+  { "id": "repairpal-cv-axle", "url": "https://repairpal.com/cv-half-shaft-assembly", "title": "How to Tell if You Have a Bad CV Axle or Half Shaft", "publisher": "RepairPal", "kind": "repair_info", "reliability": 3, "accessed_at": "2026-12-22" },
+
+  { "id": "repairpal-ball-joint", "url": "https://repairpal.com/ball-joint", "title": "How to Tell if You Have a Bad Ball Joint", "publisher": "RepairPal", "kind": "repair_info", "reliability": 3, "accessed_at": "2026-12-22" },
+  { "id": "napa-ball-joint", "url": "https://knowhow.napaonline.com/bad-ball-joint-symptoms-what-to-look-for/", "title": "Bad Ball Joint Symptoms: What to Look For", "publisher": "NAPA Know How", "kind": "industry", "reliability": 4, "accessed_at": "2026-12-22" },
+  { "id": "cars-ball-joints", "url": "https://www.cars.com/articles/when-is-it-time-to-replace-ball-joints-1420681075554", "title": "When Is It Time to Replace Ball Joints?", "publisher": "Cars.com", "kind": "editorial", "reliability": 3, "accessed_at": "2026-12-22" },
+  { "id": "jegs-ball-joint-vs-tie-rod", "url": "https://www.jegs.com/tech-articles/ball-joints-vs-tie-rods-whats-the-difference/", "title": "Ball Joints Vs. Tie Rods: What's The Difference?", "publisher": "JEGS", "kind": "industry", "reliability": 3, "accessed_at": "2026-12-22" },
+
+  { "id": "repairpal-tie-rod-end", "url": "https://repairpal.com/tie-rod-end", "title": "How to Spot a Failing Tie Rod End", "publisher": "RepairPal", "kind": "repair_info", "reliability": 3, "accessed_at": "2026-12-22" },
+  { "id": "yourmechanic-tie-rod-end", "url": "https://www.yourmechanic.com/article/symptoms-of-a-bad-or-failing-tie-rod-end", "title": "Symptoms of a Bad or Failing Tie Rod End", "publisher": "YourMechanic", "kind": "repair_info", "reliability": 3, "accessed_at": "2026-12-22" },
+  { "id": "samarins-outer-tie-rod", "url": "https://www.samarins.com/glossary/outer-tie-rod-end.html", "title": "Outer Tie Rod End: how it works, symptoms, problems", "publisher": "Samarins", "kind": "repair_info", "reliability": 3, "accessed_at": "2026-12-22" },
+  { "id": "napa-tie-rod-ends", "url": "https://knowhow.napaonline.com/bad-tie-rod-ends-spot-the-signs/", "title": "Bad Tie Rod Ends: Spot the Signs", "publisher": "NAPA Know How", "kind": "industry", "reliability": 4, "accessed_at": "2026-12-22" },
+
+  { "id": "repairpal-strut-bearing", "url": "https://repairpal.com/strut-bearing", "title": "Symptoms of a Bad Strut Bearing", "publisher": "RepairPal", "kind": "repair_info", "reliability": 3, "accessed_at": "2026-12-22" },
+  { "id": "youcanic-strut-mount", "url": "https://www.youcanic.com/symptoms-bad-strut-mount/", "title": "Symptoms of Bad Strut Mount", "publisher": "YOUCANIC", "kind": "repair_info", "reliability": 2, "accessed_at": "2026-12-22" },
+  { "id": "testingautos-strut-mounts", "url": "https://testingautos.com/car_care/strut-mounts.html", "title": "Strut mounts", "publisher": "TestingAutos", "kind": "repair_info", "reliability": 2, "accessed_at": "2026-12-22" },
+  { "id": "mechanicbase-popping-turning", "url": "https://mechanicbase.com/troubleshooting/popping-noise-when-turning/", "title": "What Causes A Popping Noise When Turning Steering Wheel?", "publisher": "Mechanic Base", "kind": "repair_info", "reliability": 2, "accessed_at": "2026-12-22" },
+
+  { "id": "oreilly-wheel-bearing", "url": "https://www.oreillyauto.com/how-to-hub/wheel-bearing-symptoms-and-replacement", "title": "Wheel Bearing Symptoms and Replacement", "publisher": "O'Reilly Auto Parts", "kind": "industry", "reliability": 4, "accessed_at": "2026-12-22" },
+  { "id": "kbb-wheel-bearings", "url": "https://www.kbb.com/car-advice/how-do-i-know-if-i-need-new-wheel-bearings", "title": "How Do I Know if I Need New Wheel Bearings?", "publisher": "Kelley Blue Book", "kind": "editorial", "reliability": 3, "accessed_at": "2026-12-22" },
+  { "id": "identifix-wheel-bearing", "url": "https://www.identifix.com/blogs/8-symptoms-of-a-bad-wheel-bearing", "title": "8 symptoms of a bad wheel bearing", "publisher": "Identifix", "kind": "repair_info", "reliability": 4, "accessed_at": "2026-12-22" },
+
+  { "id": "oreilly-when-to-change-brakes", "url": "https://www.oreillyauto.com/how-to-hub/brake-system/when-to-change-brakes", "title": "When to Change Brakes", "publisher": "O'Reilly Auto Parts", "kind": "industry", "reliability": 4, "accessed_at": "2026-12-22" },
+  { "id": "cars-need-new-brakes", "url": "https://www.cars.com/articles/how-can-i-tell-if-i-need-new-brakes-1420680335862", "title": "How Can I Tell if I Need New Brakes?", "publisher": "Cars.com", "kind": "editorial", "reliability": 3, "accessed_at": "2026-12-22" },
+  { "id": "theaa-brake-pads-discs", "url": "https://www.theaa.com/car-care/advice/servicing/how-to-tell-if-your-brake-pads-or-discs-need-replacing", "title": "How to tell if your brake pads or discs need replacing", "publisher": "The AA", "kind": "editorial", "reliability": 4, "accessed_at": "2026-12-22" },
+
+  { "id": "repairpal-control-arm-bushing", "url": "https://repairpal.com/control-arm-bushing", "title": "Symptoms of a Bad Control Arm Bushing", "publisher": "RepairPal", "kind": "repair_info", "reliability": 3, "accessed_at": "2026-12-22" },
+  { "id": "cars-suspension-bushings", "url": "https://www.cars.com/articles/what-problems-do-worn-suspension-bushings-cause-1420681259213", "title": "What Problems Do Worn Suspension Bushings Cause?", "publisher": "Cars.com", "kind": "editorial", "reliability": 3, "accessed_at": "2026-12-22" },
+  { "id": "napa-control-arm", "url": "https://knowhow.napaonline.com/bad-control-arm-symptoms-and-how-to-fix-it/", "title": "Bad Control Arm Symptoms and How to Fix It", "publisher": "NAPA Know How", "kind": "industry", "reliability": 4, "accessed_at": "2026-12-22" },
+
+  { "id": "nhtsa-complaints", "url": "https://www.nhtsa.gov/recalls", "title": "Owner complaints and recalls by model year", "publisher": "NHTSA", "kind": "regulator", "reliability": 5, "accessed_at": "2026-12-22" },
+  { "id": "highwaylot-note", "url": "https://www.highwaylot.com/how-we-calculate", "title": "HIGHWAYLOT editorial note", "publisher": "HIGHWAYLOT", "kind": "internal", "reliability": 1, "accessed_at": "2026-12-22" }
+]

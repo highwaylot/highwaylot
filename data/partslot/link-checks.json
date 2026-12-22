@@ -1,0 +1,413 @@
+{
+  "checkedAt": "2026-12-22T00:45:28.808Z",
+  "results": {
+    "https://repairpal.com/sway-bar-end-link": {
+      "status": "ok",
+      "code": 200,
+      "final": "https://repairpal.com/sway-bar-end-link",
+      "kind": "source",
+      "id": "repairpal-sway-bar-link",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://www.yourmechanic.com/article/symptoms-of-bad-or-failing-stabilizer-bar-links": {
+      "status": "ok",
+      "code": 200,
+      "final": "https://www.yourmechanic.com/article/symptoms-of-bad-or-failing-stabilizer-bar-links",
+      "kind": "source",
+      "id": "yourmechanic-sway-bar-link",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://realtruck.com/blog/4-bad-sway-bar-link-symptoms/": {
+      "status": "ok",
+      "code": 200,
+      "final": "https://realtruck.com/blog/4-bad-sway-bar-link-symptoms/",
+      "kind": "source",
+      "id": "realtruck-sway-bar-link",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://www.delphiautoparts.com/apac/mom/how-to/article/symptoms-of-a-bad-anti-roll-bar-link": {
+      "status": "ok",
+      "code": 200,
+      "final": "https://www.delphiautoparts.com/apac/mom/how-to/article/symptoms-of-a-bad-anti-roll-bar-link",
+      "kind": "source",
+      "id": "delphi-anti-roll-bar-link",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://www.yourmechanic.com/article/symptoms-of-a-bad-or-failing-axle-cv-shaft-assembly": {
+      "status": "ok",
+      "code": 200,
+      "final": "https://www.yourmechanic.com/article/symptoms-of-a-bad-or-failing-axle-cv-shaft-assembly",
+      "kind": "source",
+      "id": "yourmechanic-cv-axle",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://www.yourmechanic.com/article/symptoms-of-a-bad-or-failing-cv-boot": {
+      "status": "ok",
+      "code": 200,
+      "final": "https://www.yourmechanic.com/article/symptoms-of-a-bad-or-failing-cv-boot",
+      "kind": "source",
+      "id": "yourmechanic-cv-boot",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://us.haynes.com/blogs/tips-tutorials/checking-and-maintaining-cv-joint-boots": {
+      "status": "ok",
+      "code": 200,
+      "final": "https://us.haynes.com/blogs/tips-tutorials/checking-and-maintaining-cv-joint-boots",
+      "kind": "source",
+      "id": "haynes-cv-boots",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://repairpal.com/cv-half-shaft-assembly": {
+      "status": "ok",
+      "code": 200,
+      "final": "https://repairpal.com/cv-half-shaft-assembly",
+      "kind": "source",
+      "id": "repairpal-cv-axle",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://repairpal.com/ball-joint": {
+      "status": "ok",
+      "code": 200,
+      "final": "https://repairpal.com/ball-joint",
+      "kind": "source",
+      "id": "repairpal-ball-joint",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://knowhow.napaonline.com/bad-ball-joint-symptoms-what-to-look-for/": {
+      "status": "blocked",
+      "code": 403,
+      "final": "https://knowhow.napaonline.com/bad-ball-joint-symptoms-what-to-look-for/",
+      "kind": "source",
+      "id": "napa-ball-joint",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://www.cars.com/articles/when-is-it-time-to-replace-ball-joints-1420681075554": {
+      "status": "blocked",
+      "code": 403,
+      "final": "https://www.cars.com/articles/when-is-it-time-to-replace-ball-joints-1420681075554",
+      "kind": "source",
+      "id": "cars-ball-joints",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://www.jegs.com/tech-articles/ball-joints-vs-tie-rods-whats-the-difference/": {
+      "status": "blocked",
+      "code": 403,
+      "final": "https://www.jegs.com/tech-articles/ball-joints-vs-tie-rods-whats-the-difference/",
+      "kind": "source",
+      "id": "jegs-ball-joint-vs-tie-rod",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://repairpal.com/tie-rod-end": {
+      "status": "ok",
+      "code": 200,
+      "final": "https://repairpal.com/tie-rod-end",
+      "kind": "source",
+      "id": "repairpal-tie-rod-end",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://www.yourmechanic.com/article/symptoms-of-a-bad-or-failing-tie-rod-end": {
+      "status": "ok",
+      "code": 200,
+      "final": "https://www.yourmechanic.com/article/symptoms-of-a-bad-or-failing-tie-rod-end",
+      "kind": "source",
+      "id": "yourmechanic-tie-rod-end",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://www.samarins.com/glossary/outer-tie-rod-end.html": {
+      "status": "ok",
+      "code": 200,
+      "final": "https://www.samarins.com/glossary/outer-tie-rod-end.html",
+      "kind": "source",
+      "id": "samarins-outer-tie-rod",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://knowhow.napaonline.com/bad-tie-rod-ends-spot-the-signs/": {
+      "status": "blocked",
+      "code": 403,
+      "final": "https://knowhow.napaonline.com/bad-tie-rod-ends-spot-the-signs/",
+      "kind": "source",
+      "id": "napa-tie-rod-ends",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://repairpal.com/strut-bearing": {
+      "status": "ok",
+      "code": 200,
+      "final": "https://repairpal.com/strut-bearing",
+      "kind": "source",
+      "id": "repairpal-strut-bearing",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://www.youcanic.com/symptoms-bad-strut-mount/": {
+      "status": "ok",
+      "code": 200,
+      "final": "https://www.youcanic.com/symptoms-bad-strut-mount/",
+      "kind": "source",
+      "id": "youcanic-strut-mount",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://testingautos.com/car_care/strut-mounts.html": {
+      "status": "redirected",
+      "code": 200,
+      "final": "https://www.testingautos.com/car_care/strut-mounts.html",
+      "kind": "source",
+      "id": "testingautos-strut-mounts",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://mechanicbase.com/troubleshooting/popping-noise-when-turning/": {
+      "status": "ok",
+      "code": 200,
+      "final": "https://mechanicbase.com/troubleshooting/popping-noise-when-turning/",
+      "kind": "source",
+      "id": "mechanicbase-popping-turning",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://www.oreillyauto.com/how-to-hub/wheel-bearing-symptoms-and-replacement": {
+      "status": "blocked",
+      "code": 403,
+      "final": "https://www.oreillyauto.com/how-to-hub/wheel-bearing-symptoms-and-replacement",
+      "kind": "source",
+      "id": "oreilly-wheel-bearing",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://www.kbb.com/car-advice/how-do-i-know-if-i-need-new-wheel-bearings": {
+      "status": "ok",
+      "code": 200,
+      "final": "https://www.kbb.com/car-advice/how-do-i-know-if-i-need-new-wheel-bearings/",
+      "kind": "source",
+      "id": "kbb-wheel-bearings",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://www.identifix.com/blogs/8-symptoms-of-a-bad-wheel-bearing": {
+      "status": "ok",
+      "code": 200,
+      "final": "https://www.identifix.com/blogs/8-symptoms-of-a-bad-wheel-bearing/",
+      "kind": "source",
+      "id": "identifix-wheel-bearing",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://www.oreillyauto.com/how-to-hub/brake-system/when-to-change-brakes": {
+      "status": "blocked",
+      "code": 403,
+      "final": "https://www.oreillyauto.com/how-to-hub/brake-system/when-to-change-brakes",
+      "kind": "source",
+      "id": "oreilly-when-to-change-brakes",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://www.cars.com/articles/how-can-i-tell-if-i-need-new-brakes-1420680335862": {
+      "status": "blocked",
+      "code": 403,
+      "final": "https://www.cars.com/articles/how-can-i-tell-if-i-need-new-brakes-1420680335862",
+      "kind": "source",
+      "id": "cars-need-new-brakes",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://www.theaa.com/car-care/advice/servicing/how-to-tell-if-your-brake-pads-or-discs-need-replacing": {
+      "status": "ok",
+      "code": 200,
+      "final": "https://www.theaa.com/car-care/advice/servicing/how-to-tell-if-your-brake-pads-or-discs-need-replacing",
+      "kind": "source",
+      "id": "theaa-brake-pads-discs",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://repairpal.com/control-arm-bushing": {
+      "status": "ok",
+      "code": 200,
+      "final": "https://repairpal.com/control-arm-bushing",
+      "kind": "source",
+      "id": "repairpal-control-arm-bushing",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://www.cars.com/articles/what-problems-do-worn-suspension-bushings-cause-1420681259213": {
+      "status": "blocked",
+      "code": 403,
+      "final": "https://www.cars.com/articles/what-problems-do-worn-suspension-bushings-cause-1420681259213",
+      "kind": "source",
+      "id": "cars-suspension-bushings",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://knowhow.napaonline.com/bad-control-arm-symptoms-and-how-to-fix-it/": {
+      "status": "blocked",
+      "code": 403,
+      "final": "https://knowhow.napaonline.com/bad-control-arm-symptoms-and-how-to-fix-it/",
+      "kind": "source",
+      "id": "napa-control-arm",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://www.nhtsa.gov/recalls": {
+      "status": "blocked",
+      "code": 403,
+      "final": "https://www.nhtsa.gov/recalls",
+      "kind": "source",
+      "id": "nhtsa-complaints",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://www.rockauto.com/": {
+      "status": "ok",
+      "code": 200,
+      "final": "https://www.rockauto.com/",
+      "kind": "supplier",
+      "id": "rockauto",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://www.rockauto.com/en/catalog/toyota,2019,camry": {
+      "status": "ok",
+      "code": 200,
+      "final": "https://www.rockauto.com/en/catalog/toyota,2019,camry",
+      "kind": "supplier_vehicle",
+      "id": "rockauto",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://shop.advanceautoparts.com/": {
+      "status": "ok",
+      "code": 200,
+      "final": "https://shop.advanceautoparts.com/",
+      "kind": "supplier",
+      "id": "advance",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://shop.advanceautoparts.com/web/SearchResults?searchTerm=2019+toyota+camry+brake+pads": {
+      "status": "ok",
+      "code": 200,
+      "final": "https://shop.advanceautoparts.com/web/SearchResults?searchTerm=2019+toyota+camry+brake+pads",
+      "kind": "supplier_search",
+      "id": "advance",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://www.autozone.com/": {
+      "status": "blocked",
+      "code": 403,
+      "final": "https://www.autozone.com/",
+      "kind": "supplier",
+      "id": "autozone",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://www.autozone.com/searchresult?searchText=2019+toyota+camry+brake+pads": {
+      "status": "blocked",
+      "code": 403,
+      "final": "https://www.autozone.com/searchresult?searchText=2019+toyota+camry+brake+pads",
+      "kind": "supplier_search",
+      "id": "autozone",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://www.oreillyauto.com/": {
+      "status": "blocked",
+      "code": 403,
+      "final": "https://www.oreillyauto.com/",
+      "kind": "supplier",
+      "id": "oreilly",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://www.oreillyauto.com/search?q=2019+toyota+camry+brake+pads": {
+      "status": "blocked",
+      "code": 403,
+      "final": "https://www.oreillyauto.com/search?q=2019+toyota+camry+brake+pads",
+      "kind": "supplier_search",
+      "id": "oreilly",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://www.napaonline.com/": {
+      "status": "blocked",
+      "code": 403,
+      "final": "https://www.napaonline.com/",
+      "kind": "supplier",
+      "id": "napa",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://www.napaonline.com/search?text=2019+toyota+camry+brake+pads": {
+      "status": "blocked",
+      "code": 403,
+      "final": "https://www.napaonline.com/search?text=2019+toyota+camry+brake+pads",
+      "kind": "supplier_search",
+      "id": "napa",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://www.1aauto.com/": {
+      "status": "ok",
+      "code": 200,
+      "final": "https://www.1aauto.com/",
+      "kind": "supplier",
+      "id": "1aauto",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://www.1aauto.com/search?q=2019+toyota+camry+brake+pads": {
+      "status": "error",
+      "code": 500,
+      "final": "https://www.1aauto.com/search?q=2019+toyota+camry+brake+pads",
+      "kind": "supplier_search",
+      "id": "1aauto",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://www.amazon.com/": {
+      "status": "ok",
+      "code": 200,
+      "final": "https://www.amazon.com/",
+      "kind": "supplier",
+      "id": "amazon",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://www.amazon.com/s?k=2019+toyota+camry+brake+pads&i=automotive": {
+      "status": "ok",
+      "code": 200,
+      "final": "https://www.amazon.com/s?k=2019+toyota+camry+brake+pads&i=automotive",
+      "kind": "supplier_search",
+      "id": "amazon",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://www.ebay.com/motors": {
+      "status": "blocked",
+      "code": 403,
+      "final": "https://www.ebay.com/b/Auto-Parts-and-Vehicles/6000/bn_1865334?v=1",
+      "kind": "supplier",
+      "id": "ebay",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://www.ebay.com/sch/6030/i.html?_nkw=2019+toyota+camry+brake+pads": {
+      "status": "blocked",
+      "code": 403,
+      "final": "https://www.ebay.com/sch/6030/i.html?_nkw=2019+toyota+camry+brake+pads",
+      "kind": "supplier_search",
+      "id": "ebay",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://www.car-part.com/": {
+      "status": "blocked",
+      "code": 403,
+      "final": "https://www.car-part.com/",
+      "kind": "supplier",
+      "id": "car-part",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://autoparts.toyota.com/": {
+      "status": "ok",
+      "code": 200,
+      "final": "https://autoparts.toyota.com/",
+      "kind": "supplier",
+      "id": "toyota-parts",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://www.gmparts.com/": {
+      "status": "blocked",
+      "code": 403,
+      "final": "https://www.gmparts.com/",
+      "kind": "supplier",
+      "id": "gm-parts",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://parts.ford.com/": {
+      "status": "redirected",
+      "code": 200,
+      "final": "https://www.ford.com/parts",
+      "kind": "supplier",
+      "id": "ford-parts",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    },
+    "https://store.mopar.com/": {
+      "status": "blocked",
+      "code": 403,
+      "final": "https://store.mopar.com/",
+      "kind": "supplier",
+      "id": "mopar",
+      "checkedAt": "2026-12-22T00:45:28.808Z"
+    }
+  }
+}

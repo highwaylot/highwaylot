@@ -1,0 +1,214 @@
+{
+  "systems": [
+    { "id": "brakes", "name": "Brakes", "sort": 1, "nhtsa_areas": ["Service brakes", "Parking brake"] },
+    { "id": "steering", "name": "Steering", "sort": 2, "nhtsa_areas": ["Steering"] },
+    { "id": "suspension", "name": "Suspension", "sort": 3, "nhtsa_areas": ["Suspension"] },
+    { "id": "drivetrain", "name": "Axles & drivetrain", "sort": 4, "nhtsa_areas": ["Power train"] },
+    { "id": "wheels", "name": "Wheels & hubs", "sort": 5, "nhtsa_areas": ["Wheels"] }
+  ],
+  "assemblies": [
+    { "id": "brakes/disc", "system_id": "brakes", "name": "Disc brakes", "sort": 1 },
+    { "id": "steering/linkage", "system_id": "steering", "name": "Steering linkage", "sort": 1 },
+    { "id": "suspension/front", "system_id": "suspension", "name": "Front suspension", "sort": 1 },
+    { "id": "suspension/stabilizer", "system_id": "suspension", "name": "Stabilizer (sway) bar", "sort": 2 },
+    { "id": "drivetrain/axles", "system_id": "drivetrain", "name": "Drive axles", "sort": 1 },
+    { "id": "wheels/hub", "system_id": "wheels", "name": "Hub & bearing", "sort": 1 }
+  ],
+  "components": [
+    {
+      "id": "brake-pads",
+      "assembly_id": "brakes/disc",
+      "name": "Brake pads",
+      "aka": ["disc brake pads"],
+      "positions": ["front", "rear"],
+      "published": true,
+      "summary": "The friction pads that a caliper squeezes against the rotor to stop the car. They wear with every stop and are replaced as routine maintenance.",
+      "knowledge": [
+        { "section": "symptom", "body": "Squealing when braking that gets louder as the pads wear.", "sources": ["oreilly-when-to-change-brakes", "cars-need-new-brakes"] },
+        { "section": "symptom", "body": "Vibration through the steering wheel or brake pedal when braking.", "sources": ["theaa-brake-pads-discs"] },
+        { "section": "symptom", "body": "Longer pedal travel than normal. Low brake fluid causes this too, so it needs checking rather than assuming.", "sources": ["cars-need-new-brakes"] },
+        { "section": "noise", "body": "A high squeal: most pads have a metal wear indicator that touches the rotor when about 1/16 inch of friction material is left. Not every pad has one.", "sources": ["oreilly-when-to-change-brakes"] },
+        { "section": "noise", "body": "Grinding: the friction material is gone and the metal backing plate is scraping the rotor.", "sources": ["oreilly-when-to-change-brakes", "cars-need-new-brakes"] },
+        { "section": "dtc", "body": "Pads themselves don't set trouble codes. Some cars have an electronic pad-wear sensor that turns on a dash warning instead.", "sources": ["highwaylot-note"], "basis": "internal" },
+        { "section": "cause", "body": "Normal wear: the friction material is used up a little at every stop.", "sources": ["oreilly-when-to-change-brakes"] },
+        { "section": "consequence", "body": "Driving on metal-to-metal pads damages the rotors, usually beyond resurfacing, and can damage the calipers.", "sources": ["oreilly-when-to-change-brakes", "cars-need-new-brakes"] },
+        { "section": "consequence", "body": "Braking performance drops once the pads are worn to the backing plate.", "sources": ["cars-need-new-brakes"] },
+        { "section": "diagnostic_step", "body": "Look at the pad thickness through the wheel or with the wheel off, and compare it with the new-pad thickness.", "sources": ["theaa-brake-pads-discs"] },
+        { "section": "diagnostic_step", "body": "Check the rotor surface for grooves or a lip at the edge: a grooved rotor usually needs replacing with the pads.", "sources": ["theaa-brake-pads-discs"] }
+      ],
+      "related": [
+        { "id": "wheel-bearing", "reason": "A grinding noise from one wheel can be a failing bearing rather than the brakes." }
+      ]
+    },
+    {
+      "id": "outer-tie-rod-end",
+      "assembly_id": "steering/linkage",
+      "name": "Outer tie rod end",
+      "aka": ["tie rod end", "tie rod"],
+      "positions": ["front-left", "front-right"],
+      "published": true,
+      "summary": "The ball-jointed end of the steering linkage that pushes and pulls the steering knuckle. A worn one lets the wheel move on its own.",
+      "knowledge": [
+        { "section": "symptom", "body": "Loose steering: extra play in the steering wheel and constant small corrections to stay straight.", "sources": ["repairpal-tie-rod-end", "napa-tie-rod-ends"] },
+        { "section": "symptom", "body": "The car drifts left or right when the wheel is held straight, because the worn joint throws off the alignment.", "sources": ["yourmechanic-tie-rod-end"] },
+        { "section": "symptom", "body": "Uneven wear on the front tires, such as feathering or cupping, and a shaking steering wheel.", "sources": ["yourmechanic-tie-rod-end", "napa-tie-rod-ends"] },
+        { "section": "symptom", "body": "Often no symptoms at all until it is badly worn, which is why it is checked at inspections.", "sources": ["samarins-outer-tie-rod"] },
+        { "section": "noise", "body": "A rattle or knock from the front end when driving slowly over rough pavement.", "sources": ["samarins-outer-tie-rod"] },
+        { "section": "dtc", "body": "No trouble codes: it's a mechanical joint with no sensor.", "sources": ["highwaylot-note"], "basis": "internal" },
+        { "section": "cause", "body": "A torn rubber boot lets water in, and the ball joint inside rusts and wears quickly.", "sources": ["samarins-outer-tie-rod"] },
+        { "section": "consequence", "body": "A loose or damaged outer tie rod end makes the car unsafe to drive: steering control can be lost if it separates.", "sources": ["samarins-outer-tie-rod"] },
+        { "section": "diagnostic_step", "body": "With the front wheel raised, grip the tire at 3 and 9 o'clock and push side to side. Play there points to the tie rod end.", "sources": ["samarins-outer-tie-rod", "jegs-ball-joint-vs-tie-rod"] },
+        { "section": "diagnostic_step", "body": "Inspect the boot for tears and the joint for visible movement. Ball joints, bushings and strut bearings can feel similar.", "sources": ["samarins-outer-tie-rod"] },
+        { "section": "diagnostic_step", "body": "Get a wheel alignment after replacing it.", "sources": ["samarins-outer-tie-rod"] }
+      ],
+      "related": [
+        { "id": "ball-joint", "reason": "Same kind of joint: side-to-side play points to the tie rod, up-and-down play to the ball joint." },
+        { "id": "strut-mount", "reason": "Can make similar noises when steering." }
+      ]
+    },
+    {
+      "id": "ball-joint",
+      "assembly_id": "suspension/front",
+      "name": "Ball joint",
+      "aka": ["lower ball joint", "upper ball joint"],
+      "positions": ["front-left", "front-right", "lower", "upper"],
+      "published": true,
+      "summary": "The pivot that connects the control arm to the steering knuckle, letting the wheel steer and move up and down.",
+      "knowledge": [
+        { "section": "symptom", "body": "The car wanders or drifts on its own, most noticeable at higher speeds.", "sources": ["napa-ball-joint"] },
+        { "section": "symptom", "body": "Wear on only the inner or only the outer edge of a front tire. Low tire pressure wears both edges, so check pressure first.", "sources": ["napa-ball-joint"] },
+        { "section": "symptom", "body": "Vibration through the steering wheel, seat or brake pedal.", "sources": ["repairpal-ball-joint"] },
+        { "section": "noise", "body": "A clunk or knock from the front suspension over bumps or when turning, as the loose joint moves in its socket.", "sources": ["repairpal-ball-joint", "napa-ball-joint"] },
+        { "section": "dtc", "body": "No trouble codes: it's a mechanical joint with no sensor.", "sources": ["highwaylot-note"], "basis": "internal" },
+        { "section": "cause", "body": "Wear in the ball-and-socket over time, sped up once the protective boot is damaged.", "sources": ["cars-ball-joints"] },
+        { "section": "consequence", "body": "If the wear becomes severe, the stud can separate from the housing and the car can lose steering control or the suspension can collapse.", "sources": ["repairpal-ball-joint", "napa-ball-joint"] },
+        { "section": "diagnostic_step", "body": "Raise the front, grip the tire at 12 and 6 o'clock and rock it. Movement there is a sign of a worn ball joint.", "sources": ["napa-ball-joint", "jegs-ball-joint-vs-tie-rod"] },
+        { "section": "diagnostic_step", "body": "Have it inspected promptly rather than driving on it.", "sources": ["cars-ball-joints"] }
+      ],
+      "related": [
+        { "id": "outer-tie-rod-end", "reason": "Similar symptoms; the direction of play tells them apart." },
+        { "id": "control-arm-bushing", "reason": "Both connect the control arm and both clunk when worn." }
+      ]
+    },
+    {
+      "id": "control-arm-bushing",
+      "assembly_id": "suspension/front",
+      "name": "Control arm bushing",
+      "aka": ["lower control arm bushing", "suspension bushing"],
+      "positions": ["front-left", "front-right", "front", "rear"],
+      "published": true,
+      "summary": "Rubber bushings that mount the control arm to the car's frame and soak up vibration while letting the arm pivot.",
+      "knowledge": [
+        { "section": "symptom", "body": "Vague, wandering steering.", "sources": ["cars-suspension-bushings"] },
+        { "section": "symptom", "body": "Uneven tire wear and pulling to one side when bushings are badly worn.", "sources": ["cars-suspension-bushings"] },
+        { "section": "symptom", "body": "Steering wheel vibration.", "sources": ["repairpal-control-arm-bushing"] },
+        { "section": "noise", "body": "A clunk or thump over bumps, and during hard braking when the arm shifts against its mount.", "sources": ["repairpal-control-arm-bushing", "napa-control-arm"] },
+        { "section": "dtc", "body": "No trouble codes: rubber bushings have no sensor.", "sources": ["highwaylot-note"], "basis": "internal" },
+        { "section": "cause", "body": "Rubber cracking and tearing with age, letting the arm move in its mount.", "sources": ["cars-suspension-bushings"] },
+        { "section": "consequence", "body": "The arm shifting changes the alignment, wearing tires and making the car less stable when braking.", "sources": ["repairpal-control-arm-bushing"] },
+        { "section": "diagnostic_step", "body": "Look at the bushings with the car lifted: cracked, torn or off-center rubber confirms it. Tie rods and a worn steering box can cause the same symptoms.", "sources": ["repairpal-control-arm-bushing", "cars-suspension-bushings"] }
+      ],
+      "related": [
+        { "id": "ball-joint", "reason": "Often replaced together as a complete control arm." },
+        { "id": "sway-bar-link", "reason": "Both clunk over bumps." }
+      ]
+    },
+    {
+      "id": "sway-bar-link",
+      "assembly_id": "suspension/stabilizer",
+      "name": "Sway bar end link",
+      "aka": ["stabilizer link", "anti-roll bar link", "sway bar link"],
+      "positions": ["front-left", "front-right", "rear-left", "rear-right"],
+      "published": true,
+      "summary": "Short links that connect the sway bar to the suspension, limiting body roll in corners.",
+      "knowledge": [
+        { "section": "symptom", "body": "More body roll in corners and vague steering.", "sources": ["realtruck-sway-bar-link", "delphi-anti-roll-bar-link"] },
+        { "section": "symptom", "body": "Uneven tire wear.", "sources": ["realtruck-sway-bar-link"] },
+        { "section": "noise", "body": "A rattle or clunk over even small bumps from worn ball-and-socket links.", "sources": ["realtruck-sway-bar-link", "repairpal-sway-bar-link"] },
+        { "section": "noise", "body": "Most noticeable turning into a driveway, when the body's weight shifts onto one wheel.", "sources": ["realtruck-sway-bar-link"] },
+        { "section": "noise", "body": "A squeak points more to the sway bar bushings; a thud or clunk points more to the links.", "sources": ["yourmechanic-sway-bar-link"] },
+        { "section": "dtc", "body": "No trouble codes: it's a mechanical link with no sensor.", "sources": ["highwaylot-note"], "basis": "internal" },
+        { "section": "cause", "body": "Worn sway bar bushings let the bar move more, which often wears out the links.", "sources": ["yourmechanic-sway-bar-link"] },
+        { "section": "consequence", "body": "A link that breaks completely can cause sudden steering instability. Replacing a worn link promptly is the safe choice.", "sources": ["realtruck-sway-bar-link"] },
+        { "section": "diagnostic_step", "body": "With the car safely on jack stands, wiggle the sway bar and links by hand to feel for play.", "sources": ["realtruck-sway-bar-link"] },
+        { "section": "diagnostic_step", "body": "Struts and strut mounts can make similar noises, so confirm the link is loose before replacing it.", "sources": ["realtruck-sway-bar-link"] }
+      ],
+      "related": [
+        { "id": "strut-mount", "reason": "Can make similar noises over bumps." },
+        { "id": "control-arm-bushing", "reason": "Both clunk over bumps." }
+      ]
+    },
+    {
+      "id": "strut-mount",
+      "assembly_id": "suspension/front",
+      "name": "Strut mount & bearing",
+      "aka": ["strut bearing", "strut mount", "top mount"],
+      "positions": ["front-left", "front-right"],
+      "published": true,
+      "summary": "The mount at the top of the front strut. Its bearing lets the strut turn with the steering.",
+      "knowledge": [
+        { "section": "symptom", "body": "Stiff, jerky or binding steering, especially at low speed.", "sources": ["testingautos-strut-mounts", "repairpal-strut-bearing"] },
+        { "section": "symptom", "body": "Uneven tire wear, poor alignment and vibration through the steering.", "sources": ["repairpal-strut-bearing"] },
+        { "section": "noise", "body": "Knocking, clunking, popping or squeaking when steering at low speed or over bumps.", "sources": ["repairpal-strut-bearing"] },
+        { "section": "noise", "body": "A squeak from the top of the strut while turning is often one of the first signs.", "sources": ["youcanic-strut-mount"] },
+        { "section": "dtc", "body": "No trouble codes: it's a mechanical mount with no sensor.", "sources": ["highwaylot-note"], "basis": "internal" },
+        { "section": "cause", "body": "The bearing's grease dries out, or the bearing corrodes and wears.", "sources": ["testingautos-strut-mounts"] },
+        { "section": "diagnostic_step", "body": "Turn the steering wheel back and forth while someone listens at the top of each strut, and compare both sides.", "sources": ["youcanic-strut-mount"] },
+        { "section": "diagnostic_step", "body": "Rule out the usual look-alikes: coil spring, ball joints, control arm bushings, CV joints, tie rods and sway bar bushings.", "sources": ["mechanicbase-popping-turning"] },
+        { "section": "diagnostic_step", "body": "Get a wheel alignment after replacing it.", "sources": ["repairpal-strut-bearing"] }
+      ],
+      "related": [
+        { "id": "sway-bar-link", "reason": "Can make similar noises over bumps." },
+        { "id": "outer-tie-rod-end", "reason": "Can feel similar when steering." }
+      ]
+    },
+    {
+      "id": "cv-axle",
+      "assembly_id": "drivetrain/axles",
+      "name": "CV axle & joint",
+      "aka": ["CV joint", "half shaft", "drive axle", "CV boot"],
+      "positions": ["front-left", "front-right", "rear-left", "rear-right"],
+      "published": true,
+      "summary": "The shaft that drives a wheel while it steers and moves up and down. Constant-velocity (CV) joints at each end are sealed in rubber boots full of grease.",
+      "knowledge": [
+        { "section": "symptom", "body": "Grease on the inside edge of the tire or under the car, thrown from a torn boot.", "sources": ["yourmechanic-cv-boot"] },
+        { "section": "symptom", "body": "Vibration while driving.", "sources": ["yourmechanic-cv-axle"] },
+        { "section": "noise", "body": "A rhythmic clicking or popping when turning, loudest at low speed and during tight turns.", "sources": ["yourmechanic-cv-axle", "repairpal-cv-axle"] },
+        { "section": "dtc", "body": "No trouble codes: the axle has no sensor.", "sources": ["highwaylot-note"], "basis": "internal" },
+        { "section": "cause", "body": "A torn boot lets grease out and dirt and water in. In wet or salted climates a ripped boot can ruin even a good joint in under a month.", "sources": ["yourmechanic-cv-boot"] },
+        { "section": "cause", "body": "The click comes from worn bearings and races inside the joint; the torn boot is how they got worn.", "sources": ["repairpal-cv-axle"] },
+        { "section": "consequence", "body": "A clicking joint is already worn and can't be repaired, only replaced. Left alone it can eventually come apart.", "sources": ["yourmechanic-cv-axle"] },
+        { "section": "diagnostic_step", "body": "Inspect both boots on each axle for cracks, tears and thrown grease.", "sources": ["haynes-cv-boots"] },
+        { "section": "diagnostic_step", "body": "A freshly torn boot caught early may only need a new boot and grease; once the joint clicks, replace the axle.", "sources": ["yourmechanic-cv-boot", "haynes-cv-boots"] }
+      ],
+      "related": [
+        { "id": "wheel-bearing", "reason": "Both can make noise that changes with speed and turning." },
+        { "id": "strut-mount", "reason": "Popping when turning can come from either." }
+      ]
+    },
+    {
+      "id": "wheel-bearing",
+      "assembly_id": "wheels/hub",
+      "name": "Wheel bearing & hub",
+      "aka": ["hub assembly", "wheel hub", "hub bearing"],
+      "positions": ["front-left", "front-right", "rear-left", "rear-right"],
+      "published": true,
+      "summary": "The sealed bearing that the wheel spins on. On most modern cars it comes as a hub assembly, often with the ABS wheel speed sensor or its tone ring built in.",
+      "knowledge": [
+        { "section": "symptom", "body": "Vibration through the steering wheel or floor, play in the wheel, uneven tire wear or pulling to one side.", "sources": ["oreilly-wheel-bearing", "kbb-wheel-bearings"] },
+        { "section": "symptom", "body": "An ABS warning light, sometimes with traction or stability control warnings, when bearing play upsets the wheel speed signal.", "sources": ["identifix-wheel-bearing"] },
+        { "section": "noise", "body": "A low hum or growl from one wheel that rises with road speed. It often changes when you steer left or right, which helps find the bad side.", "sources": ["oreilly-wheel-bearing", "kbb-wheel-bearings"] },
+        { "section": "noise", "body": "Grinding or clicking in more advanced cases.", "sources": ["kbb-wheel-bearings"] },
+        { "section": "dtc", "body": "Wheel speed sensor codes for that corner (chassis C-codes; the exact numbers vary by manufacturer), when the sensor or tone ring is part of the hub.", "sources": ["identifix-wheel-bearing"] },
+        { "section": "cause", "body": "Wear and play in the bearing, or corrosion inside it.", "sources": ["identifix-wheel-bearing"] },
+        { "section": "diagnostic_step", "body": "Raise the car and rock the wheel to check for play.", "sources": ["oreilly-wheel-bearing"] },
+        { "section": "diagnostic_step", "body": "If the ABS light is on, read the code and check the bearing before replacing the sensor: a worn bearing is often misdiagnosed as a bad sensor.", "sources": ["identifix-wheel-bearing"] },
+        { "section": "diagnostic_step", "body": "A hum alone doesn't confirm it: CV axles and tires can make similar noise, so trace it to the wheel.", "sources": ["kbb-wheel-bearings"] }
+      ],
+      "related": [
+        { "id": "cv-axle", "reason": "Both can make noise that changes with speed." },
+        { "id": "brake-pads", "reason": "Grinding from one wheel can be either." }
+      ]
+    }
+  ]
+}
