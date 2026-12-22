@@ -13,6 +13,7 @@ import { Badge as UiBadge } from "@/components/ui/badge";
 import { cn } from "cn";
 import { PartsHub, PartsSymptom, PartsComponent, PartsVehicle } from "./PartsLot.jsx";
 import { PartsAdmin } from "./PartsFeedback.jsx";
+import { GarageButton, GaragePage, LotCarStrip } from "./lot/Garage.jsx";
 
 // Category URL slugs — explicit map for body types (not naive lowercasing,
 // since "Van/Minivan" has a slash that isn't a valid URL path segment on its
@@ -821,7 +822,7 @@ function ThemeToggle({ className }) {
 function TopBar() {
   const { pathname } = useLocation();
   return (
-    <header className="flex h-16 items-center border-b bg-background">
+    <header className="flex min-h-16 items-center border-b bg-background py-2 sm:py-0">
       <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center gap-x-6 gap-y-2 px-5">
         <Link to="/" aria-label="HIGHWAYLOT home" className="flex items-center gap-2 no-underline">
           <svg viewBox="0 0 32 34" className="h-7 w-[26px] shrink-0">
@@ -835,7 +836,10 @@ function TopBar() {
           <NavLink label="wikiLOT" to="/wikilot" active={pathname.startsWith("/wikilot")} />
           <NavLink label="partsLOT" to="/parts" active={pathname.startsWith("/parts")} />
         </nav>
-        <ThemeToggle className="ml-auto" />
+        <div className="ml-auto flex items-center gap-1.5">
+          <GarageButton />
+          <ThemeToggle />
+        </div>
       </div>
     </header>
   );
@@ -4870,6 +4874,7 @@ function GuidePage() {
             <h2 id="hl-short-answer" className="mb-1 text-xs font-semibold uppercase tracking-wide text-primary-text">Short answer</h2>
             <p className="leading-relaxed text-foreground">{shortAnswer}</p>
           </section>
+          <LotCarStrip make={makeSlug} model={modelSlug} label={`${make} ${entry.label}`} className="mb-7" />
           <div className="mb-7 flex flex-wrap gap-3">
             <GuideStat icon={<DollarSign size={13} />} label="New, typical" value={`$${maxPrice.toLocaleString()}`} />
             {BRAND_REPAIR_COST[make] && (
@@ -5275,6 +5280,7 @@ export default function App() {
         <Route path="/wikilot" element={<GuideIndex />} />
         <Route path="/wikilot/:make" element={<GuideMake />} />
         <Route path="/wikilot/:make/:model" element={<GuidePage />} />
+        <Route path="/garage" element={<GaragePage />} />
         <Route path="/parts" element={<PartsHub />} />
         <Route path="/parts/symptoms/:slug" element={<PartsSymptom />} />
         <Route path="/parts/components/:slug" element={<PartsComponent />} />
