@@ -35,21 +35,82 @@ async function submitFeedback(row) {
 }
 
 // ---------- search (hub) ----------
-const STOP = new Set(["the", "my", "a", "an", "and", "or", "of", "on", "in", "when", "is", "it", "car", "bad", "noise", "sound", "what", "how", "to", "i", "from", "with", "at"]);
-const stem = (w) => w.replace(/(ing|ed|es|s)$/, "");
-const words = (q) => q.toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter((w) => w.length > 1 && !STOP.has(w)).map(stem).filter(Boolean);
+// Built to catch how people actually talk: owner wording mined from NHTSA
+// complaints is in the index, everyday words map to the terms we use
+// (whine → hum, thud → clunk, shake → vibration), and small typos still
+// match ("wheel baring", "clunkk").
+const STOP = new Set(["the", "my", "a", "an", "and", "or", "of", "on", "in", "when", "is", "it", "car", "bad", "noise", "sound", "what", "how", "to", "i", "from", "with", "at", "im", "its", "there", "this", "that", "makes", "making", "get", "gets", "getting", "like", "kind", "some", "very", "really", "now", "just", "up", "down", "go", "going", "over", "while", "after", "start", "started", "left", "right", "side"]);
+const stem = (w) => w.replace(/(ing|ed|es|s|y)$/, "");
+const SYN = {
+  whin: ["hum", "whin"], howl: ["hum"], roar: ["hum"], drone: ["hum"], growl: ["hum"], wom: ["hum"], hum: ["hum"],
+  thud: ["clunk"], knock: ["clunk", "knock"], bang: ["clunk"], pop: ["clunk", "pop"], clank: ["clunk"], thump: ["clunk"], clunk: ["clunk"], rattl: ["clunk", "rattl"],
+  tick: ["click"], snap: ["click"], click: ["click"], crack: ["click"],
+  squeak: ["squeal", "squeak"], screech: ["squeal"], squeal: ["squeal"], chirp: ["squeal"],
+  grind: ["grind"], scrap: ["grind"], metal: ["grind", "metal"],
+  shak: ["vibrat"], shimm: ["vibrat"], wobbl: ["vibrat", "loose"], vibrat: ["vibrat"], shudder: ["vibrat"],
+  pull: ["pull", "wander"], drift: ["wander", "pull"], wander: ["wander"], loos: ["loose"], sloppy: ["loose"], play: ["loose", "play"],
+  stop: ["brak"], pedal: ["brak"], brak: ["brak"],
+  turn: ["turn"], corner: ["turn"], steer: ["steer", "turn"], uturn: ["turn"], park: ["turn"],
+  bump: ["bump"], pothol: ["bump"], rough: ["bump"], speedbump: ["bump"], dip: ["bump"],
+  accelerat: ["speed"], highway: ["speed"], faster: ["speed"], speed: ["speed"], mph: ["speed"],
+  tire: ["wheel"], wheel: ["wheel"],
+};
+const raw = (q) => q.toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter((w) => w.length > 1 && !STOP.has(w));
 const INDEX = [
   ...SYMPTOMS.map((s) => ({ kind: "Symptom", title: s.title, to: `/parts/symptoms/${s.id}`, hay: `${s.title} ${(s.owner_words?.phrases || []).join(" ")} ${s.summary} ${s.causes.map((c) => c.tell).join(" ")}`.toLowerCase(), strong: `${s.title} ${(s.owner_words?.phrases || []).join(" ")}`.toLowerCase() })),
   ...COMPONENTS.map((c) => ({ kind: "Part", title: c.name, to: `/parts/components/${c.id}`, hay: `${c.name} ${(c.aka || []).join(" ")} ${c.summary} ${c.knowledge.filter((k) => ["symptom", "noise"].includes(k.section)).map((k) => k.body).join(" ")}`.toLowerCase(), strong: `${c.name} ${(c.aka || []).join(" ")}`.toLowerCase() })),
 ];
+// Every word in the index, so a misspelled query word can be matched to
+// the nearest real one (one letter off for 4–6 letters, two for longer).
+const VOCAB = new Set(INDEX.flatMap((it) => it.hay.split(/[^a-z0-9]+/)).filter((w) => w.length > 3));
+function near(a, b, max) {
+  if (Math.abs(a.length - b.length) > max) return false;
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    let rowMin = i;
+    for (let j = 1; j <= b.length; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      rowMin = Math.min(rowMin, cur[j]);
+    }
+    if (rowMin > max) return false;
+    prev = cur;
+  }
+  return prev[b.length] <= max;
+}
+const variants = new Map();
+// A query word becomes the set of index words it can stand for: itself
+// (stemmed), its everyday synonyms, and, if it's not a real word in the
+// index, the nearest real words by spelling.
+function expand(r) {
+  if (variants.has(r)) return variants.get(r);
+  const w = stem(r);
+  const out = new Set();
+  let typo = false;
+  if (r.length >= 4 && !VOCAB.has(r)) {
+    const max = r.length > 6 ? 2 : 1;
+    for (const v of VOCAB) if (near(r, v, max)) { out.add(stem(v)); typo = true; }
+  }
+  if (!typo && w) out.add(w);
+  for (const [k, v] of Object.entries(SYN)) if (w.startsWith(k) || (k.startsWith(w) && w.length >= 4)) v.forEach((x) => out.add(x));
+  if (!out.size && w) out.add(w);
+  const list = [...out];
+  variants.set(r, list);
+  return list;
+}
 export function searchParts(q) {
-  const ws = words(q);
-  if (!ws.length) return [];
+  const rs = raw(q);
+  if (!rs.length) return [];
+  const sets = rs.map(expand);
   return INDEX
     .map((it) => {
-      const hits = ws.filter((w) => it.hay.includes(w)).length;
-      const strong = ws.filter((w) => (it.strong || it.title.toLowerCase()).includes(w)).length;
-      return { it, score: hits === ws.length ? 2 + strong : hits / ws.length >= 0.5 ? hits / ws.length + strong : 0 };
+      const strongText = it.strong || it.title.toLowerCase();
+      const hits = sets.filter((vs) => vs.some((v) => it.hay.includes(v))).length;
+      const strong = sets.filter((vs) => vs.some((v) => strongText.includes(v))).length;
+      const base = hits === rs.length ? 2 + strong : hits / rs.length >= 0.5 ? hits / rs.length + strong : 0;
+      // Plain-language queries usually describe a symptom: on a tie, the
+      // symptom guide comes first.
+      return { it, score: base && (base + (it.kind === "Symptom" ? 0.25 : 0)) };
     })
     .filter((r) => r.score > 0)
     .sort((a, b) => b.score - a.score)
@@ -57,11 +118,14 @@ export function searchParts(q) {
     .map((r) => r.it);
 }
 
-export function PartsSearch({ car }) {
+export function PartsSearch({ car, big }) {
   const [q, setQ] = useState("");
   const [submitted, setSubmitted] = useState("");
   const [logged, setLogged] = useState(false);
-  const results = useMemo(() => (submitted ? searchParts(submitted) : []), [submitted]);
+  // Results update as you type; pressing Search records the query.
+  const live = q.trim().length >= 3 ? q.trim() : "";
+  const shown = live || submitted;
+  const results = useMemo(() => (shown ? searchParts(shown) : []), [shown]);
   const onSubmit = (e) => {
     e.preventDefault();
     const query = q.trim();
@@ -80,27 +144,27 @@ export function PartsSearch({ car }) {
       <form role="search" onSubmit={onSubmit} className="flex gap-2">
         <label htmlFor="parts-q" className="sr-only">Describe the problem or name the part</label>
         <div className="relative flex-1">
-          <Search size={16} aria-hidden className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
-          <input id="parts-q" value={q} onChange={(e) => setQ(e.target.value)} placeholder="e.g. clunk over bumps, or wheel bearing" className={cn(field, "mt-0 pl-9")} autoComplete="off" />
+          <Search size={big ? 18 : 16} aria-hidden className={cn("pointer-events-none absolute top-1/2 -translate-y-1/2 text-muted-foreground", big ? "left-4" : "left-3")} />
+          <input id="parts-q" value={q} onChange={(e) => setQ(e.target.value)} placeholder="e.g. clunk when I turn, or wheel bearing" className={cn(field, "mt-0", big ? "h-14 rounded-xl pl-11 text-base shadow-sm" : "pl-9")} autoComplete="off" />
         </div>
-        <button type="submit" className={buttonVariants({ variant: "default" })}>Search</button>
+        <button type="submit" className={cn(buttonVariants({ variant: "default" }), big && "h-14 rounded-xl px-6 text-base")}>Search</button>
       </form>
-      {submitted && (
+      {shown && (
         <div aria-live="polite" className="mt-3">
           {results.length ? (
             <ul className="divide-y rounded-lg border bg-card">
               {results.map((r) => (
                 <li key={r.to}>
                   <Link to={r.to} className="flex items-center justify-between gap-3 px-4 py-3 text-sm text-foreground no-underline hover:text-primary-text">
-                    <span><span className="mr-2 font-mono text-xs uppercase tracking-wider text-muted-foreground">{r.kind}</span>{r.title}</span>
+                    <span><span className="mr-2 rounded bg-muted px-1.5 py-0.5 text-xs text-foreground">{r.kind}</span>{r.title}</span>
                     <ArrowRight size={14} aria-hidden className="text-muted-foreground" />
                   </Link>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="rounded-lg border border-dashed px-4 py-3 text-sm text-muted-foreground">
-              Nothing for “{submitted}” yet. {logged ? "We've noted the search, so it helps decide what we cover next." : "We cover steering, suspension, brakes, axles and wheel bearings so far."} Try a symptom below.
+            <p className="rounded-lg border border-dashed bg-card px-4 py-3 text-sm text-muted-foreground">
+              Nothing for “{shown}” yet. {logged ? "We've noted the search, so it helps decide what we cover next." : "We cover steering, suspension, brakes, axles and wheel bearings so far."} Try a symptom below.
             </p>
           )}
         </div>

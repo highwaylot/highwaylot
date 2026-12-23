@@ -8,7 +8,7 @@
 // shared LOT garage (src/lot/garage.js). UI pieces come from src/lot/ui.jsx.
 import React, { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { ArrowRight, AudioWaveform, Bookmark, BookmarkCheck, Check, ExternalLink, Layers, Search, ShieldCheck, ShieldQuestion } from "lucide-react";
+import { ArrowRight, AudioWaveform, BookCheck, Bookmark, BookmarkCheck, Check, CircleDot, Cog, Disc3, ExternalLink, Layers, LifeBuoy, MoveVertical, Scale, Search, ShieldCheck, ShieldQuestion, Store, Wrench } from "lucide-react";
 import { cn } from "cn";
 import { track } from "./lot/track.js";
 import { buttonVariants } from "@/components/ui/button";
@@ -252,90 +252,118 @@ function RetailerDirectory({ car, setCar, component }) {
 }
 
 // ---------- symptom explorer ----------
+// Which symptoms name a part as a cause, for the systems tool.
+const SYMPTOMS_OF = {};
+for (const s of SYMPTOMS) for (const c of s.causes) (SYMPTOMS_OF[c.component] ||= []).push(s);
+const SYSTEM_ICON = { brakes: Disc3, steering: LifeBuoy, suspension: MoveVertical, drivetrain: Cog, wheels: CircleDot };
+const SYSTEM_BLURB = {
+  brakes: "Squeal, grind, pulsing pedal, longer stops.",
+  steering: "Wander, play in the wheel, clunks when you turn.",
+  suspension: "Clunks over bumps, sway, a loose or bouncy ride.",
+  drivetrain: "Clicks on tight turns, vibration as you speed up.",
+  wheels: "A hum or growl that rises with speed.",
+};
+
 function SymptomExplorer({ car, compact }) {
-  const [sel, setSel] = useState(null);
-  const s = SYMPTOMS.find((x) => x.id === sel);
+  const [sel, setSel] = useState(SYMPTOMS[0]?.id);
+  const s = SYMPTOMS.find((x) => x.id === sel) || SYMPTOMS[0];
   return (
-    <div>
-      <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3" role="group" aria-label="Choose a symptom">
+    <div className="grid gap-4 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)]">
+      <div className="flex flex-col gap-1.5" role="tablist" aria-label="Choose a symptom" aria-orientation="vertical">
         {SYMPTOMS.map((x) => (
-          <button key={x.id} type="button" aria-pressed={sel === x.id} aria-controls="symptom-result" onClick={() => setSel(sel === x.id ? null : x.id)}
-            className={cn("flex items-center gap-2.5 rounded-lg border px-3.5 py-3 text-left text-sm font-medium transition-colors",
-              sel === x.id ? "border-foreground bg-foreground text-background" : "bg-card text-foreground hover:border-foreground/40")}>
-            <AudioWaveform size={15} aria-hidden className={cn("shrink-0", sel === x.id ? "text-primary" : "text-muted-foreground")} />
+          <button key={x.id} type="button" role="tab" aria-selected={s.id === x.id} aria-controls="symptom-result" onClick={() => setSel(x.id)}
+            className={cn("flex min-h-12 items-center gap-3 rounded-lg border px-3.5 py-2.5 text-left text-sm font-medium transition-colors",
+              s.id === x.id ? "border-primary bg-primary/10 text-foreground" : "bg-card text-foreground hover:border-foreground/40")}>
+            <AudioWaveform size={16} aria-hidden className={cn("shrink-0", s.id === x.id ? "text-primary-text" : "text-muted-foreground")} />
             <span className="min-w-0 flex-1">{x.title}</span>
-            <span className="font-mono text-xs opacity-60">{x.causes.length}</span>
+            <span className="text-xs text-muted-foreground">{x.causes.length} causes</span>
           </button>
         ))}
       </div>
-      <div id="symptom-result" aria-live="polite">
-        {s ? (
-          <div className="mt-3 rounded-lg border bg-card p-4">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="font-heading font-semibold text-foreground">{s.title}{carEntry(car) && <span className="font-normal text-muted-foreground"> · {carLabel(car)}</span>}</h3>
-              <Link to={`/parts/symptoms/${s.id}`} className="text-xs underline underline-offset-2">Full guide with sources</Link>
-            </div>
-            <p className="mt-1 text-sm text-muted-foreground">{s.summary}</p>
-            <ol className="mt-3 divide-y border-t">
-              {s.causes.slice().sort((a, b) => b.likelihood - a.likelihood).map((c) => (
-                <li key={c.component}>
-                  <Link to={`/parts/components/${c.component}`} className="group grid grid-cols-[auto_1fr_auto] items-center gap-3 py-2.5 no-underline">
-                    <Meter level={c.likelihood} label={LIKELIHOOD[c.likelihood]} />
-                    <span className="min-w-0">
-                      <span className="block text-sm font-medium text-foreground group-hover:underline">{COMPONENT[c.component].name}</span>
-                      {!compact && <span className="block text-xs text-muted-foreground">{c.tell}</span>}
-                    </span>
-                    <ArrowRight size={14} aria-hidden className="text-muted-foreground" />
-                  </Link>
-                </li>
-              ))}
-            </ol>
-            <p className="mt-2 text-xs text-muted-foreground">Common causes from repair publishers, not a diagnosis. Have steering, suspension and brake faults checked.</p>
-          </div>
-        ) : <p className="mt-3 text-sm text-muted-foreground">Pick what you're noticing to see the parts that usually cause it.</p>}
+      <div id="symptom-result" role="tabpanel" aria-live="polite" className="rounded-xl border bg-card p-5">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 className="font-heading text-lg font-semibold text-foreground">{s.title}</h3>
+          {carEntry(car) && <span className="text-xs text-muted-foreground">{carLabel(car)}</span>}
+        </div>
+        <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{s.summary}</p>
+        <ol className="mt-4 divide-y border-y">
+          {s.causes.slice().sort((a, b) => b.likelihood - a.likelihood).map((c) => (
+            <li key={c.component}>
+              <Link to={`/parts/components/${c.component}`} className="group grid grid-cols-[auto_1fr_auto] items-center gap-3 py-3 no-underline">
+                <Meter level={c.likelihood} label={LIKELIHOOD[c.likelihood]} />
+                <span className="min-w-0">
+                  <span className="block text-sm font-medium text-foreground group-hover:underline">{COMPONENT[c.component].name}</span>
+                  {!compact && <span className="block text-xs text-muted-foreground">{c.tell}</span>}
+                </span>
+                <ArrowRight size={14} aria-hidden className="text-muted-foreground" />
+              </Link>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <p className="max-w-sm text-xs text-muted-foreground">Common causes from repair publishers, not a diagnosis.</p>
+          <Link to={`/parts/symptoms/${s.id}`} className={cn(buttonVariants({ variant: "outline", size: "sm" }), "no-underline")}>Full guide with sources <ArrowRight size={14} aria-hidden /></Link>
+        </div>
       </div>
     </div>
   );
 }
 
 // ---------- systems index ----------
+// The parts map: every system as a full card, every part with what it does
+// and the symptoms that point to it. Static on purpose, so it reads whole.
 function SystemsIndex({ flagged = {}, onPick }) {
   const [q, setQ] = useState("");
   const needle = q.trim().toLowerCase();
-  const match = (c) => !needle || `${c.name} ${(c.aka || []).join(" ")}`.toLowerCase().includes(needle);
-  const systems = SYSTEMS.map((s) => ({ ...s, shown: s.comps.filter(match) })).filter((s) => s.shown.length || (!needle && s.comps.length));
+  const match = (c) => !needle || `${c.name} ${(c.aka || []).join(" ")} ${c.summary} ${(SYMPTOMS_OF[c.id] || []).map((s) => s.title).join(" ")}`.toLowerCase().includes(needle);
+  const systems = SYSTEMS.map((s) => ({ ...s, shown: s.comps.filter(match) })).filter((s) => s.shown.length);
   return (
     <div>
-      <label className="relative mb-3 block max-w-sm">
+      <label className="relative mb-4 block max-w-md">
         <span className="sr-only">Filter parts</span>
         <Search size={15} aria-hidden className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Filter ${PUBLISHED.length} parts`} className={cn(fieldClass, "pl-9")} />
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Filter ${PUBLISHED.length} parts by name or symptom`} className={cn(fieldClass, "pl-9")} />
       </label>
       {systems.length ? (
-        <div className="grid gap-3 sm:grid-cols-2">
-          {systems.map((sys) => (
-            <div key={sys.id} className="rounded-lg border bg-card px-4 pb-1 pt-3.5">
-              <div className="flex items-center justify-between gap-2 border-b pb-2.5">
-                <h3 className="font-heading text-sm font-semibold text-foreground">{sys.name}</h3>
-                <span className="flex items-center gap-2">
+        <div className="gap-4 md:columns-2">
+          {systems.map((sys) => {
+            const Icon = SYSTEM_ICON[sys.id] || Layers;
+            return (
+              <div key={sys.id} className="mb-4 break-inside-avoid overflow-hidden rounded-xl border bg-card">
+                <div className="flex items-center gap-3 border-b bg-muted/50 px-4 py-3.5">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-primary text-[#1B2431]"><Icon size={20} aria-hidden /></span>
+                  <span className="min-w-0 flex-1">
+                    <span className="flex items-center gap-2">
+                      <h3 className="font-heading text-base font-semibold text-foreground">{sys.name}</h3>
+                      <span className="text-xs text-muted-foreground">{sys.comps.length} {sys.comps.length === 1 ? "part" : "parts"}</span>
+                    </span>
+                    <span className="block text-xs text-muted-foreground">{SYSTEM_BLURB[sys.id]}</span>
+                  </span>
                   {flagged[sys.id] > 0 && <StatusPill tone="warn">Owner reports · {flagged[sys.id]} yr</StatusPill>}
-                  <span className="font-mono text-xs text-muted-foreground">{sys.comps.length}</span>
-                </span>
+                </div>
+                <ul className="divide-y">
+                  {sys.shown.map((c) => (
+                    <li key={c.id}>
+                      <Link to={`/parts/components/${c.id}`} onClick={onPick} className="group flex items-start gap-3 px-4 py-3 no-underline hover:bg-muted/40">
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-sm font-semibold text-foreground group-hover:underline">{c.name}</span>
+                          <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">{c.summary}</span>
+                          {SYMPTOMS_OF[c.id]?.length > 0 && (
+                            <span className="mt-1.5 flex flex-wrap gap-1">
+                              {SYMPTOMS_OF[c.id].map((s) => <span key={s.id} className="rounded border px-1.5 py-0.5 text-[11px] text-foreground/80">{s.title}</span>)}
+                            </span>
+                          )}
+                        </span>
+                        <ArrowRight size={15} aria-hidden className="mt-0.5 shrink-0 text-muted-foreground" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <ul>
-                {sys.shown.map((c) => (
-                  <li key={c.id} className="border-b last:border-0">
-                    <Link to={`/parts/components/${c.id}`} onClick={onPick} className="group flex items-center justify-between gap-3 py-2.5 text-sm text-foreground no-underline">
-                      <span className="group-hover:underline">{c.name}</span><ArrowRight size={14} aria-hidden className="text-muted-foreground" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+            );
+          })}
         </div>
       ) : <p className="text-sm text-muted-foreground">No part matches “{q}”. Try the search above, or a symptom.</p>}
-      <p className="mt-2 text-xs text-muted-foreground">NHTSA complaint areas mapped: {SYSTEMS.map((s) => `${s.name} → ${s.nhtsa_areas.join(", ")}`).join(" · ")}.</p>
     </div>
   );
 }
@@ -357,78 +385,89 @@ export function PartsHub() {
         mainEntity: { "@type": "ItemList", itemListElement: [...SYMPTOMS.map((s) => [s.title, `/parts/symptoms/${s.id}`]), ...PUBLISHED.map((c) => [c.name, `/parts/components/${c.id}`])].map(([name, p], i) => ({ "@type": "ListItem", position: i + 1, name, url: `${SITE_URL}${p}` })) },
       }} />
 
+      {/* Header: the question people actually arrive with, and the search
+          box to answer it, front and center. */}
       <div className="border-b bg-muted/40">
-        <div className="mx-auto grid max-w-5xl gap-8 px-5 py-10 sm:py-14 lg:grid-cols-[1.1fr_1fr] lg:items-center">
-          <div>
-            <Kicker className="mb-3">partsLOT · the parts reference</Kicker>
-            <h1 className="font-heading text-4xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-5xl">Find the part<br /><span className="text-muted-foreground">through the problem.</span></h1>
-            <p className="mt-4 max-w-md text-[15px] leading-relaxed text-muted-foreground">Start with the noise or feeling, see what usually causes it and how to check, then find the part for your car. Every fact links to its source. We don't sell parts.</p>
+        <div className="mx-auto max-w-3xl px-5 py-12 text-center sm:py-16">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border bg-background px-3 py-1 text-xs font-medium text-foreground">
+            <span className="h-2 w-2 rounded-full bg-primary" aria-hidden />partsLOT
           </div>
-          <figure className="m-0">
-            <div className="overflow-hidden rounded-lg border bg-[#111] dark:border-transparent">
-              <img src="/parts/illustration-cv-joint-960.webp" srcSet="/parts/illustration-cv-joint-960.webp 960w, /parts/illustration-cv-joint.webp 1536w" sizes="(min-width: 1024px) 460px, 100vw"
-                width="960" height="640" alt="Illustration of a CV axle joint and a ball bearing on a dark background" className="block aspect-[3/2] h-auto w-full object-cover" fetchpriority="high" />
-            </div>
-            <figcaption className="mt-1.5 font-mono text-xs uppercase tracking-wider text-muted-foreground">Illustration · CV joint and bearing · not a specific part</figcaption>
-          </figure>
+          <h1 className="font-heading text-4xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-6xl">What's your car doing?</h1>
+          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">Describe the noise or feeling in your own words. We'll show the part that usually causes it, how to check it, and where to buy it. Every fact is sourced, and we don't sell parts.</p>
+          <div className="mx-auto mt-7 max-w-xl text-left"><PartsSearch car={car} big /></div>
+          <div className="mt-4 flex flex-wrap justify-center gap-2">
+            {SYMPTOMS.slice(0, 4).map((s) => (
+              <Link key={s.id} to={`/parts/symptoms/${s.id}`} className="rounded-full border bg-background px-3 py-1.5 text-xs text-foreground no-underline hover:border-foreground/40">{s.title}</Link>
+            ))}
+          </div>
         </div>
       </div>
 
       <div className="mx-auto max-w-5xl px-5">
-        {/* The vehicle is the centerpiece: everything below follows it. */}
-        <section aria-labelledby="hub-car" className="-mt-px rounded-b-lg border border-t-0 bg-card p-4 sm:p-5">
-          <div className="grid gap-4 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)] md:items-center">
-            <div>
-              <Kicker>Your vehicle</Kicker>
-              <h2 id="hub-car" className="mt-1 font-heading text-xl font-semibold text-foreground">{g ? carLabel(car) : "Start with what you drive."}</h2>
-              <p className="text-xs text-muted-foreground">{g ? "Saved in your garage on this device." : "Optional. Saved in your garage on this device."} Fit is checked separately.</p>
-            </div>
-            <div>
-              <CarPicker car={car} onChange={setCar} />
-              <GarageSwitcher className="mt-2.5" />
-            </div>
+        {/* The vehicle: centered, on its own, everything below follows it. */}
+        <section aria-labelledby="hub-car" className="mx-auto -mt-6 max-w-2xl rounded-xl border-2 border-primary bg-card p-5 text-center shadow-sm sm:p-6">
+          <div className="text-xs font-medium text-primary-text">Your car</div>
+          <h2 id="hub-car" className="mt-1 font-heading text-2xl font-semibold text-foreground">{g ? carLabel(car) : "Start with what you drive"}</h2>
+          <p className="mt-1 text-xs text-muted-foreground">{g ? "Saved in your garage on this device. Fit is checked separately." : "Optional. Tailors problem areas and store links. Saved on this device."}</p>
+          <div className="mx-auto mt-4 max-w-xl text-left">
+            <CarPicker car={car} onChange={setCar} />
+            <GarageSwitcher className="mt-2.5" />
           </div>
           {g && (
-            <div className="mt-4 flex flex-wrap gap-2 border-t pt-4">
+            <div className="mt-4 flex flex-wrap justify-center gap-2 border-t pt-4">
               <button type="button" onClick={() => navigate(`/parts/${car.make}/${car.model}`)} className={buttonVariants({ variant: "default" })}>Open {g.make} {g.label} reference <ArrowRight size={14} aria-hidden /></button>
               <Link to="/garage" className={cn(buttonVariants({ variant: "outline" }), "no-underline")}>Garage</Link>
             </div>
           )}
         </section>
 
-        <div className="mt-8 grid gap-3 sm:grid-cols-2">
-          {[["#symptoms", AudioWaveform, "Follow a symptom", "Connect a noise, feeling or change to the parts that usually cause it."], ["#systems", Layers, "Explore by system", `${SYSTEMS.map((s) => s.name.split(" ")[0]).join(", ")}.`]].map(([href, Icon, title, text]) => (
-            <a key={href} href={href} className="hl-listing-card group flex items-center gap-4 rounded-lg border bg-card p-4 no-underline">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-md border bg-muted text-foreground"><Icon size={20} aria-hidden /></span>
-              <span className="min-w-0 flex-1"><span className="block font-heading font-semibold text-foreground">{title}</span><span className="block text-sm text-muted-foreground">{text}</span></span>
-              <ArrowRight size={16} aria-hidden className="text-muted-foreground transition-transform group-hover:translate-x-0.5" />
-            </a>
-          ))}
-        </div>
-
-        <div className="py-10">
-          <section id="symptoms" className="scroll-mt-6">
-            <SectionRule n={1} title="What are you noticing?" lede="Search in your own words, or pick a symptom to see the usual causes." />
-            <div className="mb-4"><PartsSearch car={car} /></div>
-            <SymptomExplorer car={car} />
-            <nav aria-label="Symptom guides" className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
-              <span>Full guides:</span>
-              {SYMPTOMS.map((s) => <Link key={s.id} to={`/parts/symptoms/${s.id}`} className="underline underline-offset-2 hover:text-foreground">{s.title}</Link>)}
-            </nav>
-          </section>
-
+        <div className="py-12">
           <section id="systems" className="scroll-mt-6">
-            <SectionRule n={2} title="Parts by system" lede="Every part page covers symptoms, noises, trouble codes, causes, what happens if you keep driving, and how to check it." />
+            <div className="mb-5 text-center">
+              <h2 className="font-heading text-2xl font-semibold text-foreground sm:text-3xl">Explore by system</h2>
+              <p className="mx-auto mt-2 max-w-xl text-sm text-muted-foreground">Every part we cover, grouped the way a mechanic thinks about the car. Each part page covers symptoms, noises, trouble codes, causes, what happens if you keep driving, and how to check it.</p>
+            </div>
             <SystemsIndex />
           </section>
 
-          <section>
-            <SectionRule n={3} title="How partsLOT works" />
-            <div className="grid gap-4 text-sm leading-relaxed text-muted-foreground sm:grid-cols-3">
-              <p><strong className="text-foreground">Sourced.</strong> Every symptom, cause and check cites a repair-information publisher, parts maker or regulator. Our own notes are labeled.</p>
-              <p><strong className="text-foreground">Honest about fit.</strong> We say when fit is confirmed and when it isn't. Today it isn't verified by part number yet, so confirm with the store.</p>
-              <p><strong className="text-foreground">Store-neutral.</strong> Links open each store's own search for your car. We check them every 2–3 days and say when a store blocks the check.</p>
+          <section id="symptoms" className="mt-14 scroll-mt-6">
+            <div className="mb-5 text-center">
+              <h2 className="font-heading text-2xl font-semibold text-foreground sm:text-3xl">Or start from what you notice</h2>
+              <p className="mx-auto mt-2 max-w-xl text-sm text-muted-foreground">Pick a symptom to see the parts that usually cause it, most common first.</p>
             </div>
+            <SymptomExplorer car={car} />
+          </section>
+
+          <section aria-labelledby="how" className="mt-14 rounded-xl border bg-muted/40 p-5 sm:p-8">
+            <h2 id="how" className="text-center font-heading text-2xl font-semibold text-foreground">How partsLOT works</h2>
+            <ol className="mt-6 grid gap-4 md:grid-cols-3">
+              {[
+                [AudioWaveform, "Describe it", "Search in your own words or pick a symptom. We match how owners actually describe problems."],
+                [Wrench, "See the likely part", "Causes ranked most common first, with how to check each one before you buy."],
+                [Store, "Compare stores", "Links open each store's own search for your car. We don't sell parts."],
+              ].map(([Icon, title, text], i) => (
+                <li key={title} className="rounded-lg border bg-card p-4">
+                  <div className="flex items-center gap-3">
+                    <span className="grid h-9 w-9 place-items-center rounded-full bg-primary text-sm font-semibold text-[#1B2431]">{i + 1}</span>
+                    <Icon size={18} aria-hidden className="text-muted-foreground" />
+                  </div>
+                  <h3 className="mt-3 font-heading text-base font-semibold text-foreground">{title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{text}</p>
+                </li>
+              ))}
+            </ol>
+            <ul className="mt-6 grid gap-3 border-t pt-5 text-sm md:grid-cols-3">
+              {[
+                [BookCheck, "Sourced", "Every symptom, cause and check cites a repair publisher, parts maker or regulator."],
+                [ShieldQuestion, "Honest about fit", "We say when fit is confirmed and when it isn't. Confirm with the store."],
+                [Scale, "Store-neutral", "Stores are listed the same way whether or not they pay us. Links are checked every 2–3 days."],
+              ].map(([Icon, title, text]) => (
+                <li key={title} className="flex gap-3">
+                  <Icon size={18} aria-hidden className="mt-0.5 shrink-0 text-primary-text" />
+                  <span><strong className="text-foreground">{title}.</strong> <span className="text-muted-foreground">{text}</span></span>
+                </li>
+              ))}
+            </ul>
           </section>
         </div>
       </div>

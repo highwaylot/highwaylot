@@ -2,7 +2,7 @@ import React, { useState, useMemo, useEffect, useRef } from "react";
 import {
   Search, MapPin, Gauge, Fuel, Calendar, X, Plus, ChevronLeft, ChevronRight,
   ShieldCheck, Phone, SlidersHorizontal, Car as CarIcon, Check, Star,
-  TrendingUp, TrendingDown, Zap, BarChart3, Building2, Camera, Lock, LockOpen, RotateCcw, FileText, DollarSign, Info, BookOpen, TriangleAlert, Sun, Moon, Wrench
+  TrendingUp, TrendingDown, Zap, BarChart3, Building2, Camera, Lock, LockOpen, RotateCcw, FileText, DollarSign, Info, BookOpen, TriangleAlert, Wrench
 } from "lucide-react";
 import { Routes, Route, Navigate, useNavigate, useParams, useLocation, useSearchParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -786,22 +786,16 @@ function CategoryPage({ listings, openListing }) {
 }
 
 // ---------- Top nav ----------
-// Shared hero banner for every tool page: headline left, a real number
-// right. Light background, same type scale as the landing page — no ink
-// field, no dashed line motif.
-function LaneHero({ left, value, note, right }) {
+// The dashboard headlight symbol: off (outline) in light mode, on (lit lamp
+// and low beams) in dark mode, since dark mode is "driving at night".
+function Headlights({ size = 18, on = false, className }) {
   return (
-    <div className="border-b bg-muted/40">
-      <div className="mx-auto grid max-w-5xl gap-6 px-5 py-10 sm:grid-cols-2 sm:items-center sm:py-14">
-        <div className="font-heading text-2xl font-semibold leading-tight text-foreground sm:text-4xl">{left}</div>
-        <div className="sm:text-right">
-          {right || <>
-            <div className="font-heading text-3xl font-bold text-primary-text sm:text-5xl">{value}</div>
-            {note && <div className="mt-2 text-muted-foreground">{note}</div>}
-          </>}
-        </div>
-      </div>
-    </div>
+    <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden className={className} fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M11 5.5h1.5c4.4 0 7.5 2.6 7.5 6.5s-3.1 6.5-7.5 6.5H11z" fill={on ? "currentColor" : "none"} />
+      <g opacity={on ? 1 : 0.45}>
+        <path d="M2.5 8.5 8 7.5" /><path d="M2.5 12 8 11" /><path d="M2.5 15.5 8 14.5" />
+      </g>
+    </svg>
   );
 }
 
@@ -814,10 +808,10 @@ function ThemeToggle({ className }) {
     try { localStorage.setItem("hl-theme", dark ? "dark" : "light"); } catch {}
   };
   return (
-    <button type="button" onClick={toggle} aria-label="Toggle dark mode" title="Toggle dark mode"
+    <button type="button" onClick={toggle} aria-label="Toggle dark mode" title="Headlights: dark mode"
       className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "text-muted-foreground hover:text-foreground", className)}>
-      <Moon size={17} className="dark:hidden" />
-      <Sun size={17} className="hidden dark:block" />
+      <Headlights size={19} className="dark:hidden" />
+      <Headlights size={19} on className="hidden text-primary dark:block" />
     </button>
   );
 }
@@ -4273,27 +4267,35 @@ function useCountUp(target, duration = 900) {
   return value;
 }
 
-
-
-// wikiLOT's hero — the diagonal split is retired; same lane-hero grammar as
-// every other tool page. Right side is a fixed "at 5 years old" cheapest/
-// priciest stat (real data, not the random rotating widget) planted right
-// on the lane line.
-function SplitHero() {
-  const priced = GUIDE_CATALOG.map((g) => ({ ...g, price: guidePriceAtAge(g.make, g.modelKey, 5) }));
-  const cheapest = priced.reduce((a, b) => (b.price < a.price ? b : a));
-  const priciest = priced.reduce((a, b) => (b.price > a.price ? b : a));
+// Shared hero for the tool pages: product name as a small label, the
+// question it answers as the headline, a one-line promise, three plain
+// facts, and one sourced number on the right.
+function ToolHero({ product, title, lede, points, stat, children }) {
   return (
-    <LaneHero
-      left={<h1 className="font-heading font-semibold">wikiLOT <span className="font-normal text-muted-foreground">· the car price guide</span></h1>}
-      right={
-        <div>
-          <div className="mb-2 text-sm uppercase tracking-wide text-muted-foreground">At 5 years old</div>
-          <div className="font-heading text-2xl font-bold text-primary-text sm:text-3xl">${cheapest.price.toLocaleString()} <span className="font-sans text-base font-normal text-muted-foreground">{cheapest.make} {cheapest.label}</span></div>
-          <div className="mt-1.5 font-heading text-2xl font-bold text-primary-text sm:text-3xl">${priciest.price.toLocaleString()} <span className="font-sans text-base font-normal text-muted-foreground">{priciest.make} {priciest.label}</span></div>
+    <div className="border-b bg-muted/40">
+      <div className="mx-auto grid max-w-5xl gap-8 px-5 py-10 sm:py-14 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-center">
+        <div className="min-w-0">
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border bg-background px-3 py-1 text-xs font-medium text-foreground">
+            <span className="h-2 w-2 rounded-full bg-primary" aria-hidden />{product}
+          </div>
+          <h1 className="font-heading text-4xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-5xl">{title}</h1>
+          {lede && <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">{lede}</p>}
+          {points && (
+            <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-foreground">
+              {points.map((t) => <li key={typeof t === "string" ? t : t.key} className="flex items-center gap-1.5"><Check size={15} aria-hidden className="text-primary-text" />{t}</li>)}
+            </ul>
+          )}
+          {children}
         </div>
-      }
-    />
+        {stat && (
+          <div className="rounded-xl border bg-card p-5">
+            <div className="font-heading text-4xl font-bold leading-none text-primary-text">{stat.value}</div>
+            <div className="mt-2 text-sm text-foreground">{stat.label}</div>
+            {stat.note && <div className="mt-1 text-xs text-muted-foreground">{stat.note}</div>}
+          </div>
+        )}
+      </div>
+    </div>
   );
 }
 
@@ -4304,13 +4306,13 @@ function SplitHero() {
 // the hero shows just the title rather than a made-up number.
 function PriceTagHero() {
   const m = prerenderData.market;
-  const title = <h1 className="font-heading font-semibold">valueLOT <span className="font-normal text-muted-foreground">· what's your car worth?</span></h1>;
-  if (!m) return <LaneHero left={title} right={<span />} />;
   return (
-    <LaneHero
-      left={title}
-      value={`${m.yoyPct > 0 ? "+" : m.yoyPct < 0 ? "−" : ""}${Math.abs(m.yoyPct)}%`}
-      note={`used car & truck prices vs. a year ago · BLS, ${m.period}`}
+    <ToolHero
+      product="valueLOT"
+      title="What's your car worth?"
+      lede="A free estimate in about a minute. Enter the year, make, model and mileage, and see the range and what moves it."
+      points={["Free, no account", "No dealer calls", <Link key="how" to="/how-we-calculate" className="underline underline-offset-2">See how it's calculated</Link>]}
+      stat={m ? { value: `${m.yoyPct > 0 ? "+" : m.yoyPct < 0 ? "−" : ""}${Math.abs(m.yoyPct)}%`, label: "Used car and truck prices vs. a year ago", note: `U.S. Bureau of Labor Statistics, ${m.period}` } : null}
     />
   );
 }
@@ -4424,11 +4426,22 @@ function LandingHome() {
 }
 
 function GuideIndex() {
+  const [q, setQ] = useState("");
   const byMake = {};
   for (const { make, modelKey, label } of GUIDE_CATALOG) {
-    (byMake[make] ||= []).push({ modelKey, label });
+    (byMake[make] ||= []).push({ modelKey, label, price: guidePriceAtAge(make, modelKey, 5) });
   }
   const allMakes = Object.keys(MAKE_BASE_PRICE).sort();
+  const priced = GUIDE_CATALOG.map((g) => ({ ...g, price: guidePriceAtAge(g.make, g.modelKey, 5) }));
+  const cheapest = priced.reduce((a, b) => (b.price < a.price ? b : a));
+  const priciest = priced.reduce((a, b) => (b.price > a.price ? b : a));
+  const needle = q.trim().toLowerCase();
+  const rows = allMakes.map((make) => {
+    const models = byMake[make] || [];
+    if (!needle || make.toLowerCase().includes(needle)) return { make, models };
+    const hit = models.filter((m) => m.label.toLowerCase().includes(needle));
+    return hit.length ? { make, models: hit } : null;
+  }).filter(Boolean);
   return (
     <div>
       <SEOHead
@@ -4442,45 +4455,51 @@ function GuideIndex() {
         publisher: { "@id": ORG_ID },
         mainEntity: { "@type": "ItemList", itemListElement: allMakes.map((m, i) => ({ "@type": "ListItem", position: i + 1, name: m, url: `${SITE_URL}/wikilot/${slugify(m)}` })) },
       }} />
-      <SplitHero />
+      <ToolHero
+        product="wikiLOT"
+        title="What should a used car cost?"
+        lede={`Prices at 3, 5, 8 and 10 years old, plus NHTSA complaints and recalls by year, for ${GUIDE_CATALOG.length} popular models across ${allMakes.length} makes.`}
+        stat={{ value: `$${cheapest.price.toLocaleString()}`, label: `${cheapest.make} ${cheapest.label} at 5 years old, the lowest in the guide`, note: `Highest: ${priciest.make} ${priciest.label}, $${priciest.price.toLocaleString()}` }}
+      >
+        <label className="relative mt-6 block max-w-md">
+          <span className="sr-only">Find a make or model</span>
+          <Search size={16} aria-hidden className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Find a make or model, e.g. Camry" autoComplete="off"
+            className="h-12 w-full rounded-lg border border-[var(--field-border)] bg-background pl-10 pr-4 text-base text-foreground outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)]" />
+        </label>
+      </ToolHero>
       <div className="min-h-[calc(100vh-64px)] bg-background">
-        <div className="mx-auto max-w-4xl px-5 py-10">
-          <MarketTrend className="mb-6" />
-          <div className="mb-1 font-heading text-lg text-foreground">Pricing by body style</div>
-          <p className="mb-4 text-sm text-muted-foreground">Typical new price by body style — a starting anchor before brand and model narrow it down.</p>
-          <div className="mb-9 grid grid-cols-[repeat(auto-fill,minmax(130px,1fr))] gap-2.5">
+        <div className="mx-auto max-w-5xl px-5 py-8">
+          <div className="mb-6 flex flex-wrap items-center gap-2 text-sm">
+            <span className="mr-1 text-muted-foreground">New price by body style:</span>
             {Object.entries(TYPICAL_NEW_PRICE_BY_BODY).map(([body, price]) => (
-              <Link key={body} to={`/value?body=${encodeURIComponent(body)}`} className="hl-listing-card flex flex-col items-center gap-2 rounded-lg border bg-card p-4 text-center no-underline">
-                <div className="font-heading text-xs uppercase tracking-wide text-muted-foreground">{body}</div>
-                <div className="font-heading text-lg font-bold text-primary-text">${price.toLocaleString()}</div>
-                <div className="text-[11.5px] text-muted-foreground">new</div>
+              <Link key={body} to={`/value?body=${encodeURIComponent(body)}`} className="rounded-full border bg-card px-3 py-1 text-foreground no-underline hover:border-foreground/40">
+                {body} <span className="font-semibold text-primary-text">${price.toLocaleString()}</span>
               </Link>
             ))}
           </div>
 
-          <div className="mb-3.5 font-heading text-lg text-foreground">Browse by make</div>
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-3.5">
-            {allMakes.map((make) => {
-              const models = byMake[make];
-              const anchor = MAKE_BASE_PRICE[make];
-              return (
-                <div key={make} className="hl-listing-card relative rounded-lg border bg-card p-4">
-                  <div className="flex items-baseline justify-between gap-2.5">
-                    <Link to={`/wikilot/${slugify(make)}`} className="font-heading text-[17px] font-medium text-foreground no-underline after:absolute after:inset-0 after:content-['']">{make}</Link>
-                    <div className="shrink-0 font-heading text-[28px] font-bold text-primary-text">${anchor.toLocaleString()}</div>
-                  </div>
-                  <div className="mt-0.5 text-xs text-muted-foreground">New, starting around</div>
-                  {models && (
-                    <div className="mt-2.5 flex flex-wrap gap-1.5">
-                      {models.map(({ modelKey, label }) => (
-                        <Link key={label} to={`/wikilot/${slugify(make)}/${slugify(modelKey)}`} className="relative z-10 rounded border bg-muted/50 px-2.5 py-1 text-[13px] text-foreground/80 no-underline hover:text-foreground">{label} · <span className="font-medium text-foreground">${guidePriceAtAge(make, modelKey, 5).toLocaleString()}</span> at 5 yrs</Link>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
+          {rows.length ? (
+            <ul className="grid overflow-hidden rounded-xl border bg-card lg:grid-cols-2">
+              {rows.map(({ make, models }) => (
+                <li key={make} className="grid grid-cols-[120px_minmax(0,1fr)] gap-3 border-b px-4 py-3.5 lg:odd:border-r">
+                  <span>
+                    <Link to={`/wikilot/${slugify(make)}`} className="block font-heading text-base font-semibold text-foreground no-underline hover:underline">{make}</Link>
+                    <span className="text-xs text-muted-foreground">New from ${MAKE_BASE_PRICE[make].toLocaleString()}</span>
+                  </span>
+                  <span className="flex flex-wrap content-start gap-1.5">
+                    {models.length ? models.map(({ modelKey, label, price }) => (
+                      <Link key={label} to={`/wikilot/${slugify(make)}/${slugify(modelKey)}`} className="rounded-md border px-2 py-0.5 text-[13px] text-foreground no-underline hover:border-foreground/40">
+                        {label} <span className="font-semibold text-primary-text">${price.toLocaleString()}</span>
+                      </Link>
+                    )) : <Link to={`/wikilot/${slugify(make)}`} className="text-[13px] text-muted-foreground underline underline-offset-2">See all {make} models</Link>}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ) : <p className="rounded-xl border bg-card px-4 py-6 text-sm text-muted-foreground">Nothing matches “{q}”. Try the make, like Toyota, or open <Link to="/value" className="underline underline-offset-2">valueLOT</Link> for any car.</p>}
+          <p className="mt-2 text-xs text-muted-foreground">Prices shown are for a 5-year-old car. Open a model for 3, 8 and 10 years, complaints and recalls.</p>
+          <MarketTrend className="mt-4" />
         </div>
       </div>
     </div>
