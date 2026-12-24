@@ -21,7 +21,7 @@ import {
   SEOHead, JsonLd, NotFound, GUIDE_CATALOG, slugify, getPrerenderData, formatDataDate,
   SITE_URL, ORG_ID, DEFAULT_SHARE_IMAGE, SITE_PUBLISHED,
 } from "./App.jsx";
-import { FeedbackPanel, FeedbackSummary, PartsSearch } from "./PartsFeedback.jsx";
+import { FeedbackPanel, FeedbackSummary, PartsSearch, QuickAsk } from "./PartsFeedback.jsx";
 import { garage, useActiveCar, useGarage } from "./lot/garage.js";
 import { CarPicker, GarageSwitcher, carEntry, carLabel, fieldClass } from "./lot/Garage.jsx";
 import { BarChart, FilterChips, Figure, Kicker, Matrix, Meter, Panel, SectionRule, StatusPill } from "./lot/ui.jsx";
@@ -535,6 +535,11 @@ export function PartsSymptom() {
           </p>
         )}
 
+        <div className="mt-6">
+          <QuickAsk page={`symptom:${s.id}`} questions={["stage"]} car={carEntry(car) ? car : null}
+            extra={["cause", "Fixed it? What was it?", [...causes.map((c) => [c.component, COMPONENT[c.component].name]), ["other", "Something else"]]]} />
+        </div>
+
         <SectionRule n={2} title="Your car" lede="Open a cause above to see how to check it and where to buy it for your car." />
         <ActiveCarBar car={car} setCar={setCar} />
 
@@ -640,6 +645,7 @@ export function PartsComponent() {
 
         <section aria-labelledby="k-report">
           <SectionRule title="Tell us what happened" id="k-report" />
+          <div className="mb-3"><QuickAsk page={`part:${c.id}`} questions={["match", "stage", "diy"]} car={carEntry(car) ? car : null} /></div>
           <FeedbackSummary componentId={c.id} car={carEntry(car) ? car : null} />
           <FeedbackPanel component={c} car={car} setCar={setCar} CarPicker={CarPicker} />
         </section>

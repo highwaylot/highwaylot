@@ -173,6 +173,53 @@ export function PartsSearch({ car, big }) {
   );
 }
 
+// ---------- one-tap questions ----------
+// Small, anonymous data points that cost the visitor one tap: where they
+// are with the problem, whether the page matched it, and (on symptom
+// pages) which part it turned out to be. Stored as anonymous events, no
+// car details beyond make/model/year, nothing typed.
+const QUICK = {
+  match: ["Is this your problem?", [["yes", "Sounds like it"], ["unsure", "Not sure"], ["no", "No, something else"]]],
+  stage: ["Where are you with it?", [["noticed", "Just noticed it"], ["checking", "Getting it checked"], ["buying", "Buying the part"], ["fixed", "Already fixed"]]],
+  diy: ["Who's doing the work?", [["diy", "Me"], ["shop", "A shop"], ["undecided", "Not decided"]]],
+};
+const QUICK_KEY = "hl-quick";
+const readQuick = () => { try { return JSON.parse(sessionStorage.getItem(QUICK_KEY) || "{}"); } catch { return {}; } };
+
+export function QuickAsk({ page, questions, car, extra }) {
+  // Answers are remembered for the visit only, after first render, so the
+  // prerendered HTML and hydration match.
+  const [done, setDone] = useState({});
+  useEffect(() => setDone(readQuick()), []);
+  const answer = (q, a) => {
+    const next = { ...readQuick(), [`${page}:${q}`]: a };
+    try { sessionStorage.setItem(QUICK_KEY, JSON.stringify(next)); } catch {}
+    setDone(next);
+    track("parts_quick", { page, q, a, make: car?.make || null, model: car?.model || null, year: car?.year ? Number(car.year) : null });
+  };
+  const rows = [...questions.map((q) => [q, ...QUICK[q]]), ...(extra ? [extra] : [])];
+  return (
+    <div className="divide-y rounded-xl border bg-card">
+      {rows.map(([q, label, opts]) => {
+        const picked = done[`${page}:${q}`];
+        return (
+          <div key={q} className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2.5">
+            <span className="min-w-40 text-sm font-medium text-foreground">{label}</span>
+            {picked
+              ? <span className="flex items-center gap-1.5 text-sm text-good-foreground"><Check size={14} aria-hidden />{opts.find(([k]) => k === picked)?.[1]} · thanks</span>
+              : (
+                <span role="group" aria-label={label} className="flex flex-wrap gap-1.5">
+                  {opts.map(([k, t]) => <button key={k} type="button" onClick={() => answer(q, k)} className="min-h-9 rounded-full border px-3 text-sm text-foreground hover:border-primary hover:bg-primary/10">{t}</button>)}
+                </span>
+              )}
+          </div>
+        );
+      })}
+      <p className="px-4 py-2 text-xs text-muted-foreground">One tap, anonymous. It shows us what people run into, so we know what to cover next.</p>
+    </div>
+  );
+}
+
 // ---------- owner reports (component pages) ----------
 const REPORTS = [
   ["install", "I installed one"],
@@ -285,7 +332,7 @@ export function FeedbackPanel({ component, car, CarPicker, setCar }) {
 
   return (
     <form onSubmit={onSubmit} className="rounded-lg border bg-card p-4" noValidate>
-      <p className="text-sm text-foreground">Replaced or bought a {component.name.toLowerCase()}? Two minutes of what happened helps the next owner.</p>
+      <p className="text-sm text-foreground"><strong className="font-semibold">Replaced or bought one?</strong> <span className="text-muted-foreground">Two minutes of what happened helps the next owner.</span></p>
       <div className="mt-3 flex flex-wrap gap-2" role="radiogroup" aria-label="What are you reporting?">
         {REPORTS.map(([k, t]) => (
           <button key={k} type="button" role="radio" aria-checked={type === k} onClick={() => { setType(k); setMsg(""); }} className={cn("rounded-full border px-3 py-1.5 text-sm text-foreground", type === k ? "border-primary bg-primary/10" : "hover:border-primary/60")}>{t}</button>
@@ -454,9 +501,9 @@ export function PartsAdmin() {
 const EVENT_TEXT = {
   page_view: "Page views", parts_search: "partsLOT searches", parts_store_click: "Store clicks",
   garage_car_added: "Cars added to garages", garage_log_added: "Service log entries", garage_part_saved: "Parts saved",
-  valuation_submitted: "Valuations", quiz_complete: "Quiz completions",
+  valuation_submitted: "Valuations", quiz_complete: "Quiz completions", parts_quick: "One-tap answers",
 };
-const TOP_TEXT = { store: "Stores clicked", store_part: "Parts behind store clicks", store_car: "Cars behind store clicks", garage_car: "Cars added to garages", saved_part: "Parts saved", log_kind: "Service log entries", search: "Searches", page: "Most viewed LOT pages" };
+const TOP_TEXT = { store: "Stores clicked", store_part: "Parts behind store clicks", store_car: "Cars behind store clicks", garage_car: "Cars added to garages", saved_part: "Parts saved", log_kind: "Service log entries", search: "Searches", page: "Most viewed LOT pages", quick: "One-tap answers", quick_cause: "Parts that fixed a symptom" };
 
 function Stat({ label, value, note, tone }) {
   return (

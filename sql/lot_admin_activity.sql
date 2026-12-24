@@ -16,7 +16,7 @@ begin
     select (e.created_at at time zone 'UTC')::date, e.type, coalesce(e.payload->>'product', ''), count(*)
     from public.events e
     where e.created_at > now() - make_interval(days => least(greatest(p_days, 1), 365))
-      and e.type in ('page_view', 'parts_search', 'parts_store_click', 'garage_car_added', 'garage_log_added', 'garage_part_saved', 'valuation_submitted', 'quiz_complete')
+      and e.type in ('page_view', 'parts_search', 'parts_store_click', 'garage_car_added', 'garage_log_added', 'garage_part_saved', 'valuation_submitted', 'quiz_complete', 'parts_quick')
     group by 1, 2, 3
     order by 1;
 end $$;
@@ -39,6 +39,8 @@ begin
       union all select 'log_kind', payload->>'kind' from ev where type = 'garage_log_added'
       union all select 'search', case when (payload->>'hits')::int > 0 then 'found results' else 'no results' end from ev where type = 'parts_search'
       union all select 'page', payload->>'path' from ev where type = 'page_view'
+      union all select 'quick', concat_ws(' · ', payload->>'q', payload->>'a') from ev where type = 'parts_quick' and payload->>'q' <> 'cause'
+      union all select 'quick_cause', concat_ws(' → ', split_part(payload->>'page', ':', 2), payload->>'a') from ev where type = 'parts_quick' and payload->>'q' = 'cause'
     ) x
     where x.key is not null and x.key <> ''
     group by 1, 2
