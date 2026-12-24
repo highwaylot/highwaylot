@@ -622,7 +622,7 @@ export function LotAdminPanel({ secret }) {
                 <li key={r.id} className="flex flex-wrap items-start justify-between gap-3 px-4 py-3">
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap gap-x-2 text-foreground">
-                      <span className="font-mono text-[11px] uppercase tracking-wider text-primary-text">{KIND_TEXT[r.kind]}</span>
+                      <span className="text-[11px] text-primary-text">{KIND_TEXT[r.kind]}</span>
                       <strong>{COMPONENT[r.component_id]?.name || r.component_id || ""}</strong>
                       <span className="text-muted-foreground">{[r.year, r.model_id, r.trim_name, r.engine, r.vin_prefix && `VIN ${r.vin_prefix}`].filter(Boolean).join(" · ")}</span>
                     </div>

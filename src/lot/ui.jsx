@@ -8,17 +8,18 @@ import React from "react";
 import { cn } from "cn";
 import { Link } from "react-router-dom";
 
-// Small mono label above a heading or panel ("OWNER REPORTS").
+// Small label above a heading or panel ("Owner reports"). Sentence case,
+// same as the product label on the tool headers.
 export function Kicker({ children, className }) {
-  return <div className={cn("font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground", className)}>{children}</div>;
+  return <div className={cn("text-xs font-medium text-muted-foreground", className)}>{children}</div>;
 }
 
-// Numbered section heading with a hairline, used down long reference pages.
+// Section heading with a hairline, used down long reference pages. (n only
+// sets the top margin: the first section sits flush.)
 export function SectionRule({ n, title, id, lede, className }) {
   return (
     <div className={cn("mb-3", n === 1 ? "mt-0" : "mt-12", className)}>
       <div className="flex items-baseline gap-3">
-        {n != null && <span className="font-mono text-[11px] tracking-widest text-primary-text">{String(n).padStart(2, "0")}</span>}
         <h2 id={id} className="scroll-mt-24 font-heading text-lg font-semibold text-foreground sm:text-xl">{title}</h2>
         <span aria-hidden className="h-px flex-1 translate-y-[-3px] bg-border" />
       </div>
@@ -109,7 +110,7 @@ export function Matrix({ caption, rowHeader, rows, cols, cell, selectedCol, empt
         <caption className="sr-only">{caption}</caption>
         <thead>
           <tr>
-            <th scope="col" className="text-left font-mono text-xs font-normal uppercase tracking-wider text-muted-foreground">{rowHeader}</th>
+            <th scope="col" className="text-left text-xs font-normal text-muted-foreground">{rowHeader}</th>
             {cols.map((c) => <th key={c.key} scope="col" className={cn("font-mono text-xs font-normal text-muted-foreground", c.key === selectedCol && "text-foreground underline decoration-primary decoration-2 underline-offset-4")}>{c.label}</th>)}
           </tr>
         </thead>

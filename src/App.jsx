@@ -2745,7 +2745,7 @@ function ValueMyCar({ log }) {
           <div className="hl-pop mx-auto mb-3 flex size-11 items-center justify-center rounded-full bg-primary text-primary-foreground">
             <LockOpen size={20} />
           </div>
-          <div className="text-xs uppercase tracking-wide text-muted-foreground">Breakdown unlocked · estimated value</div>
+          <div className="text-xs text-muted-foreground">Breakdown unlocked · estimated value</div>
           {/* Range, not a flat number — jev-tested (0.79): avoids exposing
               exact formula output while still reading as sharper/more
               confident than the live preview's wider range. */}
@@ -2783,7 +2783,7 @@ function ValueMyCar({ log }) {
 
           {form.loan_status === "Still financed (loan payoff needed)" && form.loan_balance && (
             <div className="hl-reveal-item mt-4.5 border-t pt-4" style={{ animationDelay: "950ms" }}>
-              <div className="text-xs uppercase tracking-wide text-muted-foreground">Estimated equity</div>
+              <div className="text-xs text-muted-foreground">Estimated equity</div>
               <div className={cn("mt-1 font-heading text-2xl font-bold", (result.estimate - Number(form.loan_balance)) < 0 ? "text-bad-foreground" : "text-primary-text")}>
                 {fmtPrice(result.estimate - Number(form.loan_balance))}
               </div>
@@ -2803,7 +2803,7 @@ function ValueMyCar({ log }) {
               biggest number — that's also why the headline above is a
               range, not one flat exposed figure. */}
           <div className="mt-4.5 border-t pt-4 text-left">
-            <div className="hl-reveal-item mb-2 text-center text-xs uppercase tracking-wide text-muted-foreground" style={{ animationDelay: "1050ms" }}>How we got this range</div>
+            <div className="hl-reveal-item mb-2 text-center text-xs text-muted-foreground" style={{ animationDelay: "1050ms" }}>How we got this range</div>
             {[
               `Starting point: ${result.usedOriginalPrice ? "what you paid" : result.anchorTier === "model" ? `typical pricing for the ${form.make} ${form.model}` : result.anchorTier === "make" ? `typical pricing for ${form.make}` : "typical pricing for this body style"}.`,
               `Age: ${result.calcBreakdown.ageYears} ${result.calcBreakdown.ageYears === 1 ? "year" : "years"} old — factored into expected depreciation.`,
@@ -2849,7 +2849,7 @@ function ValueMyCar({ log }) {
 
       <div className="hl-value-rail sticky top-6 flex flex-col gap-4">
         <div className="rounded-lg border bg-card p-5">
-          <div className="mb-2 text-xs uppercase tracking-wide text-muted-foreground">Your estimate</div>
+          <div className="mb-2 text-xs text-muted-foreground">Your estimate</div>
           <div aria-live="polite" aria-atomic="true">
             {liveEstimate ? (
               <>
@@ -2871,7 +2871,7 @@ function ValueMyCar({ log }) {
           <Link to="/how-we-calculate" className="mt-3 inline-block text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground">How we calculate</Link>
         </div>
         <div className="rounded-lg border bg-card p-5">
-          <div className="mb-2 text-xs uppercase tracking-wide text-muted-foreground">So far</div>
+          <div className="mb-2 text-xs text-muted-foreground">So far</div>
           <div className="text-sm text-foreground">{soFarParts.length ? soFarParts.join(" · ") : "Fill in the form to see it summarized here."}</div>
           <div className="mt-2.5 text-xs text-muted-foreground">How it's worked out: real depreciation curves by body style, adjusted for age, mileage, condition and known issues.</div>
         </div>
@@ -2880,7 +2880,7 @@ function ValueMyCar({ log }) {
       {(liveEstimate || unpriced) && !result && (
         <div className="fixed inset-x-0 bottom-0 z-20 border-t bg-background/95 px-5 py-3 backdrop-blur min-[901px]:hidden" aria-hidden="true">
           <div className="mx-auto flex max-w-5xl items-center justify-between gap-3">
-            <span className="text-xs uppercase tracking-wide text-muted-foreground">Your estimate</span>
+            <span className="text-xs text-muted-foreground">Your estimate</span>
             {liveEstimate
               ? <span className="font-heading text-xl font-bold tabular-nums text-primary-text">{fmtPrice(liveEstimate.rangeLow)}–{fmtPrice(liveEstimate.rangeHigh)}</span>
               : <span className="text-right text-sm text-foreground">Add what you paid for this model</span>}
@@ -4217,7 +4217,7 @@ function guideAges() { return [0, 3, 5, 8, 10]; }
 function GuideStat({ icon, label, value, note }) {
   return (
     <div className="flex-1 basis-[180px] rounded-lg border bg-card p-4">
-      <div className="mb-1.5 flex items-center gap-1.5 text-[11.5px] uppercase tracking-wide text-muted-foreground">
+      <div className="mb-1.5 flex items-center gap-1.5 text-[11.5px] text-muted-foreground">
         {icon}{label}
       </div>
       <div className="font-heading text-xl text-primary-text">{value}</div>
@@ -4231,7 +4231,7 @@ function GuideStat({ icon, label, value, note }) {
 function GuideHeroStat({ label, value, range }) {
   return (
     <div className="mb-5 rounded-lg border border-primary bg-card p-5">
-      <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{label}</div>
+      <div className="mb-1 text-xs font-semibold text-muted-foreground">{label}</div>
       <div className="font-heading text-3xl leading-none text-primary-text sm:text-4xl">{value}</div>
       {range && <div className="mt-1.5 text-sm text-muted-foreground">{range}</div>}
     </div>
@@ -4333,19 +4333,24 @@ function ForSaleSignHero() {
 // Make/model detail pages follow the same hero grammar as every other tool
 // page — light background, a real number in the brand color.
 function GuideHero({ eyebrow, title, subtitle, big, stat }) {
+  // Same grammar as ToolHero and the partsLOT headers: breadcrumb, product
+  // pill, headline, one line, and the key number in a card on the right.
   return (
     <div className="border-b bg-muted/40">
-      <div className={cn("mx-auto max-w-4xl px-5", big ? "py-14 sm:py-16" : "py-8 sm:py-10")}>
-        {eyebrow && <nav aria-label="Breadcrumb" className="mb-2 text-xs leading-8 tracking-wide text-muted-foreground">{eyebrow}</nav>}
-        <div className="flex flex-wrap items-start justify-between gap-5">
-          <div>
-            <h1 className={cn("font-heading font-semibold leading-tight text-foreground", big ? "text-4xl sm:text-5xl" : "text-2xl sm:text-3xl")}>{renderHeroTitle(title)}</h1>
-            {subtitle && <p className={cn("mt-2 max-w-xl text-muted-foreground", big ? "text-base" : "text-sm")}>{subtitle}</p>}
+      <div className={cn("mx-auto max-w-5xl px-5", big ? "py-14 sm:py-16" : "pb-8 pt-6")}>
+        {eyebrow && <nav aria-label="Breadcrumb" className="mb-3 text-xs text-muted-foreground">{eyebrow}</nav>}
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_260px] lg:items-center">
+          <div className="min-w-0">
+            <div className="mb-3 inline-flex items-center gap-2 rounded-full border bg-background px-3 py-1 text-xs font-medium text-foreground">
+              <span className="h-2 w-2 rounded-full bg-primary" aria-hidden />wikiLOT
+            </div>
+            <h1 className={cn("font-heading font-semibold leading-[1.1] tracking-tight text-foreground", big ? "text-4xl sm:text-5xl" : "text-3xl sm:text-4xl")}>{renderHeroTitle(title)}</h1>
+            {subtitle && <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-muted-foreground">{subtitle}</p>}
           </div>
           {stat && (
-            <div className="shrink-0">
-              <div className="font-heading text-3xl font-bold leading-none text-primary-text sm:text-4xl">{stat.value}</div>
-              <div className="mt-1 text-sm text-muted-foreground">{stat.note}</div>
+            <div className="rounded-xl border bg-card p-5">
+              <div className="font-heading text-4xl font-bold leading-none text-primary-text">{stat.value}</div>
+              <div className="mt-2 text-sm text-foreground">{stat.note}</div>
             </div>
           )}
         </div>
@@ -4893,7 +4898,7 @@ function GuidePage() {
       <div className="min-h-[calc(100vh-64px)] bg-background">
         <div className="mx-auto max-w-3xl px-5 py-10">
           <section aria-labelledby="hl-short-answer" className="mb-7 rounded-lg border border-primary/50 bg-card p-4">
-            <h2 id="hl-short-answer" className="mb-1 text-xs font-semibold uppercase tracking-wide text-primary-text">Short answer</h2>
+            <h2 id="hl-short-answer" className="mb-1 text-xs font-semibold text-primary-text">Short answer</h2>
             <p className="leading-relaxed text-foreground">{shortAnswer}</p>
           </section>
           <LotCarStrip make={makeSlug} model={modelSlug} label={`${make} ${entry.label}`} className="mb-7" />
@@ -5007,7 +5012,7 @@ function GuidePage() {
             </p>
             <div className="overflow-hidden rounded-lg border bg-card">
               <table className="w-full text-sm">
-                <thead className="bg-muted/50 text-left text-xs uppercase tracking-wide text-foreground">
+                <thead className="bg-muted/50 text-left text-xs text-foreground">
                   <tr><th className="px-3 py-2 font-medium sm:px-4">Model year</th><th className="px-3 py-2 font-medium sm:px-4">Typical miles</th><th className="px-3 py-2 font-medium sm:px-4">High above</th><th className="px-3 py-2 sm:px-4" /></tr>
                 </thead>
                 <tbody>
@@ -5016,7 +5021,7 @@ function GuidePage() {
                       <td className="px-4 py-2.5 font-medium text-foreground">{r.year}</td>
                       <td className="px-4 py-2.5 tabular-nums text-muted-foreground">{r.typical.toLocaleString()}</td>
                       <td className="px-4 py-2.5 tabular-nums text-muted-foreground">{r.high.toLocaleString()}</td>
-                      <td className="px-4 py-2.5 text-right"><Link to={valueLink(r.year)} aria-label={`Value a ${r.year} ${make} ${label}`} className="inline-block whitespace-nowrap py-2 text-xs font-semibold text-primary-text underline-offset-2 hover:underline"><span className="sm:hidden">Value →</span><span className="hidden sm:inline">Value a {r.year} →</span></Link></td>
+                      <td className="px-4 py-2.5 text-right"><Link to={valueLink(r.year)} aria-label={`Value a ${r.year} ${make} ${label}`} className="inline-block whitespace-nowrap py-1 text-xs font-semibold text-primary-text underline-offset-2 hover:underline"><span className="sm:hidden">Value →</span><span className="hidden sm:inline">Value a {r.year} →</span></Link></td>
                     </tr>
                   ))}
                 </tbody>

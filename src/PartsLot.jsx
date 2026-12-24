@@ -8,7 +8,7 @@
 // shared LOT garage (src/lot/garage.js). UI pieces come from src/lot/ui.jsx.
 import React, { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { ArrowRight, AudioWaveform, BookCheck, Bookmark, BookmarkCheck, Check, CircleDot, Cog, Disc3, ExternalLink, Layers, LifeBuoy, MoveVertical, Scale, Search, ShieldCheck, ShieldQuestion, Store, Wrench } from "lucide-react";
+import { Activity, ArrowRight, AudioWaveform, BookCheck, ClipboardCheck, Cpu, TriangleAlert, Bookmark, BookmarkCheck, Check, CircleDot, Cog, Disc3, ExternalLink, Layers, LifeBuoy, MoveVertical, Scale, Search, ShieldCheck, ShieldQuestion, Store, Wrench } from "lucide-react";
 import { cn } from "cn";
 import { track } from "./lot/track.js";
 import { buttonVariants } from "@/components/ui/button";
@@ -51,6 +51,7 @@ const SECTIONS = [
   ["diagnostic_step", "How to check it"],
 ];
 const LIKELIHOOD = { 3: "Most common", 2: "Common", 1: "Less common" };
+const SECTION_ICON = { symptom: Activity, noise: AudioWaveform, dtc: Cpu, cause: Wrench, consequence: TriangleAlert, diagnostic_step: ClipboardCheck };
 
 // ---------- shared pieces ----------
 function Cite({ ids, order }) {
@@ -99,15 +100,20 @@ const breadcrumbLd = (items) => ({
   itemListElement: [["partsLOT", "/parts"], ...items].map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: `${SITE_URL}${path}` })),
 });
 
-// Page header band shared by symptom, component and vehicle pages.
+// Page header band shared by symptom, component and vehicle pages. Same
+// grammar as the tool headers: small product pill, headline, one line.
 function PartsHeader({ crumbs, kicker, title, lede, aside, children }) {
   return (
     <header className="border-b bg-muted/40">
-      <div className="mx-auto max-w-5xl px-5 pb-8 pt-6 sm:pb-10">
+      <div className="mx-auto max-w-5xl px-5 pb-8 pt-6">
         <Breadcrumb items={crumbs} />
-        <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
+        <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-start">
           <div className="min-w-0">
-            {kicker && <Kicker className="mb-2">{kicker}</Kicker>}
+            {kicker && (
+              <div className="mb-3 inline-flex items-center gap-2 rounded-full border bg-background px-3 py-1 text-xs font-medium text-foreground">
+                <span className="h-2 w-2 rounded-full bg-primary" aria-hidden />{kicker}
+              </div>
+            )}
             <h1 className="font-heading text-3xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-4xl">{title}</h1>
             {lede && <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">{lede}</p>}
             {children}
@@ -127,7 +133,6 @@ function ActiveCarBar({ car, setCar, prompt = "Pick your car to tailor store lin
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border bg-card px-4 py-3 text-sm">
         <Kicker>Your vehicle</Kicker>
         <strong className="font-heading text-foreground">{carLabel(car)}</strong>
-        <StatusPill tone="warn">Fit not verified by part number</StatusPill>
         <span className="ml-auto flex gap-3 text-xs">
           <Link to={`/parts/${car.make}/${car.model}`} className="underline underline-offset-2">Vehicle reference</Link>
           <button type="button" onClick={() => setOpen(true)} className="text-muted-foreground underline underline-offset-2 hover:text-foreground">Change</button>
@@ -188,7 +193,7 @@ const FIT_STATES = [
 ];
 function FitNotice() {
   return (
-    <details className="group rounded-lg border border-dashed px-4 py-3 text-sm">
+    <details className="group border-b bg-muted/40 px-4 py-3 text-sm">
       <summary className="flex cursor-pointer list-none items-start gap-2 text-foreground">
         <ShieldQuestion size={16} className="mt-0.5 shrink-0 text-warn-foreground" aria-hidden />
         <span><strong>Fit: not verified by us yet.</strong> <span className="text-muted-foreground">Confirm with the store's fit checker or your VIN before buying. <span className="underline underline-offset-2 group-open:hidden">How fit is labeled</span></span></span>
@@ -207,46 +212,37 @@ function FitNotice() {
 
 function RetailerDirectory({ car, setCar, component }) {
   const [channel, setChannel] = useState("all");
-  const [health, setHealth] = useState("all");
   if (!carEntry(car)) return <ActiveCarBar car={car} setCar={setCar} prompt={`Pick your car to get store links${component ? ` for a ${component.name.toLowerCase()}` : ""} that open on your exact car.`} />;
   const links = buildLinks(car, component);
   const kinds = [...new Set(links.map((l) => l.s.kind))];
-  const shown = links.filter((l) => (channel === "all" || l.s.kind === channel) && (health === "all" || linkState(l.check) === health));
+  const shown = links.filter((l) => channel === "all" || l.s.kind === channel);
   return (
     <div className="space-y-3">
       <ActiveCarBar car={car} setCar={setCar} />
-      <FitNotice />
-      <p className="text-sm text-foreground">Stores are listed the same way whether or not they pay us.</p>
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <FilterChips label="Filter by store type" value={channel} onChange={setChannel}
-          options={[["all", "All", links.length], ...kinds.map((k) => [k, KIND_LABEL[k], links.filter((l) => l.s.kind === k).length])]} />
-        <FilterChips label="Filter by link check" value={health} onChange={setHealth}
-          options={[["all", "Any link"], ["checked", "Link checked"], ["blocked", "Link not checked"]]} />
-      </div>
-      <div className="overflow-hidden rounded-lg border bg-card">
-        <div className="hidden grid-cols-[1.4fr_1fr_1fr_auto] gap-3 border-b bg-muted/50 px-4 py-2 font-mono text-[11px] uppercase tracking-wider text-foreground md:grid">
-          <span>Retailer</span><span>Link</span><span>Status</span><span className="w-28" />
-        </div>
+      <FilterChips label="Filter by store type" value={channel} onChange={setChannel}
+        options={[["all", "All", links.length], ...kinds.map((k) => [k, KIND_LABEL[k], links.filter((l) => l.s.kind === k).length])]} />
+      <div className="overflow-hidden rounded-xl border bg-card">
+        <FitNotice />
         {shown.length ? (
           <ul className="divide-y">
-            {shown.map(({ s, url, how, linkType, check, deep }) => (
-              <li key={s.id} className="grid gap-x-3 gap-y-1.5 px-4 py-3 md:grid-cols-[1.4fr_1fr_1fr_auto] md:items-center">
+            {shown.map(({ s, url, how, check, deep }) => (
+              <li key={s.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1.5 px-4 py-3 md:grid-cols-[minmax(0,1fr)_260px_128px]">
                 <div className="min-w-0">
-                  <div className="font-heading text-sm font-semibold text-foreground">{s.name}</div>
-                  <div className="font-mono text-xs uppercase tracking-wider text-muted-foreground">{KIND_LABEL[s.kind]}</div>
+                  <div className="text-sm font-semibold text-foreground">{s.name} <span className="font-normal text-muted-foreground">· {KIND_LABEL[s.kind]}</span></div>
+                  <div className="text-xs text-muted-foreground">{how}</div>
                 </div>
-                <div className="text-xs text-muted-foreground"><span className="text-foreground">{linkType}</span><span className="block">{how}</span></div>
-                <div className="flex flex-wrap gap-1"><StatusPill tone="outline">Fit not verified</StatusPill><LinkPill check={check} /></div>
-                <a href={url} rel="noopener nofollow" target="_blank" onClick={() => track("parts_store_click", { supplier: s.id, component: component?.id || null, make: car.make, model: car.model, year: car.year ? Number(car.year) : null, link: deep ? "deep" : "search" })} className={cn(buttonVariants({ variant: deep ? "default" : "outline", size: "sm" }), "w-full shrink-0 md:w-28")}>
+                <div className="col-span-2 row-start-2 md:col-span-1 md:row-start-auto"><LinkPill check={check} /></div>
+                <a href={url} rel="noopener nofollow" target="_blank" onClick={() => track("parts_store_click", { supplier: s.id, component: component?.id || null, make: car.make, model: car.model, year: car.year ? Number(car.year) : null, link: deep ? "deep" : "search" })}
+                  className={cn(buttonVariants({ variant: deep ? "default" : "outline", size: "sm" }), "col-start-2 row-start-1 w-28 md:col-start-auto md:row-start-auto md:w-full")}>
                   {deep ? "Check price" : "Visit store"} <ExternalLink size={13} aria-hidden />
                   <span className="sr-only">at {s.name} (opens in a new tab)</span>
                 </a>
               </li>
             ))}
           </ul>
-        ) : <p className="px-4 py-6 text-sm text-muted-foreground">No stores match those filters.</p>}
+        ) : <p className="px-4 py-6 text-sm text-muted-foreground">No stores match that filter.</p>}
       </div>
-      <p className="text-xs text-muted-foreground">Prices and stock live on each store's site; we don't copy them. Links are not paid placements. Every link is re-checked every 2–3 days; stores that block automated checks are shown as unverified, not broken.{component && <> Bought one? <a href="#k-report" className="underline underline-offset-2">Tell us how it went</a>.</>}</p>
+      <p className="text-xs text-muted-foreground">Stores are listed the same way whether or not they pay us. Prices and stock live on each store's site; we don't copy them. Links are re-checked every 2–3 days; stores that block automated checks are shown as not checked, not broken.{component && <> Bought one? <a href="#k-report" className="underline underline-offset-2">Tell us how it went</a>.</>}</p>
     </div>
   );
 }
@@ -312,7 +308,7 @@ function SymptomExplorer({ car, compact }) {
 // ---------- systems index ----------
 // The parts map: every system as a full card, every part with what it does
 // and the symptoms that point to it. Static on purpose, so it reads whole.
-function SystemsIndex({ flagged = {}, onPick }) {
+function SystemsIndex({ flagged = {}, onPick, compact }) {
   const [q, setQ] = useState("");
   const needle = q.trim().toLowerCase();
   const match = (c) => !needle || `${c.name} ${(c.aka || []).join(" ")} ${c.summary} ${(SYMPTOMS_OF[c.id] || []).map((s) => s.title).join(" ")}`.toLowerCase().includes(needle);
@@ -344,11 +340,11 @@ function SystemsIndex({ flagged = {}, onPick }) {
                 <ul className="divide-y">
                   {sys.shown.map((c) => (
                     <li key={c.id}>
-                      <Link to={`/parts/components/${c.id}`} onClick={onPick} className="group flex items-start gap-3 px-4 py-3 no-underline hover:bg-muted/40">
+                      <Link to={`/parts/components/${c.id}`} onClick={onPick} className={cn("group flex items-start gap-3 px-4 no-underline hover:bg-muted/40", compact ? "py-2.5" : "py-3")}>
                         <span className="min-w-0 flex-1">
                           <span className="block text-sm font-semibold text-foreground group-hover:underline">{c.name}</span>
-                          <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">{c.summary}</span>
-                          {SYMPTOMS_OF[c.id]?.length > 0 && (
+                          {!compact && <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">{c.summary}</span>}
+                          {!compact && SYMPTOMS_OF[c.id]?.length > 0 && (
                             <span className="mt-1.5 flex flex-wrap gap-1">
                               {SYMPTOMS_OF[c.id].map((s) => <span key={s.id} className="rounded border px-1.5 py-0.5 text-[11px] text-foreground/80">{s.title}</span>)}
                             </span>
@@ -492,16 +488,10 @@ export function PartsSymptom() {
         breadcrumbLd([["Symptoms", "/parts"], [s.title, path]]),
       ]} />
       <PartsHeader crumbs={[["Symptoms", "/parts#symptoms"], [s.title]]} kicker="Symptom guide" title={s.title}
-        lede={carEntry(car) ? `Likely causes on a ${carLabel(car)}, most common first.` : "Likely causes, most common first."}>
-        <div className="mt-5 flex flex-wrap gap-6">
-          <Figure label="Likely causes" value={causes.length} />
-          <Figure label="Systems" value={new Set(causes.map((c) => systemOf(COMPONENT[c.component]).id)).size} />
-          <Figure label="Sources" value={order.length} />
-        </div>
-      </PartsHeader>
+        lede={`${causes.length} likely causes${carEntry(car) ? ` on a ${carLabel(car)}` : ""}, most common first.`} />
       <div className="mx-auto max-w-3xl px-5 py-10">
         <section aria-labelledby="hl-short-answer" className="mb-8 rounded-lg border border-primary/50 bg-card p-4">
-          <h2 id="hl-short-answer" className="mb-1 text-xs font-semibold uppercase tracking-wide text-primary-text">Short answer</h2>
+          <h2 id="hl-short-answer" className="mb-1 text-xs font-semibold text-primary-text">Short answer</h2>
           <p className="leading-relaxed text-foreground">{s.summary}</p>
         </section>
 
@@ -524,11 +514,11 @@ export function PartsSymptom() {
             const comp = COMPONENT[c.component];
             return (
               <li key={c.component} className="relative flex items-start gap-4 rounded-lg border bg-card p-4 transition-colors hover:border-foreground/40">
-                <span className="mt-0.5 font-mono text-xs text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
+                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-muted text-xs font-semibold text-foreground">{i + 1}</span>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                     <Link to={`/parts/components/${comp.id}`} className="font-heading font-semibold text-foreground no-underline after:absolute after:inset-0 hover:underline">{comp.name}</Link>
-                    <span className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-muted-foreground"><Meter level={c.likelihood} label={LIKELIHOOD[c.likelihood]} />{LIKELIHOOD[c.likelihood]} · {systemOf(comp).name}</span>
+                    <span className="flex items-center gap-1.5 text-xs text-muted-foreground"><Meter level={c.likelihood} label={LIKELIHOOD[c.likelihood]} />{LIKELIHOOD[c.likelihood]} · {systemOf(comp).name}</span>
                   </div>
                   <p className="mt-1 text-sm leading-relaxed text-muted-foreground"><span className="font-medium text-foreground">The tell: </span>{c.tell}<span className="relative z-10"><Cite ids={c.sources} order={order} /></span></p>
                 </div>
@@ -570,10 +560,8 @@ export function PartsComponent() {
   const path = `/parts/components/${c.id}`;
   const causedBy = SYMPTOMS.filter((s) => s.causes.some((x) => x.component === c.id));
   const sys = systemOf(c);
-  const present = SECTIONS.filter(([key]) => c.knowledge.some((k) => k.section === key));
   const isSaved = activeCar && saved.some((s) => s.carId === activeCar.id && s.component === c.id);
-  const toc = [...present.map(([key, t]) => [`k-${key}`, t]), causedBy.length && ["k-symptoms", "Symptoms that point here"], c.related?.length && ["k-related", "Often confused with"], ["k-buy", "Where to buy"], ["k-report", "Tell us what happened"], ["k-sources", "Sources"]].filter(Boolean);
-  let n = 0;
+  const jump = [["k-facts", "The facts"], ["k-buy", "Where to buy"], ["k-report", "Tell us what happened"], ["k-sources", "Sources"]];
   return (
     <div>
       <SEOHead
@@ -591,94 +579,76 @@ export function PartsComponent() {
             {isSaved ? <BookmarkCheck size={14} aria-hidden /> : <Bookmark size={14} aria-hidden />}{isSaved ? "Saved to garage" : "Save to garage"}
           </button>
         ) : null}>
-        {c.aka?.length > 0 && (
-          <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-            <Kicker>Also called</Kicker>
-            {c.aka.map((a) => <span key={a} className="rounded border bg-background px-2 py-0.5 font-mono">{a}</span>)}
+        {c.aka?.length > 0 && <p className="mt-3 text-sm text-muted-foreground">Also called {c.aka.join(" or ")}.</p>}
+        {causedBy.length > 0 && (
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <span className="text-xs font-medium text-foreground">Usually behind:</span>
+            {causedBy.map((s) => {
+              const lk = s.causes.find((x) => x.component === c.id).likelihood;
+              return <Link key={s.id} to={`/parts/symptoms/${s.id}`} className="inline-flex items-center gap-2 rounded-full border bg-background px-3 py-1 text-xs text-foreground no-underline hover:border-foreground/40"><Meter level={lk} label={LIKELIHOOD[lk]} />{s.title}</Link>;
+            })}
           </div>
         )}
-        <div className="mt-5 flex flex-wrap gap-6">
-          <Figure label="Sections" value={present.length} />
-          <Figure label="Sources" value={order.filter((id) => SOURCE[id].kind !== "internal").length} />
-          <Figure label="Symptoms" value={causedBy.length} />
-        </div>
+        <nav aria-label="On this page" className="mt-5 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+          {jump.map(([id, t]) => <a key={id} href={`#${id}`} className="text-muted-foreground underline-offset-2 hover:text-foreground hover:underline">{t}</a>)}
+        </nav>
       </PartsHeader>
 
-      <div className="mx-auto grid max-w-5xl gap-10 px-5 py-10 lg:grid-cols-[180px_minmax(0,1fr)]">
-        <nav aria-label="On this page" className="hidden lg:block">
-          <div className="sticky top-6">
-            <Kicker className="mb-2">On this page</Kicker>
-            <ol className="space-y-1.5 border-l text-sm">
-              {toc.map(([id, t]) => <li key={id}><a href={`#${id}`} className="-ml-px block border-l border-transparent pl-3 text-muted-foreground no-underline hover:border-foreground hover:text-foreground">{t}</a></li>)}
-            </ol>
+      <div className="mx-auto max-w-5xl px-5 py-8">
+        {/* The knowledge, one card per section with its own icon, so the
+            page reads in one screen instead of six stacked lists. */}
+        <section aria-labelledby="k-facts">
+          <h2 id="k-facts" className="sr-only">The facts</h2>
+          <div className="grid gap-3 md:grid-cols-2">
+            {SECTIONS.map(([key, title]) => {
+              const items = c.knowledge.filter((k) => k.section === key);
+              if (!items.length) return null;
+              const Icon = SECTION_ICON[key];
+              const warn = key === "consequence";
+              return (
+                <div key={key} id={`k-${key}`} className={cn("scroll-mt-24 rounded-xl border p-4", warn ? "border-warn-border bg-warn" : "bg-card")}>
+                  <h3 className={cn("flex items-center gap-2 font-heading text-sm font-semibold", warn ? "text-warn-foreground" : "text-foreground")}>
+                    <span className={cn("grid h-7 w-7 place-items-center rounded-md", warn ? "bg-background/60" : "bg-muted")}><Icon size={15} aria-hidden /></span>{title}
+                  </h3>
+                  <ul className="mt-2.5 space-y-1.5">
+                    {items.map((k, i) => (
+                      <li key={i} className={cn("text-sm leading-relaxed", warn ? "text-warn-foreground" : "text-foreground")}>
+                        {k.body}{k.basis === "internal" && <span className="ml-1 text-xs opacity-75">(our note)</span>}<Cite ids={k.sources} order={order} />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
           </div>
-        </nav>
-
-        <div className="min-w-0 max-w-3xl">
-          {SECTIONS.map(([key, title]) => {
-            const items = c.knowledge.filter((k) => k.section === key);
-            if (!items.length) return null;
-            n += 1;
-            return (
-              <section key={key} aria-labelledby={`k-${key}`}>
-                <SectionRule n={n} title={title} id={`k-${key}`} />
-                <ul className="space-y-2">
-                  {items.map((k, i) => (
-                    <li key={i} className="flex gap-3 text-[15px] leading-relaxed text-foreground">
-                      <span aria-hidden className="mt-[0.7em] h-px w-3 shrink-0 bg-primary" />
-                      <span>{k.body}{k.basis === "internal" && <span className="ml-1 text-xs text-muted-foreground">(our note)</span>}<Cite ids={k.sources} order={order} /></span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            );
-          })}
-
-          {causedBy.length > 0 && (
-            <section>
-              <SectionRule n={++n} title="Symptoms that point here" id="k-symptoms" />
-              <ul className="flex flex-wrap gap-2">
-                {causedBy.map((s) => {
-                  const lk = s.causes.find((x) => x.component === c.id).likelihood;
-                  return <li key={s.id}><Link to={`/parts/symptoms/${s.id}`} className="inline-flex items-center gap-2 rounded-md border bg-card px-3 py-1.5 text-sm text-foreground no-underline hover:border-foreground/40"><Meter level={lk} label={LIKELIHOOD[lk]} />{s.title}</Link></li>;
-                })}
-              </ul>
-            </section>
-          )}
-
           {c.related?.length > 0 && (
-            <section>
-              <SectionRule n={++n} title="Often confused with" id="k-related" />
-              <ul className="grid gap-2.5 sm:grid-cols-2">
-                {c.related.map((r) => (
-                  <li key={r.id}>
-                    <Link to={`/parts/components/${r.id}`} className="hl-listing-card block h-full rounded-lg border bg-card p-3.5 no-underline">
-                      <span className="block font-heading text-sm font-semibold text-foreground">{COMPONENT[r.id].name}</span>
-                      <span className="block text-xs text-muted-foreground">{r.reason}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
+            <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl border bg-card px-4 py-3">
+              <span className="text-xs font-medium text-foreground">Often confused with:</span>
+              {c.related.map((r) => (
+                <Link key={r.id} to={`/parts/components/${r.id}`} title={r.reason} className="rounded-md border px-2.5 py-1 text-sm text-foreground no-underline hover:border-foreground/40">
+                  {COMPONENT[r.id].name} <span className="text-xs text-muted-foreground">· {r.reason}</span>
+                </Link>
+              ))}
+            </div>
           )}
+        </section>
 
-          <section>
-            <SectionRule n={++n} title={`Where to buy a ${c.name.toLowerCase()}`} id="k-buy" />
-            <RetailerDirectory car={car} setCar={setCar} component={c} />
-          </section>
+        <section aria-labelledby="k-buy">
+          <SectionRule title={`Where to buy a ${c.name.toLowerCase()}`} id="k-buy" />
+          <RetailerDirectory car={car} setCar={setCar} component={c} />
+        </section>
 
-          <section aria-labelledby="k-report">
-            <SectionRule n={++n} title="Tell us what happened" id="k-report" />
-            <FeedbackSummary componentId={c.id} car={carEntry(car) ? car : null} />
-            <FeedbackPanel component={c} car={car} setCar={setCar} CarPicker={CarPicker} />
-          </section>
+        <section aria-labelledby="k-report">
+          <SectionRule title="Tell us what happened" id="k-report" />
+          <FeedbackSummary componentId={c.id} car={carEntry(car) ? car : null} />
+          <FeedbackPanel component={c} car={car} setCar={setCar} CarPicker={CarPicker} />
+        </section>
 
-          <section className="mt-12 border-t pt-5">
-            <h2 id="k-sources" className="mb-2 scroll-mt-24 text-xs font-semibold text-foreground">Sources</h2>
-            <SourceList order={order} />
-            <p className="mt-3 text-xs text-muted-foreground">General guidance, not a diagnosis for your car. Steering, suspension and brake faults are safety issues: have them checked if you're unsure. Updated {formatDataDate(UPDATED)}.</p>
-          </section>
-        </div>
+        <section className="mt-12 border-t pt-5">
+          <h2 id="k-sources" className="mb-2 scroll-mt-24 text-xs font-semibold text-foreground">Sources</h2>
+          <SourceList order={order} />
+          <p className="mt-3 text-xs text-muted-foreground">General guidance, not a diagnosis for your car. Steering, suspension and brake faults are safety issues: have them checked if you're unsure. Updated {formatDataDate(UPDATED)}.</p>
+        </section>
       </div>
     </div>
   );
@@ -780,7 +750,7 @@ export function PartsVehicle() {
               </div>
               <div className="grid gap-3 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
                 <Panel kicker="Owner complaints by model year" aside={<span className="font-mono">NHTSA</span>}>
-                  <div className="mb-2 hidden justify-end gap-2.5 pr-1 font-mono text-xs uppercase tracking-wider text-muted-foreground sm:flex"><span className="w-12 text-right">Filed</span><span className="w-16 text-right">Recalls</span></div>
+                  <div className="mb-2 hidden justify-end gap-2.5 pr-1 text-xs text-muted-foreground sm:flex"><span className="w-12 text-right">Filed</span><span className="w-16 text-right">Recalls</span></div>
                   <BarChart rows={yearRows} caption={`${name} NHTSA owner complaints by model year`} unit="complaints" selected={year || null} onSelect={(k) => setYear(year === k ? "" : k)} />
                   <p className="mt-3 text-xs text-muted-foreground">Counts are complaints owners filed, not failure rates. Older and more common models collect more.{missing.length > 0 && <> A dash means NHTSA returned no complaints for that year when we last checked ({missing.join(", ")}), so treat it as missing data, not as zero problems.</>}</p>
                 </Panel>
@@ -822,7 +792,7 @@ export function PartsVehicle() {
 
         <section id="systems" className="scroll-mt-16">
           <SectionRule n={2} title="Parts by system" lede={`Systems flagged “owner reports” were a top-three NHTSA complaint area in at least one ${name} model year.`} />
-          <SystemsIndex flagged={flagged} onPick={adopt} />
+          <SystemsIndex flagged={flagged} onPick={adopt} compact />
         </section>
 
         <section id="symptoms" className="scroll-mt-16">
